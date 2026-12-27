@@ -14,6 +14,8 @@ Windows 10 or 11 x64 · Local NTFS drive · Steam license for Survival Evolved �
 
 *The screenshots show demo data. Your disk usage and savings will depend on your installation.*
 
+❤️ **Enjoying ARK Lite?** [Leave a comment](https://github.com/valeraboiko228-ux/ARK-Lite/issues/1) and tell me what helped. Even a quick “thanks” means a lot to me and keeps me motivated to improve the launcher.
+
 ## Compress an existing Steam installation
 
 1. Extract `ARK-Lite-2.3-Windows-x64.zip` outside your ARK folder. Close any older copy of ARK Lite and open `ArkLite.exe`. Press **Ctrl + L** to switch between English, Русский, Українська, Español and 简体中文.

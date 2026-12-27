@@ -8,7 +8,7 @@ Free up disk space on your **ARK: Survival Evolved** installation and host a loc
 
 Windows 10 or 11 x64 · Local NTFS drive · Steam license for Survival Evolved · 86.4 MB (82.4 MiB)
 
-> **Unsigned beta.** Back up `ShooterGame\Saved` before testing. Keep Windows security enabled. The download contains the launcher and its source code. It does not include the game or DLC. ARK: Survival Ascended is unsupported.
+> **Unsigned beta.** Keep Windows security enabled. Compression skips `ShooterGame\Saved`. If it holds your only copy of a local world, consider backing it up before testing. The download contains the launcher and its source code. It does not include the game or DLC. ARK: Survival Ascended is unsupported.
 
 ![ARK Lite in English with Play, My server, Join a friend and the compression controls](docs/en/home.png)
 

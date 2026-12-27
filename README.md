@@ -6,7 +6,9 @@ Free up disk space on your **ARK: Survival Evolved** installation and host a loc
 
 [**Download 2.3 Beta 1 for Windows x64**][download] · [Release notes][release] · [Checksums](SHA256SUMS.txt) · [Test results](TESTS.md)
 
-Windows 10 or 11 x64 · Local NTFS drive · Steam license for Survival Evolved · 86.4 MB (82.4 MiB)
+Windows 10 or 11 x64 · Local NTFS drive · Steam license for Survival Evolved · 87.6 MB (83.6 MiB)
+
+**English instructions** · Open `Quick Start (English).html` in the extracted folder for an offline guide with screenshots. You can also [read the text guide here](docs/en/Quick-Start.txt) or open `START HERE - English.txt` in the ZIP.
 
 > **Unsigned beta.** Keep Windows security enabled. Compression skips `ShooterGame\Saved`. If it holds your only copy of a local world, consider backing it up before testing. The download contains the launcher and its source code. It does not include the game or DLC. ARK: Survival Ascended is unsupported.
 

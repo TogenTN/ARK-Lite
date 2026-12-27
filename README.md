@@ -1,67 +1,84 @@
 # ARK Lite
 
-**Освободи место на диске и запусти свой сервер в ARK: Survival Evolved.**
+**English** · [Русский](README.ru.md)
 
-Windows 10/11 x64 · NTFS · Лицензия Steam · Бета 2.3
+Free up disk space on your **ARK: Survival Evolved** installation and host a local dedicated server for friends. Windows reads the compressed files as you play, so you can close ARK Lite and launch the game through Steam.
 
-[**Скачать для Windows x64**](https://github.com/valeraboiko228-ux/ARK-Lite/releases/tag/v2.3.0-beta.1)　·　[Сообщить об ошибке](https://github.com/valeraboiko228-ux/ARK-Lite/issues/new?title=%5B2.3%5D%20&body=%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%BE%D1%88%D0%BB%D0%BE%20%D0%B8%20%D0%BA%D0%B0%D0%BA%20%D0%BF%D0%BE%D0%B2%D1%82%D0%BE%D1%80%D0%B8%D1%82%D1%8C%3F%0A%0A%D0%A7%D1%82%D0%BE%20%D0%BE%D0%B6%D0%B8%D0%B4%D0%B0%D0%BB%D0%BE%D1%81%D1%8C%3F%0A%0AWindows%2010%2F11%2C%20%D1%82%D0%B8%D0%BF%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B0%2C%20%D1%80%D0%B5%D0%B6%D0%B8%D0%BC%20%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F%20%D0%B8%20%D0%B2%D0%B5%D1%82%D0%BA%D0%B0%20%D0%B8%D0%B3%D1%80%D1%8B%0A%0A%D0%A1%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BE%D0%B1%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B5%20%D0%B1%D0%B5%D0%B7%20%D0%BB%D0%B8%D1%87%D0%BD%D1%8B%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%0A%0A%D0%9D%D0%B5%20%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D0%B0%D0%B4%D1%8B%D0%B2%D0%B0%D0%B9%20%D0%BF%D0%B0%D1%80%D0%BE%D0%BB%D0%B8%2C%20QR-%D0%BA%D0%BE%D0%B4%D1%8B%2C%20%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%B0%2C%20%D0%BA%D0%BE%D0%B4%D1%8B%20%D0%B4%D1%80%D1%83%D0%B7%D0%B5%D0%B9%2C%20%D0%BA%D0%BE%D0%BD%D1%84%D0%B8%D0%B3%D0%B8%20%D0%B8%D0%BB%D0%B8%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B5%20%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D1%8B.)　·　[Поделиться замером](https://github.com/valeraboiko228-ux/ARK-Lite/issues/new?title=%5B2.3%5D%20%D0%97%D0%B0%D0%BC%D0%B5%D1%80%20%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F%20%E2%80%94%20&body=Windows%20%D0%B8%20%D1%82%D0%B8%D0%BF%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B0%20%28HDD%2C%20SATA%20SSD%2C%20NVMe%29%0A%0A%D0%92%D0%B5%D1%82%D0%BA%D0%B0%20ARK%2C%20%D0%BA%D0%B0%D1%80%D1%82%D1%8B%20%D0%B8%20%D1%80%D0%B5%D0%B6%D0%B8%D0%BC%20%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F%0A%0A%D0%A0%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20%D0%BD%D0%B0%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B5%20%D0%B4%D0%BE%20%D0%B8%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%2C%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%20%D0%BF%D1%80%D0%BE%D1%85%D0%BE%D0%B4%D0%B0%0A%0A%D0%A7%D1%82%D0%BE%20%D0%B1%D1%8B%D0%BB%D0%BE%20%D1%81%D0%B6%D0%B0%D1%82%D0%BE%20%D1%80%D0%B0%D0%BD%D1%8C%D1%88%D0%B5%3F%0A%0A%D0%9F%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D0%BB%D0%BE%D1%81%D1%8C%20%D0%BB%D0%B8%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%B8%D0%B3%D1%80%D1%83%20%D0%B8%D0%B7%20Steam%3F%0A%0A%D0%A3%D0%B1%D0%B5%D1%80%D0%B8%20%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%B0%2C%20%D0%B8%D0%BC%D0%B5%D0%BD%D0%B0%20%D0%B8%20%D0%BF%D1%83%D1%82%D0%B8%20%D0%BA%20%D1%84%D0%B0%D0%B9%D0%BB%D0%B0%D0%BC%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%BE%D0%B9.)
+[**Download 2.3 Beta 1 for Windows x64**][download] · [Release notes][release] · [Checksums](SHA256SUMS.txt) · [Test results](TESTS.md)
 
-В разделе **Assets** выбери `ARK-Lite-2.3-Windows-x64.zip` (82,4 МиБ). В архиве есть приложение, инструкции и исходники. Автоматические ссылки GitHub **Source code** под релизом ведут к файлам этой страницы.
+Windows 10 or 11 x64 · Local NTFS drive · Steam license for Survival Evolved · 86.4 MB (82.4 MiB)
 
-![Главное окно ARK Lite, игра и локальный сервер](home.png)
+> **Unsigned beta.** Back up `ShooterGame\Saved` before testing. Keep Windows security enabled. The download contains the launcher and its source code. It does not include the game or DLC. ARK: Survival Ascended is unsupported.
 
-## Первый запуск
+![ARK Lite in English with Play, My server, Join a friend and the compression controls](docs/en/home.png)
 
-1. Сделай резервную копию папки `ShooterGame\Saved`. Закрой прежнюю версию лаунчера и распакуй архив в отдельную папку вне игры.
-2. Открой `ArkLite.exe`. Для смены языка нажми **Ctrl + L**. Доступны русский, українська, English, español и 简体中文.
-3. Если ARK уже установлена, закрой игру и локальный сервер, дождись конца обновлений Steam. Нажми **Моя игра → Проверить и сжать → Экспресс → От 2 МиБ**. Проверь объём и подтверди запуск.
-4. После окончания сжатия закрой лаунчер и запусти игру из Steam. Обновление Steam может заменить некоторые сжатые файлы. Для отмены сохрани журнал `steamapps\ArkLite-346110\compression-v1.tsv`.
+*The screenshots show demo data. Your disk usage and savings will depend on your installation.*
 
-Для новой установки начни со Steam и выбери нужные карты. Проект не распространяет файлы игры и DLC. Для ARK: Survival Ascended эта версия не предназначена.
+## Compress an existing Steam installation
 
-## Какой режим выбрать
+1. Extract `ARK-Lite-2.3-Windows-x64.zip` outside your ARK folder. Close any older copy of ARK Lite and open `ArkLite.exe`. Press **Ctrl + L** to switch between English, Русский, Українська, Español and 简体中文.
+2. Close ARK and the local server. Let Steam finish any updates. If you want to measure savings, record **Size on disk** in the ARK folder’s Windows properties.
+3. Select **My game → Check and compress → Express → 2 MiB and up**. Review the file count and size, then select **Start Express**. Compressing an existing installation requires no new Steam sign-in.
+4. When it finishes, close the launcher and start ARK in Steam. Check **Size on disk** again. If you tested it, [share your result][results].
 
-| Цель | Режим |
+**Installing for the first time?** Use **Via Steam** to select the branch and maps you own. The alternative QR sign-in and staged download are experimental. A complete fresh installation through that path still needs testing.
+
+## Which files should I compress?
+
+| Mode | What it does |
 | --- | --- |
-| Начать с больших файлов | **Экспресс от 2 МиБ**. Более мелкие ресурсы останутся на потом |
-| Обработать ещё меньше файлов | **От 8 или 32 МиБ**. Итоговая экономия может снизиться |
-| Сжать оставшиеся подходящие файлы | **Полное сжатие**. Уже сжатые ресурсы будут пропущены |
+| **Express · 2 MiB and up** | Starts with larger assets and leaves small files alone. A good first pass. |
+| **Express · 8 or 32 MiB and up** | Processes fewer files. You may save less space. |
+| **Full compression** | Processes the remaining eligible files, including smaller assets. Already compressed files are skipped. |
 
-![Пороги «Экспресс», объём работы и количество файлов](express.png)
-
-Сжатие прозрачно для игры, чтение выполняет Windows. После остановки лаунчер заново проверяет состояние файлов и учитывает уже выполненную работу. Скорость и экономия зависят от накопителя и состава установки. Цифры и имена на снимках приведены для примера.
+Express uses XPRESS4K. The threshold applies to each file’s original size. Saves, settings and executables are excluded. For reference, 1 GiB is about 1.074 GB.
 
 <details>
-<summary><strong>Локальный выделенный сервер и друзья</strong></summary>
+<summary><strong>Preview Express, resume a job or undo compression</strong></summary>
 
-В разделе **Сервер** выбери мир, параметры опыта, приручения и разведения. Проверь путь к сохранениям и пароль перед запуском. Для подключения версии, карты и моды у игроков должны совпадать.
+![Express showing size thresholds, file count and deferred files](docs/en/express.png)
 
-![Настройки сервера и множителей](rates.png)
+**Pause** keeps a job open. After **Stop compression**, choose **Resume compression** to check what remains on disk. You can switch to a lower threshold or run a full pass later.
 
-Для списка друзей подключись с другом к одной сети [Radmin VPN](https://www.radmin-vpn.com/ru/). В разделе **Вместе** включи видимость и передай одноразовый код другу лично. Проверь, кто отправил заявку, прежде чем принять её.
-
-![Демонстрационный список друзей](friends.png)
+Keep `steamapps\ArkLite-346110\compression-v1.tsv` if you want to undo compression. Make room for the expanded files before choosing **All settings → Decompress**. Steam updates may replace compressed files.
 
 </details>
 
-## Что проверено
+<details>
+<summary><strong>Host a local server and invite friends</strong></summary>
 
-[Результаты тестов и ограничения](TESTS.md) включают замеры на SSD, остановку и продолжение сжатия, восстановление файлов и сравнение контрольных сумм. Вход в Steam через QR, полный цикл свежей установки и игру на двух ПК через Radmin ещё предстоит проверить. Для проверки скорости не нужно распаковывать уже сжатую игру.
+Under **Server**, choose your map and save folder. Check the password and adjust XP, taming, harvesting and breeding rates before selecting **Host and play**. Players need matching game versions, maps and mods.
 
-Бета распространяется без цифровой подписи. Оставь защиту Windows включённой. [Контрольные суммы SHA-256](SHA256SUMS.txt) помогают сверить загруженные файлы. В папке загрузки можно выполнить в PowerShell
+![Server settings showing XP, taming, harvesting and breeding rates](docs/en/rates.png)
+
+For the friends list, join the same [Radmin VPN](https://www.radmin-vpn.com/) network. Open **Together → My code and friends → Enable friends**. Send your one-time code privately and check the request before accepting it. Friends can see your status while both launchers are open and visibility is enabled. Server sharing is optional.
+
+![Friends list with sample players and the Join world action](docs/en/friends.png)
+
+The two-client test ran on one PC. A real connection between two PCs through Radmin still needs testing.
+
+</details>
+
+<details>
+<summary><strong>Verify the download and find the source code</strong></summary>
+
+From the download folder, run this in PowerShell and compare the result with [SHA256SUMS.txt](SHA256SUMS.txt).
 
 ```powershell
 Get-FileHash -LiteralPath '.\ARK-Lite-2.3-Windows-x64.zip' -Algorithm SHA256
 ```
 
-При сообщении об ошибке убери пароли, личные пути, адреса серверов, QR-коды и коды друзей. Не прикладывай папки с настройками или полные журналы.
+The Windows ZIP contains `ArkLite-Source.zip` with the .NET 10 project, build instructions, tests, SteamKit2 source and third-party notices in `ArkLite/Notices.txt`. GitHub’s automatic **Source code** archives for this release contain the project page and screenshots. The buildable launcher is inside the **Windows ZIP**.
 
-## Исходники и компоненты
+</details>
 
-Внутри ZIP для Windows находится `ArkLite-Source.zip`. Там есть проект для .NET 10, инструкции по сборке, тесты, исходники SteamKit2 и уведомления о лицензиях в `ArkLite/Notices.txt`. Условия сторонних компонентов приведены в архиве.
+## Help test the beta
 
-ARK Lite — независимый проект для владельцев ARK в Steam. Проект не связан с Valve, Studio Wildcard или разработчиками SteamKit.
+[Report a bug][bug] or [share a compression result][results]. Include your drive type, compression mode, elapsed time, size on disk before and after, and whether the game launched from Steam. Please remove personal paths, IP addresses, QR codes, passwords and invite codes. Keep full logs and configuration files private.
 
----
+ARK Lite is an independent project. It is not affiliated with Valve, Studio Wildcard or the SteamKit developers.
 
-**English** · [Windows x64 beta](https://github.com/valeraboiko228-ux/ARK-Lite/releases/tag/v2.3.0-beta.1). Choose `ARK-Lite-2.3-Windows-x64.zip` in Assets. Extract it outside the game folder, run `ArkLite.exe` and use **Ctrl + L** to switch languages. A Steam copy of ARK: Survival Evolved is required. Back up Saved before testing. This beta is unsigned.
+[download]: https://github.com/valeraboiko228-ux/ARK-Lite/releases/download/v2.3.0-beta.1/ARK-Lite-2.3-Windows-x64.zip
+[release]: https://github.com/valeraboiko228-ux/ARK-Lite/releases/tag/v2.3.0-beta.1
+[bug]: https://github.com/valeraboiko228-ux/ARK-Lite/issues/new?title=%5B2.3%5D%20Bug%20%E2%80%94%20&body=%23%23%23%20What%20happened%3F%0A%0A%23%23%23%20What%20did%20you%20expect%3F%0A%0A%23%23%23%20Steps%20to%20reproduce%0A1.%20%0A%0A%23%23%23%20Setup%0AWindows%20version%2C%20drive%20type%2C%20ARK%20branch%2C%20launcher%20version%20and%20compression%20mode%0A%0A%23%23%23%20Error%20message%0ARemove%20names%2C%20paths%2C%20IP%20addresses%2C%20QR%20codes%2C%20passwords%2C%20tokens%20and%20invite%20codes.%20Do%20not%20attach%20complete%20logs%20or%20config%20files.
+[results]: https://github.com/valeraboiko228-ux/ARK-Lite/issues/new?title=%5B2.3%5D%20Compression%20results%20%E2%80%94%20&body=%23%23%23%20Setup%0A-%20Windows%20and%20drive%20type%20%28HDD%2C%20SATA%20SSD%20or%20NVMe%29%0A-%20ARK%20branch%2C%20maps%20and%20mods%0A-%20Compression%20mode%20and%20threshold%0A-%20Was%20any%20content%20already%20compressed%3F%0A%0A%23%23%23%20Result%0A-%20Size%20on%20disk%20before%20and%20after%2C%20with%20units%0A-%20Elapsed%20time%2C%20excluding%20pauses%0A-%20Did%20ARK%20start%20from%20Steam%20with%20ARK%20Lite%20closed%3F%0A-%20Did%20the%20same%20save%20load%3F%20Did%20a%20Steam%20update%20change%20anything%3F%0A%0APlease%20omit%20names%2C%20paths%2C%20network%20details%2C%20QR%20codes%2C%20passwords%20and%20raw%20logs.

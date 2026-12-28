@@ -22,7 +22,12 @@ internal static partial class Program
             Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(lib.Game,Catalog.Exe))!);
             File.WriteAllText(Path.Combine(lib.Game,Catalog.Exe),"sample");
             int m=1<<20;
-            int[] sizes=[32768,65536,m,2*m-1,2*m,3*m,8*m-1,8*m,9*m,32*m-1,32*m];
+            // A file fitting a single cluster cannot free disk space. Keep both small
+            // fixtures compressible even on volumes with 64 KiB allocation units.
+            int cluster=Storage.Cluster(folder);
+            int unit=Math.Max(32768, Math.Min(4*cluster, m/4));
+            Console.WriteLine($"Fixture: NTFS cluster {cluster} bytes, previous item {2*unit} bytes");
+            int[] sizes=[unit,2*unit,m,2*m-1,2*m,3*m,8*m-1,8*m,9*m,32*m-1,32*m];
             var hashes=new Dictionary<string,byte[]>();
             var filler=new byte[65536];new Random(5).NextBytes(filler.AsSpan(0,4096));
             for(int i=0;i<sizes.Length;i++){
@@ -74,10 +79,11 @@ internal static partial class Program
             }
             try{await Maintenance.ChangeAsync(all.LargeOnly(),PackMode.Max,false,job,normal);throw new Exception("wrong algorithm");}catch(InvalidOperationException){Assert(true,"mode must be fast");}
             try{await Maintenance.ChangeAsync(all.LargeOnly(),PackMode.Fast,true,job,normal);throw new Exception("partial restore");}catch(InvalidOperationException){Assert(true,"restore uses whole scan");}
-            var small=all.Files.First(x=>x.Length==65536);
-            await Maintenance.ChangeAsync(all with{Files=[small]},PackMode.Fast,false,job,normal);
+            var small=all.Files.First(x=>x.Length==2*unit);
+            var previous=await Maintenance.ChangeAsync(all with{Files=[small]},PackMode.Fast,false,job,normal);
             var initial=Maintenance.Analyze(app,job);
-            Assert(initial.Owned==1&&initial.Saved>0,"one previous small item");
+            Console.WriteLine($"WOF fixture: changed {previous.Changed}, skipped {previous.Skipped}, owned {initial.Owned}, saved {initial.Saved}, inaccessible {initial.Inaccessible} {previous.Warning}");
+            Assert(previous.Changed==1&&previous.Skipped==0&&initial.Owned==1&&initial.Saved>0,"one previous small item");
             var exp=initial.LargeOnly(8);
             Assert(exp.OutsideSaved==initial.Saved&&exp.Used==initial.Used,"savings for excluded files retained");
             var first=await Maintenance.ChangeAsync(exp,PackMode.Fast,false,job,normal);

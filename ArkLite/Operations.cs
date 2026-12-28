@@ -69,6 +69,7 @@ internal sealed partial class Launcher
             string? old=installed?.Mark;
             Refresh();
             if(installed?.Mark!=old){changedAt=DateTime.UtcNow;Draw();}
+            ProbeCrashes();
             if(auto&&installed?.Complete==true&&installed.Lib.Root==autoRoot&&installed.Mark!=autoMark&&installed.Branch!=null&&
                 (DateTime.UtcNow-changedAt).TotalSeconds>=20&&!SteamFiles.GameActive()&&!installed.Lib.IsTransferring){
                 var state=installed;var chosen=mode;var policy=Safety.For(quiet);
@@ -88,7 +89,7 @@ internal sealed partial class Launcher
         Refresh();
         if(installed?.Complete!=true||installed.Lib.IsTransferring){Info(L.S("Steam ещё не закончил"),L.S("Заверши установку и проверку файлов в Steam."));return;}
         if(SteamFiles.Running("ShooterGame")){Info(L.S("ARK уже работает"),L.S("Переключись в окно ARK."));return;}
-        SteamFiles.Open("steam://run/346110");
+        BeforeGame(null,()=>SteamFiles.Open("steam://run/346110"));
     }
     void OpenFolder()
     {

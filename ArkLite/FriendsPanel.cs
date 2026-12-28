@@ -94,9 +94,9 @@ internal sealed partial class Launcher
             !status.OrderOk?L.S("Моды отличаются от локального профиля хоста. "):
             mods.Needs.Length>0?L.S("Проверь связи модов в Мастерской. "):
             mods.Outdated.Length>0?L.S("Для части модов есть обновления. "):"";
-        AskJoin(p.Address,p.GamePort,p.QueryPort,p.Name,warning);
+        AskJoin(p.Address,p.GamePort,p.QueryPort,p.Name,warning,profile:p);
     }
-    void AskJoin(string host,int port,int query,string name,string warning="",Together? save=null)
+    void AskJoin(string host,int port,int query,string name,string warning="",Together? save=null,Together? profile=null,ServerPlan? local=null)
     {
         if(Busy())return;
         if(!preview&&(installed?.Complete!=true||installed.Lib.IsTransferring)){NeedGame();return;}
@@ -109,12 +109,17 @@ internal sealed partial class Launcher
         c.Action(L.S("Отмена"),31,361,182,51,Dismiss);
         c.Action(L.S("Подключиться"),382,361,300,51,()=>{
             if(Busy())return;
-            if(!preview)SteamFiles.Open(Listing.Steam(host,query));
-            if(save!=null){
-                friends.RemoveAll(v=>v.AddressKey==save.AddressKey);
-                friends.Insert(0,save);if(friends.Count>100)friends.RemoveAt(100);
-                friend=save;addressDraft="";Save2();Draw();
-            }else Dismiss();
+            BeforeGame((profile??save??local?.Info)?.Mods,()=>{
+                if(!preview)SteamFiles.Open(Listing.Steam(host,query));
+                if(save!=null){
+                    friends.RemoveAll(v=>v.AddressKey==save.AddressKey);
+                    friends.Insert(0,save);if(friends.Count>100)friends.RemoveAt(100);
+                    friend=save;addressDraft="";
+                }
+                if(local!=null&&ServerRoot is {} root)settings=settings with{Recent=PlayTarget.Local(root,local.Info.Map,local.Save),RecentUtc=DateTime.UtcNow.Ticks};
+                else if(host!="127.0.0.1")settings=settings with{Recent=PlayTarget.Remote(host,port,query,name),RecentUtc=DateTime.UtcNow.Ticks};
+                Save2();Draw();
+            });
         },"play",true);
     }
     void InstallFavorite(Together p,Together? old=null)
@@ -220,6 +225,7 @@ internal sealed partial class Launcher
             c.Tool(L.S("Пинг ")+e.Key,"pulse",819,y+6,49,42,()=>Ping(e.Host,e.Query,()=>Browse(step,online,filter))).ToolTip=L.S("Обновить статус");
             if(!online)c.Tool(L.S("Убрать из избранного"),"close",884,y+6,45,42,()=>{
                 Question(L.S("Убрать сервер из избранного?"),e.Details.Name+L.S("\nНа установку и мир это не повлияет."),L.S("Убрать"),()=>{
+                    if(settings.Recent is {Host:not null} r&&r.Host+":"+r.Query==e.Key)settings=settings with{Recent=null};
                     friends.RemoveAll(f=>f.AddressKey==e.Key);if(friend?.AddressKey==e.Key)friend=friends.FirstOrDefault();Save2();Draw();Browse(0,false);
                 },()=>Browse(step,online,filter));
             });

@@ -48,6 +48,7 @@ try {
         try {
             Invoke-Checked $test @('suite23')
             Invoke-Checked $test @('suite24')
+            Invoke-Checked $test @('suite25')
         } finally { Pop-Location }
         foreach ($suite in @('ui','lang')) { Invoke-Checked $test @($suite) }
         if ((Get-Item -LiteralPath 'locale-issues.txt').Length -gt 0) {

@@ -1,7 +1,7 @@
 namespace ArkLite;
 internal sealed partial class Launcher
 {
-    internal const int ExampleCount=85;
+    internal const int ExampleCount=100;
     static BenchPair DemoComparison {
         get{
             var item=new BenchSample("TheIsland","preaquatica",19239750,"358.25",new string('A',64),new string('B',64),
@@ -31,6 +31,7 @@ internal sealed partial class Launcher
     bool previewServer;
     void ResetExample2()
     {
+        lastMap=null;lastFailure=null;lastInventory=null;historyUnavailable=false;
         lobbyShare=null;declaredReady=false;newest=null;feedError=feedChecked=checkingFeed=false;
         contacts.Dispose();contacts=new(ContactBook.Empty,_=>{});demoPeople=null;seeFavorites=false;
         paintFriends=paintFriendDialog=friendCountdown=null;
@@ -74,7 +75,7 @@ internal sealed partial class Launcher
             if(screen==51){page=Deck.Game;packTarget=Target(installed!);}
             if(screen==37){home=false;installed=null;mode=PackMode.Max;}
             if(screen==40)previewServer=true;
-            if(screen is 34 or 70 or 71){
+            if(screen is 34 or 70 or 71 or 91 or 92 or 93 or 98 or 99){
                 installed=installed! with {
                     Raw=465405461158,
                     Depots=Catalog.Packs.Where(p=>p.Supports(Branch.PreAquatica)).ToDictionary(p=>p.Depot,p=>1UL)
@@ -128,6 +129,17 @@ internal sealed partial class Launcher
             var v=build.Beta==0?build with{Patch=build.Patch+1}:build with{Beta=build.Beta+1};
             newest=new(v,new(LiteRelease.Address(v),86000000,new string('0',64)));
         }
+        if(screen is >=87 and <=90)page=Deck.Tools;
+        if(screen is 98 or 99){
+            lastMap=new(Worlds.All[0],"SavedArksLocal",DateTime.UtcNow.AddMinutes(-30));
+            lastInventory=new([DiskPoint.From(ExampleSpace,DateTime.UtcNow) with{Build=19239750}]);
+        }
+        if(screen is >=91 and <=94){
+            page=Deck.Game;
+            settings=settings with{Recent=screen==92?PlayTarget.Remote(p.Address,p.GamePort,p.QueryPort,p.Name)
+                :PlayTarget.Local(dummy.Game,p.Map,hostPlan!.Save)};
+            if(screen==93)lastFailure=new(CrashKind.Memory,DateTime.UtcNow.AddHours(-1));
+        }
         Draw();
         switch(screen){
             case 72:Lobby();break;
@@ -143,6 +155,19 @@ internal sealed partial class Launcher
             case 82:ShowVideo(1);break;
             case 83:Updates();break;
             case 84:Options();break;
+            case 97:feedChecked=true;Updates();break;
+            case 99:LocalMapDetails(lastMap!);break;
+            case 95:AutoSettings(dummy.Game,"TheIsland_NEW_01",false,Dismiss);break;
+            case 96:
+                settings=settings with{Snapshots=true,AutoRoot=dummy.Game,AutoFolder=hostPlan!.Save,Retention=new()};
+                Backups();break;
+            case 87:Diagnostics();break;
+            case 88:HealthView(new(1L<<30,4L<<30,[731604991,1404697612,1609138312,895711211]),null,false,Dismiss);break;
+            case 89:HealthView(new(4L<<30,144L<<30,[]),null);break;
+            case 90:HealthView(new(9L<<30,70L<<30,[731604991]),new(CrashKind.Mod,DateTime.UtcNow));break;
+            case 94:LastPlay(p.World.Label+"   ·   "+hostPlan!.Save);break;
+            case 85:HistoryView(ExampleLog(),Dismiss);break;
+            case 86:HistoryView(new(ExampleLog().Samples.Take(1).ToArray()),Dismiss);break;
             case 70:MeasureFolder(installed!);break;
             case 71:SteamSignInHelp();break;
             case 65:case 68:ConfirmMaintenance(false);break;

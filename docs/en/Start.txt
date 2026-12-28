@@ -1,4 +1,4 @@
-ARK Lite 2.4 Beta 2  |  ARK: Survival Evolved on Steam
+ARK Lite 2.5 Beta 1  |  ARK: Survival Evolved on Steam
 Windows 10 or 11 x64  |  Local NTFS drive
 
 Extract the entire ZIP to a new folder outside ARK. Open ArkLite.exe.
@@ -44,13 +44,34 @@ at the start of loading and again when you can move. Stay in the same scene
 for another 30 seconds. Only compare similar runs. A dash means no sample.
 Save a PNG card if you want to share. Nothing is uploaded automatically.
 
+New in 2.5
+• Resume brings back a recent server, hosted world or local map. For
+  single-player, select the indicated map in ARK's Host/Local menu.
+  Play starts ARK normally. Click the name below Resume to hide it.
+• Before launch, ARK Lite checks available memory, disk space and known
+  active mods. You get a prompt only if it finds a problem. After a crash,
+  open Tools > Diagnostics. Log files stay on this PC.
+• Measure folder keeps up to 12 full scans for this installation. Measure
+  again after a Steam update and open History to see changes in the game,
+  maps, mods and saves. A plus sign means more space is in use.
+• In the server rates editor, choose Solo, Friends, Hardcore or Fast growth.
+  Edit any of the six values and save. They apply on the next server start.
+• In Tools > Saves, select one world and enable automatic backups.
+  Every 30 minutes while the launcher is open, it checks for changes.
+  By default it keeps up to 5 new automatic backups within 10 GB total.
+  After verifying each new backup it removes excess scheduled copies of
+  that world. Manual, pre-launch and 2.4 archives are kept. Close ARK
+  and the server before restoring.
+
 Updates
-Press F1 and open About and licenses to check the build. This release shows
-v2.4.0-beta.2 in About and 2.4 β2 next to the logo.
-Settings > ARK Lite updates checks public GitHub releases, including betas.
-You can turn the startup check off. Confirm and choose a new location to
-install side by side. Close the old launcher before starting the new one.
-The older 2.3 launcher needs a manual download of 2.4.
+Press F1 > About and licenses to see v2.5.0-beta.1. The header shows 2.5 β1.
+Open Settings > ARK Lite updates. You can turn off startup checks for new
+GitHub releases. When a newer build appears, choose Update and restart.
+The launcher verifies the files, tests the new version and keeps the old
+one for Roll back. Your shortcut keeps working. Keep all seven files
+together. If files changed or the folder is read-only, use Install side
+by side. Version 2.4 uses side-by-side installation. You can keep your
+existing ARK installation and compression.
 
 ArkLite-Source.zip includes source and BUILD.md. SHA256SUMS.txt covers
 the files inside this archive. The release page lists the ZIP checksum.

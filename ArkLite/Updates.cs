@@ -38,7 +38,8 @@ internal sealed partial class Launcher
 
     void Updates()
     {
-        var c=Dialog(L.S("Обновления ARK Lite"),698,538,Options);
+        var back=preview?new ReleaseNumber(2,4,0,2):AppSwitch.Previous()?.Number;
+        var c=Dialog(L.S("Обновления ARK Lite"),698,back==null?526:614,Options);
         updateOpen=true;
         c.T("ARK Lite   "+ReleaseNumber.Current.Tag,31,72,640,17,Mint,600);
         var toggle=c.Hit(L.S("Проверять при запуске"),30,112,638,83,()=>{
@@ -52,11 +53,34 @@ internal sealed partial class Launcher
             UpgradeOffered?L.S("Доступна версия ")+newest!.Number.Tag:
             feedChecked?L.S("У тебя актуальная версия"):L.S("Проверка ещё не выполнялась");
         c.T(status,31,222,637,19,feedError?Gold:Text,600);
-        c.Para(L.S("После подтверждения лаунчер сверит SHA-256 с GitHub и распакует файлы в новую папку. Предыдущая версия останется на месте. Запуск вручную."),31,270,628,110,16,Sub);
-        if(UpgradeOffered)c.T(newest!.Zip.Hash,32,385,631,13,Muted).ToolTip="SHA-256";
-        c.Action(L.S("Назад"),30,450,141,52,Options,"back");
-        c.Action(L.S("Проверить"),181,450,189,52,()=>_=CheckFeed(),"refresh",!UpgradeOffered).IsEnabled=!checkingFeed;
-        if(UpgradeOffered)c.Action(L.S("Установить рядом"),382,450,286,52,()=>PickUpdate(newest!),"download",true).IsEnabled=!checkingFeed&&!feedError;
+        if(UpgradeOffered){
+            var next=newest!;
+            c.Para(L.S("Проверим архив с GitHub, сохраним текущую версию и перезапустим лаунчер. Ярлык останется прежним. Бета без цифровой подписи."),31,267,632,99,16,Sub);
+            c.Action(L.S("Установить рядом"),29,365,258,46,()=>PickUpdate(next),"folder",false,true,Mint).IsEnabled=!checkingFeed&&!feedError;
+            c.T(Catalog.SimpleSize(next.Zip.Size)+"    ·    GitHub",309,375,353,15,Sub,550,TextAlignment.Right).ToolTip="SHA-256  "+next.Zip.Hash;
+        }else{
+            c.Para(L.S("Обновления устанавливаются только по твоей команде. Игры, моды и сохранения остаются на месте."),31,268,630,99,16,Sub);
+        }
+        c.Action(L.S("Назад"),30,442,141,52,Options,"back");
+        c.Action(L.S("Проверить"),181,442,189,52,()=>_=CheckFeed(),"refresh",!UpgradeOffered).IsEnabled=!checkingFeed;
+        if(UpgradeOffered)c.Action(L.S("Обновить и перезапустить"),382,442,286,52,()=>SwitchVersion(newest),"download",true).IsEnabled=!checkingFeed&&!feedError;
+        if(back!=null){
+            c.Rule(30,520,638);
+            c.T(L.S("Прошлая версия")+"   ·   "+back.Badge,31,547,366,16,Sub,600);
+            c.Action(L.S("Вернуть версию"),403,534,265,48,()=>Question(L.S("Вернуть версию?"),
+                back.Tag+"\n"+L.S("Лаунчер проверит сохранённую копию и перезапустится. В старой версии могут быть свои настройки."),L.S("Вернуть версию"),()=>SwitchVersion(null),Updates),"restore");
+        }
+    }
+    void SwitchVersion(LiteRelease? release)
+    {
+        if(preview||Busy())return;
+        AppSwitch.RequireLocation(AppSwitch.Home,GameRoot,ServerRoot);
+        WorkTask(async job=>{
+            try{await AppSwitch.Switch(release,job);}
+            catch(System.Net.Http.HttpRequestException){throw new IOException(L.S("Не удалось скачать обновление с GitHub. Проверь подключение."));}
+            catch(UnauthorizedAccessException){throw VerifiedBundle.Invalid();}
+            return Close;
+        },false);
     }
     void PickUpdate(LiteRelease release)
     {

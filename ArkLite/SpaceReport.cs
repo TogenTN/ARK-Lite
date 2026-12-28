@@ -67,11 +67,21 @@ internal sealed partial class Launcher
     void MeasureFolder(Installed game)
     {
         if (Busy()) return;
-        if (preview) { ShowSpaceReport(ExampleSpace); return; }
+        if (preview) { lastInventory=ExampleLog(); historyUnavailable=false; ShowSpaceReport(ExampleSpace); return; }
         WorkTask(job =>
         {
+            long before=LogStamp(game.Lib);
             var report = SpaceReport.Read(game.Lib.Game, job);
-            return Task.FromResult<Action>(() => ShowSpaceReport(report));
+            DiskLog? log=null;
+            bool failed=false;
+            try{
+                if(report.Skipped==0&&report.Files>0){
+                    if(!game.Lib.IsTransferring&&Installed.Read(game.Lib) is {Complete:true} after&&after.Mark==game.Mark&&before==LogStamp(game.Lib))
+                        log=DiskLog.Record(game.Lib,report,game.Build,before);
+                    else failed=true;
+                }else log=DiskLog.Load(game.Lib);
+            }catch(Exception e)when(e is IOException or UnauthorizedAccessException or InvalidDataException or Win32Exception or FormatException){failed=true;}
+            return Task.FromResult<Action>(() => {lastInventory=log;historyUnavailable=failed;Draw();ShowSpaceReport(report);});
         });
     }
 
@@ -88,9 +98,12 @@ internal sealed partial class Launcher
         c.T(L.F($"Экономия {Catalog.SimpleSize(result.Saved)} · {result.Percent:0.#}%"), 31, 242, 625, 21, Mint, 650);
         PaintDiskSections(c,result);
         if (result.Skipped == 0)
-            c.Para(L.S("Здесь учтена вся папка, включая моды и сохранения. На главном экране оценка по данным Steam. Файлы не изменялись."), 31, 489, 626, 73, 15);
+            c.Para(L.S("Здесь учтена вся папка ARK, включая моды и сохранения. Размер без сжатия рассчитан по файлам. Игра не изменена."), 31, 489, 626, 73, 15);
         else
             c.Para(L.F($"Неполный замер. Пропущено файлов или папок — {result.Skipped:N0}. Файлы не изменялись."), 31, 489, 626, 73, 15, Gold);
+        if(historyUnavailable)c.Para(L.S("Замер не сохранён в историю."),31,583,364,54,15,Gold);
+        else if(lastInventory is {Samples.Length:>0} history)
+            c.Action(L.S("История замеров"),30,577,293,51,()=>HistoryView(history,()=>ShowSpaceReport(result)),"disk");
         c.Action(L.S("Готово"), 424, 577, 234, 51, Dismiss, "check", true);
     }
 

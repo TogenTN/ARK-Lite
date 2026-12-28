@@ -51,8 +51,14 @@ internal sealed partial class Launcher
 {
     void DiskTool()
     {
-        if(installed is {} game && (preview||game.Complete))MeasureFolder(game);
-        else NeedGame();
+        if(installed is not {} game||!preview&&!game.Complete){NeedGame();return;}
+        if(!preview){
+            try{
+                var log=DiskLog.Load(game.Lib);
+                if(log.Samples.Length>0){HistoryView(log,Dismiss);return;}
+            }catch(Exception e)when(e is IOException or UnauthorizedAccessException or InvalidDataException or Win32Exception){}
+        }
+        MeasureFolder(game);
     }
 
     void DiskMapRows(SpaceReport report, int pageIndex)

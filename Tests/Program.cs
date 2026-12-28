@@ -14,6 +14,7 @@ internal static partial class Program {
                 var item=GitHubFiles.Latest(CancellationToken.None).GetAwaiter().GetResult()??throw new InvalidDataException("No matching GitHub package");
                 Console.WriteLine($"{item.Number.Tag} {item.Zip.Hash} {item.Zip.Size}");return 0;
             }
+            if(args.FirstOrDefault()=="suite25"){Check25(root);return 0;}
             if(args.FirstOrDefault()=="suite24"){Check24(root);return 0;}
             if(args.FirstOrDefault()=="suite23"){PlanChecks23(root).GetAwaiter().GetResult();return 0;}
             if(args.FirstOrDefault()=="speed23"){Speed23(root,args).GetAwaiter().GetResult();return 0;}

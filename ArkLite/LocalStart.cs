@@ -18,14 +18,14 @@ internal sealed partial class Launcher
                 Info(L.S("Проверь моды"),L.S("В клиенте не хватает модов. ")+string.Join(", ",match.Missing.Take(10)),()=>ModsPage(false),L.S("Открыть моды"));return;
             }
         }
-        ConfirmStart(false,play:true);
+        BeforeGame(plan.Info.Mods,()=>ConfirmStart(false,play:true));
     }
     void EnterLocal(ServerPlan plan,LocalServer? launched=null)
     {
         if(Busy())return;
         const string host="127.0.0.1";
         var p=plan.Info;
-        void Manual(string note="")=>AskJoin(host,p.GamePort,p.QueryPort,p.Name,note);
+        void Manual(string note="")=>AskJoin(host,p.GamePort,p.QueryPort,p.Name,note,local:plan);
         if(preview){Manual();return;}
         if(installed?.Complete!=true||installed.Lib.IsTransferring){NeedGame();return;}
         if(launched==null||SteamFiles.Running("ShooterGame")){Manual();return;}
@@ -45,7 +45,7 @@ internal sealed partial class Launcher
                     return ()=>{
                         using var check=launched.Open();
                         if(check.HasExited||SteamFiles.Running("ShooterGame")){Manual();return;}
-                        SteamFiles.Open(Listing.Steam(host,p.QueryPort));
+                        BeforeGame(p.Mods,()=>SteamFiles.Open(Listing.Steam(host,p.QueryPort)));
                     };
                 }
                 await Task.Delay(2200,job.Token);

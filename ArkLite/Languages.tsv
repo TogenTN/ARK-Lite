@@ -1326,3 +1326,80 @@ ARK закрылась до конца замера.	ARK закрилася до
 Источник — GitHub, TogenTN/ARK-Lite. Бета без цифровой подписи.	Джерело — GitHub, TogenTN/ARK-Lite. Бета без цифрового підпису.	From TogenTN/ARK-Lite on GitHub. This beta is unsigned.	Desde TogenTN/ARK-Lite en GitHub. Esta beta no tiene firma digital.	来源为 GitHub 上的 TogenTN/ARK-Lite。此测试版没有数字签名。
 Новая версия готова	Нова версія готова	New version ready	Nueva versión lista	新版本已就绪
 Закрой текущий лаунчер и открой ArkLite.exe в новой папке.	Закрий поточний лаунчер і відкрий ArkLite.exe в новій папці.	Close this launcher and open ArkLite.exe in the new folder.	Cierra este lanzador y abre ArkLite.exe en la nueva carpeta.	关闭当前启动器，然后在新文件夹中打开 ArkLite.exe。
+Файлы лаунчера изменены или неполны. Для обновления выбери «Установить рядом».	Файли лаунчера змінені або неповні. Для оновлення вибери «Встановити поруч».	Some launcher files are missing or modified. Choose “Install alongside” to update.	Faltan archivos del lanzador o se han modificado. Elige «Instalar en otra carpeta».	启动器文件已更改或不完整。请选择“另行安装”。
+Самопроверка новой версии не завершилась. Текущая версия сохранена.	Нова версія не пройшла самоперевірку. Поточну збережено.	The new version did not pass its self-check. Your current version is unchanged.	La nueva versión no superó la prueba. Se conserva la versión actual.	新版本未通过自检，已保留当前版本。
+Устанавливаю версию	Встановлюю версію	Installing version	Instalando versión	正在安装版本
+Не удалось вернуть часть файлов. Сохрани папку предыдущей версии и установи лаунчер рядом.	Не вдалося повернути частину файлів. Збережи папку попередньої версії й установи лаунчер поруч.	Some files could not be restored. Keep the previous version folder and install a separate copy.	No se pudieron restaurar algunos archivos. Conserva la carpeta anterior e instala una copia aparte.	部分文件无法恢复。请保留旧版本文件夹，并将启动器另行安装。
+Новая копия сохранена. Не удалось проверить или убрать старый архив. Автокопии приостановлены.	Нову копію збережено. Не вдалося перевірити або видалити старий архів. Автокопії призупинено.	New backup saved. An old archive could not be verified or removed. Automatic backups are paused.	Copia guardada. No se pudo verificar o eliminar un archivo anterior. Copias automáticas en pausa.	新备份已保存。旧备份无法验证或删除，已暂停自动备份。
+Каждые 30 минут, пока открыт лаунчер. Создаём копию, если выбранный мир изменился. Прежний выбор мира заменится.	Кожні 30 хвилин, поки відкрито лаунчер. Створюємо копію, якщо вибраний світ змінився. Це замінить попередній вибір світу.	Every 30 minutes while the launcher is open, back up this world if it has changed. It replaces your previous selection.	Cada 30 minutos con el lanzador abierto se guardará este mundo si ha cambiado. Reemplaza la selección anterior.	启动器打开时，每 30 分钟检查一次所选世界。如有变化则备份。此选择会替换之前选定的世界。
+Хранить копий	Зберігати копій	Backups to keep	Copias que conservar	保留备份数
+Общий размер	Загальний розмір	Total size	Tamaño total	总大小
+Если превышен любой лимит, после проверки новой копии удалим самые старые автокопии этого мира. Ручные копии и архивы из 2.4 останутся.	Якщо перевищено будь-який ліміт, після перевірки нової копії видалимо найстаріші автокопії цього світу. Ручні копії й архіви з 2.4 залишаться.	If either limit is exceeded, we verify the new backup before deleting this world’s oldest automatic backups. Manual backups and archives from 2.4 are kept.	Si se supera algún límite, verificaremos la nueva copia antes de eliminar las automáticas más antiguas de este mundo. Se conservan las manuales y las de 2.4.	超出任一限制时，会先验证新备份，再删除此世界最早的自动备份。手动备份和 2.4 版的备份会保留。
+Без удаления старых копий	Без видалення старих копій	Keep all backups	Conservar todas las copias	保留所有备份
+Лимиты	Ліміти	Limits	Límites	备份限制
+Авто	Авто	Auto	Auto	自动
+Обычный запуск через Steam	Звичайний запуск через Steam	Launch normally with Steam	Iniciar desde Steam	通过 Steam 正常启动
+Последний запуск	Останній запуск	Last session	Última sesión	上次游玩
+Можно убрать «Продолжить» с главной. Мир, настройки и избранные серверы сохранятся.	Можна прибрати «Продовжити» з головної. Світ, налаштування й улюблені сервери збережуться.	You can hide “Continue” on the home screen. Your world, settings and favorite servers will stay intact.	Puedes ocultar «Continuar» en el inicio. Conservarás el mundo, los ajustes y los servidores favoritos.	可以从首页隐藏“继续”。世界、设置和收藏的服务器都会保留。
+Убрать с главной	Прибрати з головної	Remove from home	Quitar del inicio	从首页移除
+Похоже, не хватило памяти	Схоже, забракло пам’яті	The game may have run out of memory	Es posible que faltara memoria	可能是内存不足
+Закрой лишние программы и попробуй снова. Если вылет повторится, проверь размер файла подкачки Windows.	Закрий зайві програми та спробуй знову. Якщо гра знову вилетить, перевір розмір файлу підкачки Windows.	Close unused apps and try again. If the game crashes again, check the Windows paging file size.	Cierra los programas que no uses y vuelve a intentarlo. Si el juego vuelve a fallar, revisa el tamaño del archivo de paginación de Windows.	关闭不需要的程序后重试。如果游戏仍然崩溃，请检查 Windows 的分页文件大小。
+Возможно, не хватило видеопамяти	Можливо, забракло відеопам’яті	The game may have run out of video memory	Puede que faltara memoria de vídeo	可能是显存不足
+Уменьши качество текстур и разрешение. Закрой другие игры и попробуй загрузить ту же карту.	Зменш якість текстур і роздільну здатність. Закрий інші ігри та спробуй завантажити ту саму карту.	Lower texture quality and resolution. Close other games and try loading the same map again.	Reduce la calidad de las texturas y la resolución. Cierra otros juegos y vuelve a cargar el mismo mapa.	降低纹理质量和分辨率，关闭其他游戏，然后尝试重新加载同一张地图。
+Возможен сбой видеодрайвера	Можливий збій відеодрайвера	Possible graphics driver failure	Posible fallo del controlador gráfico	显卡驱动程序可能出现故障
+Перезапусти ПК и проверь обновления драйвера видеокарты. Если включён разгон, попробуй обычные настройки.	Перезавантаж ПК і перевір оновлення драйвера відеокарти. Якщо ввімкнено розгін, спробуй звичайні налаштування.	Restart your PC and check for graphics driver updates. If you overclocked your GPU, try the default settings.	Reinicia el PC y busca actualizaciones del controlador gráfico. Si usas overclocking, prueba los ajustes de fábrica.	重启电脑并检查显卡驱动程序更新。如已超频，请尝试恢复默认设置。
+Возможно, закончилось место	Можливо, скінчилося місце	The drive may have run out of space	Es posible que faltara espacio	可能是磁盘空间不足
+Проверь свободное место на диске с ARK и на системном диске. Не удаляй папку Saved.	Перевір вільне місце на диску з ARK і на системному диску. Не видаляй папку Saved.	Check free space on the ARK drive and the Windows drive. Keep the Saved folder intact.	Comprueba el espacio disponible en las unidades de ARK y de Windows. No borres la carpeta Saved.	检查 ARK 所在磁盘和系统盘的可用空间。请勿删除 Saved 文件夹。
+Возможна проблема с модом	Можлива проблема з модом	Possible mod issue	Posible problema con un mod	模组可能存在问题
+Сверь моды с сервером и дождись загрузки в Steam. Перед изменением списка модов сделай копию мира.	Звір моди із сервером і дочекайся завантаження в Steam. Перед зміною списку модів зроби копію світу.	Check that your mods match the server and wait for Steam to finish downloading them. Back up your world before changing mods.	Comprueba que tus mods coincidan con los del servidor y espera a que Steam los descargue. Haz una copia del mundo antes de cambiar los mods.	确认模组与服务器一致，等待 Steam 完成下载。更改模组列表前请备份世界。
+Возможна ошибка файлов игры	Можлива помилка файлів гри	Possible issue with game files	Posible error en los archivos del juego	游戏文件可能有问题
+Сделай копию мира. В Steam открой свойства ARK, затем «Установленные файлы» и проверь целостность файлов.	Зроби копію світу. У Steam відкрий властивості ARK, потім «Встановлені файли» та перевір цілісність файлів.	Back up your world. Open ARK’s Properties in Steam, select Installed Files and verify the integrity of game files.	Haz una copia del mundo. Abre las propiedades de ARK en Steam, entra en «Archivos instalados» y verifica la integridad de los archivos.	先备份世界。在 Steam 中打开 ARK 的属性，选择“已安装文件”，验证游戏文件的完整性。
+Точная причина неизвестна	Точна причина невідома	The exact cause is unknown	Se desconoce la causa exacta	具体原因未知
+Сделай копию мира. Проверь обновления модов и целостность файлов игры в Steam. Вспомни, что менялось перед вылетом.	Зроби копію світу. Перевір оновлення модів і цілісність файлів гри в Steam. Згадай, що змінювалось перед збоєм.	Back up your world. Check for mod updates and verify game files in Steam. Review what changed before the crash.	Haz una copia del mundo. Busca actualizaciones de mods y verifica los archivos en Steam. Revisa qué cambió antes del fallo.	请备份世界。在 Steam 中检查模组更新并验证游戏文件。回顾一下崩溃前做过哪些更改。
+Перед запуском	Перед запуском	Before you play	Antes de jugar	启动前检查
+Диагностика	Діагностика	Diagnostics	Diagnóstico	诊断
+Нет данных	Немає даних	Unavailable	Sin datos	暂无数据
+Свободно на диске	Вільно на диску	Free disk space	Espacio libre	可用磁盘空间
+Доступно памяти	Доступно пам’яті	Available memory	Memoria disponible	可用内存
+Не хватает модов	Бракує модів	Missing mods	Faltan mods	缺少模组
+Нет пропусков	Усе на місці	None missing	No falta ninguno	未发现缺失
+Активные моды	Активні моди	Active mods	Mods activos	已启用的模组
+Освободи место для сохранений и обновлений.	Звільни місце для збережень і оновлень.	Free up space for saves and updates.	Libera espacio para guardar y actualizar.	请为存档和更新腾出空间。
+Мало памяти. Закрой лишние программы.	Мало пам’яті. Закрий зайві програми.	Low memory. Close unused apps.	Queda poca memoria. Cierra programas que no uses.	可用内存不足，请关闭不需要的程序。
+Дождись установки модов в Steam.	Дочекайся встановлення модів у Steam.	Wait for Steam to install your mods.	Espera a que Steam instale los mods.	等待 Steam 安装好模组。
+Всё равно запустить	Усе одно запустити	Launch anyway	Iniciar de todos modos	仍然启动
+Последний вылет	Останній збій	Last crash	Último fallo	上次崩溃
+Часть журналов недоступна	Частина журналів недоступна	Some logs are unavailable	Algunos registros no están disponibles	部分日志不可用
+В свежих журналах вылетов не найдено	У свіжих журналах збоїв не знайдено	No crashes found in recent logs	No se encontraron fallos recientes	近期日志中未发现崩溃记录
+Закрой лишние программы и попробуй снова.	Закрий зайві програми та спробуй знову.	Close unused apps and try again.	Cierra los programas que no uses y vuelve a intentarlo.	请关闭不需要的程序后重试。
+Журналы проверяются на этом ПК. Подсказка о причине вылета может быть неточной.	Журнали перевіряються на цьому ПК. Припущення про причину збою може бути неточним.	Logs are checked on this PC. The suggested cause may be inaccurate.	Los registros se analizan en este PC. La causa sugerida puede ser imprecisa.	仅在本机检查日志。推测的崩溃原因可能不准确。
+Копия больше лимита. Увеличь лимит автокопий. Прежние архивы сохранены.	Копія більша за ліміт. Збільш ліміт автокопій. Попередні архіви збережено.	This backup exceeds the limit. Raise the automatic backup size limit. Your previous archives are safe.	La copia supera el límite. Aumenta el tamaño permitido. Se conservan los archivos anteriores.	此备份超出大小限制。请调高自动备份上限。已保留之前的备份。
+Почему вылетела игра?	Чому гра вилетіла?	Why did the game crash?	¿Por qué falló el juego?	游戏为什么崩溃？
+История замеров недоступна.	Історія вимірювань недоступна.	Measurement history is unavailable.	El historial de mediciones no está disponible.	暂时无法读取测量记录。
+История замеров	Історія вимірювань	Storage history	Historial de espacio	空间使用记录
+Первый полный замер станет точкой отсчёта.	Перше повне вимірювання стане точкою відліку.	The first full scan will be your baseline.	La primera medición completa servirá de referencia.	第一次完整测量将作为比较基准。
+Последний замер	Останнє вимірювання	Latest scan	Última medición	上次测量
+Экономия места	Економія місця	Space saved	Espacio ahorrado	节省空间
+Первый замер сохранён	Перше вимірювання збережено	First scan saved	Primera medición guardada	已保存首次测量
+После обновления или сжатия измерь папку ещё раз. Здесь появится разница по картам, модам и сохранениям.	Після оновлення або стиснення виміряй папку знову. Тут з’явиться різниця за картами, модами та збереженнями.	Scan the folder again after updating or compressing. You’ll see how much maps, mods and saves have changed.	Vuelve a medir la carpeta después de actualizar o comprimir. Aquí verás los cambios en mapas, mods y partidas.	更新或压缩后再次测量文件夹。这里会显示地图、模组和存档所占空间的变化。
+Сравнить с	Порівняти з	Compare with	Comparar con	对比
+Без изменений	Без змін	No change	Sin cambios	无变化
+Больше всего изменилась карта	Найбільше змінилася карта	Largest map change	Mayor cambio de mapa	空间变化最大的地图
+До 12 полных замеров этой установки. Данные хранятся на ПК.	До 12 повних вимірювань цієї інсталяції. Дані зберігаються на ПК.	Up to 12 full scans for this installation, stored on your PC.	Se guardan hasta 12 mediciones completas de esta instalación en el PC.	本机最多保存此安装的 12 次完整测量记录。
+Замер не сохранён в историю.	Вимірювання не збережено в історії.	This scan was not saved to history.	No se guardó esta medición.	本次测量未存入记录。
+Проверим архив с GitHub, сохраним текущую версию и перезапустим лаунчер. Ярлык останется прежним. Бета без цифровой подписи.	Перевіримо архів із GitHub, збережемо поточну версію та перезапустимо лаунчер. Ярлик не зміниться. Бета без цифрового підпису.	We’ll check the GitHub download, save your current version and restart the launcher. Your shortcut stays the same. This beta is unsigned.	Verificaremos la descarga de GitHub, guardaremos la versión actual y reiniciaremos el lanzador. Se conserva el acceso directo. Beta sin firma digital.	我们会验证从 GitHub 下载的文件，保留当前版本并重启启动器。快捷方式不变。测试版未进行数字签名。
+Обновления устанавливаются только по твоей команде. Игры, моды и сохранения остаются на месте.	Оновлення встановлюються лише за твоєю командою. Ігри, моди та збереження залишаються на місці.	You choose when to install updates. Your games, mods and saves stay in place.	Tú decides cuándo instalar las actualizaciones. Tus juegos, mods y partidas se conservan.	只会在你选择时安装更新。游戏、模组和存档都会保留。
+Обновить и перезапустить	Оновити й перезапустити	Update and restart	Actualizar y reiniciar	更新并重启
+Прошлая версия	Попередня версія	Previous version	Versión anterior	上一个版本
+Вернуть версию	Повернути версію	Roll back	Volver a la anterior	回退版本
+Вернуть версию?	Повернути версію?	Restore the previous version?	¿Volver a la versión anterior?	恢复上一个版本？
+Лаунчер проверит сохранённую копию и перезапустится. В старой версии могут быть свои настройки.	Лаунчер перевірить збережену копію та перезапуститься. У старій версії можуть бути власні налаштування.	The launcher will check the saved copy and restart. The older version may have its own settings.	El lanzador comprobará la copia guardada y se reiniciará. La versión anterior puede tener sus propios ajustes.	启动器会验证保存的副本并重启。旧版本可能有独立的设置。
+Не удалось скачать обновление с GitHub. Проверь подключение.	Не вдалося завантажити оновлення з GitHub. Перевір підключення.	Could not download the update from GitHub. Check your connection.	No se pudo descargar la actualización de GitHub. Revisa tu conexión.	无法从 GitHub 下载更新。请检查网络连接。
+С друзьями	З друзями	Friends	Con amigos	与好友
+Соло	Соло	Solo	En solitario	单人
+Хардкор	Хардкор	Hardcore	Extremo	硬核
+Локальный мир	Локальний світ	Local world	Mundo local	本地世界
+Steam откроет ARK. В меню локальной игры выбери эту карту. Сохранение загрузит сама игра.	Steam відкриє ARK. У меню локальної гри вибери цю карту. Гра завантажить збереження.	Steam will open ARK. Choose this map in the Host/Local menu. ARK will load your save.	Steam abrirá ARK. Elige este mapa en la partida local. ARK cargará tu partida guardada.	Steam 将启动 ARK。请在主机/本地游戏菜单中选择此地图，ARK 将加载存档。
+Играть через Steam	Грати через Steam	Play through Steam	Jugar desde Steam	通过 Steam 启动
+История	Історія	History	Historial	历史记录
+Здесь учтена вся папка ARK, включая моды и сохранения. Размер без сжатия рассчитан по файлам. Игра не изменена.	Ураховано всю папку ARK, зокрема моди й збереження. Розмір без стиснення розраховано за файлами. Гру не змінено.	This covers the entire ARK folder, including mods and saves. The uncompressed size is estimated from these files. The game is unchanged.	Incluye toda la carpeta de ARK, con mods y partidas. Los archivos permiten estimar el tamaño sin compresión. El juego no se ha modificado.	统计了整个 ARK 文件夹，包括模组和存档。未压缩大小根据文件估算。游戏文件未改变。

@@ -42,10 +42,10 @@ jobs:
           compression-level: 0
           retention-days: 30
 
-  beta_24:
-    name: Publish the tested 2.4 Beta 2 archive
+  beta_25:
+    name: Publish the tested 2.5 Beta 1 archive
     # One explicit release on this repository. No checkout or build with a write token.
-    if: github.event_name == 'push' && github.repository == 'TogenTN/ARK-Lite' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release ARK Lite 2.4 Beta 2'
+    if: github.event_name == 'push' && github.repository == 'TogenTN/ARK-Lite' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release ARK Lite 2.5 Beta 1'
     needs: windows
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -62,8 +62,8 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$BUNDLE_ID" =~ ^[0-9]+$ ]]
-          file=ARK-Lite-2.4-Windows-x64.zip
-          tag=v2.4.0-beta.2
+          file=ARK-Lite-2.5-Windows-x64.zip
+          tag=v2.5.0-beta.1
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$BUNDLE_ID/zip" > "$file"
           digest=$(sha256sum "$file" | cut -d ' ' -f1)
           test "$digest" = "${BUNDLE_DIGEST#sha256:}"
@@ -75,29 +75,33 @@ jobs:
           unzip -p "$file" SHA256SUMS.txt | tr -d '\r' | grep -iFx "$exe  ArkLite.exe"
           printf '%s  %s\n%s  ArkLite.exe\n' "$digest" "$file" "$exe" > SHA256SUMS.txt
           cat > notes.md <<'NOTES'
-          **[Download ARK Lite 2.4 Beta 2 for Windows x64](https://github.com/TogenTN/ARK-Lite/releases/download/v2.4.0-beta.2/ARK-Lite-2.4-Windows-x64.zip)** · [English guide](https://github.com/TogenTN/ARK-Lite/blob/v2.4.0-beta.2/docs/en/Start.txt) · [Русская инструкция](https://github.com/TogenTN/ARK-Lite/blob/v2.4.0-beta.2/docs/ru/Start.txt)
+          **[Download ARK Lite 2.5 Beta 1 for Windows x64](https://github.com/TogenTN/ARK-Lite/releases/download/v2.5.0-beta.1/ARK-Lite-2.5-Windows-x64.zip)** · [English guide](https://github.com/TogenTN/ARK-Lite/blob/v2.5.0-beta.1/docs/en/Start.txt) · [Русская инструкция](https://github.com/TogenTN/ARK-Lite/blob/v2.5.0-beta.1/docs/ru/Start.txt)
 
-          ### What changed since Beta 1
+          ### What’s new in 2.5
 
-          The About window could still show 2.3. Press **F1 → About and licenses** to see `v2.4.0-beta.2`. The launcher header and exported benchmark card now show **2.4 β2**. These labels come from the build. Compression, game files and server settings are unchanged.
+          - Resume your last server or hosted world. For local saves, ARK Lite shows the latest map to pick in the game.
+          - Get a warning about missing mods, low memory or low disk space before launch. Check recent crashes under **Tools → Diagnostics**.
+          - Compare full folder scans in **History**. Choose from four server presets and set limits for automatic backups.
+          - Future updates support **Update and restart** and **Roll back**. Keep all seven files together.
 
-          **Updating from Beta 1** — Open **Settings → ARK Lite updates → Check now → Install side by side**. Choose a folder, then close the old launcher and run the new `ArkLite.exe`. Point any existing shortcut at the new copy. No need to reinstall or recompress ARK.
+          From 2.4, use **Settings → ARK Lite updates → Check now → Install side by side**. For a manual installation, extract the whole ZIP outside the game and launch `ArkLite.exe`. No need to reinstall or compress ARK again.
 
-          For a first install or an upgrade from 2.3, extract the ZIP into a new folder outside the game. Windows 10/11 x64, local NTFS and a Steam copy of ARK: Survival Evolved are required. No sign-in to ARK Lite is needed to compress files, measure space or host locally. Use Steam to play.
+          ### Что нового в 2.5
 
-          ### Что изменилось в Beta 2
+          - **Продолжить** вернёт к серверу или своему миру. Для локального сохранения лаунчер покажет карту, которую нужно выбрать в игре.
+          - Перед запуском появится предупреждение, если мало памяти, места или не хватает модов. Разбор вылетов находится в **Инструменты → Диагностика**.
+          - В **Истории** можно сравнивать замеры папки. Для сервера добавили четыре набора рейтов, для автокопий можно выбрать количество и размер.
+          - В следующих обновлениях доступны **Обновить и перезапустить** и **Вернуть версию**. Держи все семь файлов в одной папке.
 
-          Раньше в справке могла остаться надпись «2.3». Нажми **F1 → О программе и лицензии**, чтобы увидеть `v2.4.0-beta.2`. В шапке и на карточке замеров теперь видно **2.4 β2**. Версия берётся из самой сборки. Сжатие, файлы игры и настройки сервера не изменились.
+          С 2.4 выбери **Настройки → Обновления ARK Lite → Проверить → Установить рядом**. Для ручной установки распакуй весь ZIP вне игры и запусти `ArkLite.exe`. Заново сжимать игру не нужно.
 
-          **Обновление с Beta 1** — открой **Настройки → Обновления ARK Lite → Проверить → Установить рядом**. Выбери папку. Закрой старый лаунчер и запусти новый `ArkLite.exe`. Если пользуешься ярлыком, укажи в нём путь к новой копии. Переустанавливать или заново сжимать ARK не нужно.
+          Windows 10/11 x64 · NTFS · ARK: Survival Evolved on Steam. No sign-in to the launcher is needed to compress, measure or host locally. Use Steam to play.
 
-          При первой установке или переходе с 2.3 распакуй ZIP в новую папку вне игры. Для сжатия, замера и запуска локального сервера вход в Steam через лаунчер не нужен.
-
-          **Unsigned beta · Бета без цифровой подписи.** Back up important saves. Сохрани копию важных миров. [Test report](https://github.com/TogenTN/ARK-Lite/blob/v2.4.0-beta.2/TESTS.md) · [Что проверено](https://github.com/TogenTN/ARK-Lite/blob/v2.4.0-beta.2/TESTS.ru.md) · [Feedback / Отзывы](https://github.com/TogenTN/ARK-Lite/issues/1)
+          **Unsigned beta · Бета без цифровой подписи.** Back up important saves. Сохрани копию важных миров. [Test report](https://github.com/TogenTN/ARK-Lite/blob/v2.5.0-beta.1/TESTS.md) · [Что проверено](https://github.com/TogenTN/ARK-Lite/blob/v2.5.0-beta.1/TESTS.ru.md) · [Feedback / Отзывы](https://github.com/TogenTN/ARK-Lite/issues/1)
           NOTES
           printf '\n[Windows build](%s/%s/actions/runs/%s) · [Source commit](%s/%s/commit/%s)\n\nZIP SHA-256\n\n    %s\n' \
             "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" \
             "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_SHA" "$digest" >> notes.md
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title 'ARK Lite 2.4 Beta 2' --prerelease --latest=false --notes-file notes.md \
+            --title 'ARK Lite 2.5 Beta 1' --prerelease --latest=false --notes-file notes.md \
             "$file" SHA256SUMS.txt

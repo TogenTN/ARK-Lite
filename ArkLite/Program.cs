@@ -2,9 +2,11 @@ using System.Windows;
 namespace ArkLite;
 internal static class Program
 {
+    internal const string Instance=@"Local\ArkLite_346110_1";
     [STAThread]
     public static void Main(string[] args)
     {
+        if(args is ["--finish-update"]){Environment.ExitCode=AppSwitch.Worker();return;}
         bool test=args.Length==1 && args[0]=="--self-check";
         try {
             if(test) {
@@ -31,7 +33,7 @@ internal static class Program
                 if(typeof(Launcher).Assembly.GetManifestResourceStream("ArkLite.Notices") is not {Length:>30000})throw new InvalidDataException();
                 application.Shutdown();return;
             }
-            using var guard=new Mutex(true,@"Local\ArkLite_346110_1",out var fresh);
+            using var guard=new Mutex(true,Instance,out var fresh);
             if(!fresh){MessageBox.Show(L.S("ARK Lite уже открыт. Переключись в окно лаунчера."),"ARK Lite");return;}
             var app=CreateApp();
             string? file=args.Length==1&&args[0].EndsWith(".arklite",StringComparison.OrdinalIgnoreCase)?Path.GetFullPath(args[0]):null;

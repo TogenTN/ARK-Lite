@@ -19,7 +19,11 @@ internal sealed partial class Launcher
             var world=Recovery.Inspect(root,folder);
             if(world.Count==0||world.Fingerprint==lastFingerprint||world.LastUtc>DateTime.UtcNow.AddSeconds(-12).Ticks)return;
             string where=BackupFolder(root);
-            if(Recovery.Archives(where).Sum(a=>a.Size)+world.Bytes>20L*Storage.GiB){
+            if(settings.Retention is {Valid:true}&&world.Fingerprint==settings.AutoFingerprint&&
+                settings.AutoArchive is {Length:>0 and <180} archive&&Path.GetFileName(archive)==archive&&
+                archive.StartsWith("world-",StringComparison.Ordinal)&&archive.EndsWith(".zip",StringComparison.Ordinal)&&
+                File.Exists(Path.Combine(where,archive)))return;
+            if(settings.Retention==null&&Recovery.Archives(where).Sum(a=>a.Size)+world.Bytes>20L*Storage.GiB){
                 settings=settings with{Snapshots=false};snapshots.Stop();Save2();
                 Info(L.S("Лимит автокопий"),L.S("Архивы с новой копией могут занять более 20 ГиБ. Автокопии приостановлены. Перенеси старые архивы на другой диск и снова включи их. Существующие архивы сохранены."));return;
             }
@@ -31,16 +35,45 @@ internal sealed partial class Launcher
     void CreateBackup(string root,string folder,bool automatic=false)
     {
         string where=BackupFolder(root);
+        var policy=automatic&&Planning(root,folder)&&settings.Retention is {Valid:true}?settings.Retention:null;
         WorkTask(job=>{
             var w=Recovery.Inspect(root,folder);
-            var copy=Recovery.Create(root,folder,where,job,Storage.Reserve);
+            var copy=Recovery.Create(root,folder,where,job,Storage.Reserve,policy?.Bytes);
+            bool trimmed=policy==null||AutoCopies.Prune(where,copy,policy,job.Token);
             return Task.FromResult<Action>(()=>{
-                if(Planning(root,folder))lastFingerprint=w.Fingerprint;
+                if(automatic&&Planning(root,folder)){
+                    lastFingerprint=w.Fingerprint;
+                    if(policy!=null){
+                        settings=settings with{AutoFingerprint=w.Fingerprint,AutoArchive=Path.GetFileName(copy.Path),Snapshots=trimmed};
+                        if(!trimmed)snapshots.Stop();
+                        Save2();
+                    }
+                }
                 lastBackup=DateTime.Now;backupStatus=L.S("Проверено ")+lastBackup.ToString("dd.MM · HH:mm");
                 if(!automatic)Info(L.S("Копия проверена"),folder+"   ·   "+copy.Count+L.S(" файлов    ·    ")+SizeText(copy.Size)+"\n"+copy.Path,()=>Backups(),L.S("К резервным копиям"));
+                else if(!trimmed)Info(L.S("Лимит автокопий"),L.S("Новая копия сохранена. Не удалось проверить или убрать старый архив. Автокопии приостановлены."),()=>Backups());
                 else Draw();
             });
         });
+    }
+    void AutoSettings(string root,string selected,bool on,Action back)
+    {
+        var old=settings.Retention is {Valid:true} r?r:new AutoPolicy();
+        var c=Dialog(on?L.S("Лимит автокопий"):L.S("Включить автокопии?"),711,539,back);
+        c.T(selected,30,72,652,18,Mint,650).ToolTip=selected;
+        c.Para(L.S("Каждые 30 минут, пока открыт лаунчер. Создаём копию, если выбранный мир изменился. Прежний выбор мира заменится."),30,116,650,90,16,Sub);
+        var count=c.SelectOne(L.S("Хранить копий"),AutoPolicy.Counts.Select(i=>i.ToString()).ToArray(),Array.IndexOf(AutoPolicy.Counts,old.Keep),31,215,309);
+        var size=c.SelectOne(L.S("Общий размер"),AutoPolicy.Sizes.Select(i=>Catalog.SimpleSize(i*1_000_000_000L)).ToArray(),Array.IndexOf(AutoPolicy.Sizes,old.LimitGB),367,215,313);
+        c.Para(L.S("Если превышен любой лимит, после проверки новой копии удалим самые старые автокопии этого мира. Ручные копии и архивы из 2.4 останутся."),31,319,646,123,16,Gold);
+        c.Action(L.S("Назад"),30,458,174,51,back,"back");
+        c.Action(on?L.S("Сохранить"):L.S("Включить"),388,458,293,51,()=>{
+            if(count.SelectedIndex<0||size.SelectedIndex<0)return;
+            var rule=new AutoPolicy(AutoPolicy.Counts[count.SelectedIndex],AutoPolicy.Sizes[size.SelectedIndex]);
+            settings=settings with{Snapshots=true,AutoRoot=root,AutoFolder=selected,Retention=rule,AutoFingerprint=null,AutoArchive=null};
+            lastFingerprint=null;Save2();
+            if(!preview){snapshots.Stop();snapshots.Start();}
+            back();
+        },"check",true);
     }
     void Backups(int step=0)
     {
@@ -82,17 +115,20 @@ internal sealed partial class Launcher
         c.T(active==null?L.S("Есть только архив"):L.F($"{active.Count} файлов   ·   {SizeText(active.Bytes)}"),460,169,201,15,Sub,600);
         if(active!=null)c.Action(L.S("Создать копию"),660,153,190,52,()=>CreateBackup(root,selected),"save",true);
         var on=Planning(root,selected);
-        var toggle=c.Hit(L.S("Копии каждые 30 минут"),30,224,822,61,()=>{
-            void Set(){
-                settings=settings with{Snapshots=!on,AutoRoot=root,AutoFolder=selected};lastFingerprint=null;Save2();
-                if(on)snapshots.Stop();else if(!preview){snapshots.Stop();snapshots.Start();}
-                BackupRows(root,available,existing,step);
-            }
-            if(on)Set();
-            else Question(L.S("Включить автокопии?"),selected+L.S("\nРаз в 30 минут, пока открыт ARK Lite, проверяется один выбранный мир. При изменениях создаётся копия. Общий лимит для автокопирования 20 ГиБ, удаления старых копий нет. Прежний выбор мира заменится."),L.S("Включить"),Set,()=>BackupRows(root,available,existing,step));
+        void Return()=>BackupRows(root,available,existing,step);
+        void Setup()=>AutoSettings(root,selected,on,Return);
+        var toggle=c.Hit(L.S("Копии каждые 30 минут"),30,224,on?622:822,61,()=>{
+            if(!on){Setup();return;}
+            settings=settings with{Snapshots=false};lastFingerprint=null;
+            snapshots.Stop();Save2();Return();
         },Card,Line).Face();
-        toggle.Toggle(16,20,on);toggle.T(L.S("Автокопии при изменениях"),72,7,583,16,Text,600);
-        toggle.T(L.S("Раз в 30 минут, пока открыт лаунчер. Только для выбранной папки."),72,33,714,13,Sub);
+        toggle.Toggle(16,20,on);toggle.T(L.S("Автокопии при изменениях"),72,7,531,16,Text,600);
+        if(on){
+            var rule=settings.Retention;
+            string label=rule==null?L.S("Без удаления старых копий"):L.S("Хранить копий")+"   ·   "+rule.Keep+"   ·   "+Catalog.SimpleSize(rule.Bytes);
+            toggle.T(L.S("Каждые 30 минут")+"   ·   "+label,72,33,536,13,Sub);
+            c.Action(L.S("Лимиты"),664,229,188,51,Setup,"balance");
+        }else toggle.T(L.S("Раз в 30 минут, пока открыт лаунчер. Только для выбранной папки."),72,33,714,13,Sub);
         c.T(L.S("Архивы  ·  ")+selected,31,307,603,18,Text,650);
         var archives=existing.Where(x=>EqualRoot(x.Folder,selected)).ToArray();
         c.Pager(step,archives.Length,4,681,297,s=>BackupRows(root,available,existing,s));
@@ -101,7 +137,8 @@ internal sealed partial class Launcher
             int y=349+51*i++;
             c.T(new DateTime(archive.Time,DateTimeKind.Utc).ToLocalTime().ToString("dd.MM.yyyy   HH:mm:ss"),31,y+7,205,15,Text,600);
             c.T(archive.Count+L.S(" файлов"),264,y+8,150,14,Sub);
-            c.T(SizeText(archive.Size),420,y+8,220,14,Mint,600);
+            c.T(SizeText(archive.Size),420,y+8,122,14,Mint,600);
+            if(archive.Managed)c.T(L.S("Авто"),550,y+8,95,14,Sub,600);
             c.Action(L.S("Восстановить"),660,y,191,39,()=>{
                 Question(L.S("Восстановить сохранение?"),selected+L.S("\nДля восстановления закрой ARK и выделенный сервер. Копия будет проверена. Текущий каталог целиком сохранится в соседней папке с префиксом _arklite-before-."),L.S("Восстановить"),()=>{
                     WorkTask(j=>{

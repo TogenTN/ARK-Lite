@@ -103,7 +103,7 @@ internal sealed partial class Launcher
     void StartedWorld(string root,ServerPlan plan)
     {
         var entry=new WorldStart(root,plan.Info.Map,plan.Save,DateTime.UtcNow);
-        settings=settings with{Started=(settings.Started??[]).Where(x=>x!=null&&
+        settings=settings with{Recent=PlayTarget.Local(root,entry.Map,entry.Save),RecentUtc=entry.Utc.Ticks,Started=(settings.Started??[]).Where(x=>x!=null&&
             !(EqualRoot(x.Root,root)&&x.Map==entry.Map&&EqualRoot(x.Save,entry.Save))).Prepend(entry).Take(100).ToArray()};
         KeepHost(plan);
     }

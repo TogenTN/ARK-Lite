@@ -5,7 +5,7 @@ namespace ArkLite;
 internal sealed record WorldFolderInfo(string Name,int Count,long Bytes,long LastUtc,string Fingerprint);
 internal sealed record SavedItem(string File,long Length,long Time,string Hash);
 internal sealed record Snapshot(int Format,string Folder,long Time,List<SavedItem> Items);
-internal sealed record ArchiveInfo(string Path,string Folder,long Time,long Size,int Count);
+internal sealed record ArchiveInfo(string Path,string Folder,long Time,long Size,int Count,bool Managed=false);
 internal static class Recovery
 {
     const long Spare=512L*1024*1024;
@@ -102,6 +102,11 @@ internal static class Recovery
         }
         return state;
     }
+    internal static bool SameWorld(ZipArchive zip,ArchiveInfo entry)
+    {
+        var meta=Metadata(zip);
+        return meta.Folder==entry.Folder&&meta.Time==entry.Time&&meta.Items.Count==entry.Count;
+    }
     internal static ArchiveInfo[] Archives(string location)
     {
         var list=new List<ArchiveInfo>();PathRules.CheckNoLinks(location);
@@ -110,13 +115,14 @@ internal static class Recovery
             if(file.Attributes.HasFlag(FileAttributes.ReparsePoint))continue;
             try{
                 using var f=SingleFile.OpenStable(file.FullName);using var zip=new ZipArchive(f,ZipArchiveMode.Read);
-                var m=Metadata(zip);list.Add(new(file.FullName,m.Folder,m.Time,file.Length,m.Items.Count));
+                var m=Metadata(zip);list.Add(new(file.FullName,m.Folder,m.Time,file.Length,m.Items.Count,
+                    zip.Comment==AutoCopies.Marker&&AutoCopies.Named(file.FullName,m.Time)));
             }catch(Exception e)when(e is IOException or UnauthorizedAccessException or InvalidDataException or JsonException or Win32Exception){}
         }
         return list.OrderByDescending(a=>a.Time).ToArray();
     }
     // Never include game configuration (which can contain server credentials) or unrelated folders.
-    internal static ArchiveInfo Create(string root,string folder,string location,Job job,long reserve=Spare)
+    internal static ArchiveInfo Create(string root,string folder,string location,Job job,long reserve=Spare,long? autoLimit=null)
     {
         string source=Source(root,folder);var state=Inspect(root,folder);
         var files=Content(source);
@@ -136,6 +142,7 @@ internal static class Recovery
             using(var stream=new FileStream(tmp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){
                 created=true;Storage.EnsureLocation(stream.SafeFileHandle,tmp);
                 using var zip=new ZipArchive(stream,ZipArchiveMode.Create,true,Encoding.UTF8);
+                if(autoLimit.HasValue)zip.Comment=AutoCopies.Marker;
                 foreach(var info in files){
                     job.WaitAsync().GetAwaiter().GetResult();
                     PathRules.CheckRelative(info.Name);
@@ -150,6 +157,10 @@ internal static class Recovery
             }
             using(var stream=SingleFile.OpenStable(tmp))
             using(var zip=new ZipArchive(stream,ZipArchiveMode.Read)){
+                if(autoLimit is long limit){
+                    if(stream.Length>limit)throw new IOException(L.S("Копия больше лимита. Увеличь лимит автокопий. Прежние архивы сохранены."));
+                    result=Path.Combine(location,basename+"-auto-"+AutoCopies.Digest(stream,job.Token)+".zip");
+                }
                 var meta=Metadata(zip);
                 foreach(var item in meta.Items){
                     job.WaitAsync().GetAwaiter().GetResult();
@@ -163,7 +174,7 @@ internal static class Recovery
             job.Token.ThrowIfCancellationRequested();File.Move(tmp,result,false);
             created=false;
         }finally{if(created)DropTemporary(tmp);}
-        return new(result,folder,tick,new FileInfo(result).Length,files.Length);
+        return new(result,folder,tick,new FileInfo(result).Length,files.Length,autoLimit.HasValue);
     }
     // Restore from this installation's backup directory only. The former world is retained in full.
     internal static string Restore(string root,string location,ArchiveInfo choice,Job job,long reserve=Spare)

@@ -101,7 +101,12 @@ internal static class WorldRates
 }
 internal sealed class RateDraft
 {
-    internal static readonly decimal[][] Presets=[[1,1,1,1,1,1],[2,3,2,5,5,.5m],[5,10,5,20,15,.1m]];
+    // Index 1 keeps the former Comfort rates. A preset never changes server access,
+    // map, save, mods, single-player bonuses or custom advanced multipliers.
+    internal static readonly decimal[][] Presets=[
+        [1,1,1,1,1,1], [2,3,2,5,5,.5m], [5,10,5,20,15,.1m],
+        [2,5,3,8,8,.35m], [.75m,.8m,.75m,1,1,1]];
+    internal static string[] Names=>[L.S("По 1×"),L.S("С друзьями"),L.S("Быстрый рост"),L.S("Соло"),L.S("Хардкор")];
     readonly ServerPlan plan;
     readonly Dictionary<string,decimal> values;
     readonly Dictionary<string,decimal> modified=[];

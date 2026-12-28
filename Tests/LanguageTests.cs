@@ -31,7 +31,7 @@ internal static partial class Program
                 Layout();
                 Assert(Children<Button>(ui.Page).Any(b=>(string)b.Tag=="Language"),"globally available");
                 Assert(Children<TextBlock>(ui.Page).Any(t=>t.Text==lang.Id.ToUpperInvariant()),"indicator");
-                if(i is 34 or 37 or 65 or 66 or 67 or 70 or 71){
+                if(i is 34 or 37 or 65 or 66 or 67 or 70 or 71 or 85 or 86 or 91 or 92 or 93 or 98){
                     var text=string.Join(' ',Children<TextBlock>(ui.Page).Select(t=>t.Text));
                     Assert(!Regex.IsMatch(text,@"XPRESS|LZX|AUTO|[MG]iB|[МГ][иі]Б"),"plain language on "+lang.Id+" "+i);
                     Assert(text.Contains(L.S("Для сжатия и запуска локального сервера вход в Steam не нужен.")),"Steam notice "+lang.Id+" "+i);
@@ -61,6 +61,11 @@ internal static partial class Program
                     Assert(Children<TextBlock>(ui.Page).Any(t=>t.Text.Contains(ReleaseNumber.Current.Tag)),"update version "+lang.Id);
                     Assert(Children<Button>(ui.Page).Any(b=>b.IsEnabled&&(string)b.Tag==L.S("Установить рядом")),"newer release offered "+lang.Id);
                 }
+                if(i is 91 or 92 or 93 or 98){
+                    Assert(Children<Button>(ui.Page).Any(b=>b.IsEnabled&&(string)b.Tag==L.S("Продолжить")),"quick return "+lang.Id);
+                    Assert(Children<Button>(ui.Page).Any(b=>b.IsEnabled&&(string)b.Tag==L.S("Играть")),"Steam still available "+lang.Id);
+                }
+                if(i==83)Assert(Children<Button>(ui.Page).Any(b=>b.IsEnabled&&(string)b.Tag==L.S("Обновить и перезапустить")),"in place update "+lang.Id);
                 screens++;
             }
         }

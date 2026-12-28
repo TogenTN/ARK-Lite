@@ -30,7 +30,8 @@ internal sealed partial class Launcher
     {
         WorkspaceHero(L.S("СИСТЕМА"),L.S("Инструменты"),L.S("Настройки компьютера, ресурсы игры и сохранения."));
         var c=view;
-        c.T(L.S("Нагрузка на компьютер"),36,213,420,21,Text,650);
+        c.T(L.S("Нагрузка на компьютер"),36,213,377,21,Text,650);
+        c.Action(L.S("Диагностика"),426,206,222,46,Diagnostics,"shield",false,true,Mint);
         c.Action(L.S("Тест в игре"),664,206,241,46,BenchmarkHome,"fast",false,true,Mint);
         c.Action(L.S("Подробнее"),915,206,166,46,MetricsWindow,"pulse",false,true,Mint);
         var cols=new[]{L.S("Процессор"),L.S("Видеокарта · 3D"),L.S("Оперативная память")};

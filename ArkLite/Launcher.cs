@@ -71,6 +71,7 @@ internal sealed partial class Launcher : Window
         var prev=installed;
         libraries.Clear();libraries.AddRange(libs);
         if(prev?.Mark!=active?.Mark||prev?.Lib!=active?.Lib)scan=null;
+        if(prev?.Lib!=active?.Lib){lastFailure=null;lastMap=null;probedGame=null;lastInventory=null;}
         installed=active;
         var resume=libs.FirstOrDefault(x=>File.Exists(x.Recipe));
         if(initial||library==null||!libs.Contains(library))
@@ -159,8 +160,7 @@ internal sealed partial class Launcher : Window
         photo.T("ARK",34,11,331,100,Text,900,face:Heavy);
         photo.T("S U R V I V A L   E V O L V E D",42,132,359,17,"#F2F7F8",700);
         if(playable) {
-            photo.Action(L.S("Играть"),40,186,167,51,LaunchGame,"play",true,fs:18);
-            photo.Action(L.S("Папка игры"),219,186,157,51,OpenFolder,"folder",false,false,Text);
+            PlayButtons(photo);
         }else{
             var link=photo.Hit(L.S("Как это работает"),41,189,215,43,Help,"#A9111F29","#66577B84").Face();
             link.Icon("shield",14,10,23,Mint);

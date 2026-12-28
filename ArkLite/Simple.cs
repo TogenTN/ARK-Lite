@@ -39,7 +39,8 @@ internal sealed partial class Launcher
         var config=InstalledSelection(game);
         string branchLabel=game.Version.Length>0 ? L.F($"Версия {game.Version}") : game.Branch?.Label() ?? game.BranchId;
         view.Dot(40,338,9,Mint);
-        view.T(branchLabel,61,329,624,16,Sub,600).ToolTip=game.BranchId;
+        view.T(branchLabel,61,329,UnreadCrash?320:624,16,Sub,600).ToolTip=game.BranchId;
+        if(UnreadCrash)view.Action(L.S("Почему вылетела игра?"),388,317,386,45,Diagnostics,"info",false,true,Gold);
         view.Action(L.S("Карты и версия"),850,314,233,52,()=>Go(Deck.Game,false,true),"maps",false,true,Sub);
         InviteCard(36,0,L.S("Мой сервер"),L.S("Открыть мир для друзей"),"rack",Deck.Host);
         InviteCard(571,6,L.S("К другу"),L.S("По приглашению или адресу"),"people",Deck.Friends);
@@ -47,13 +48,24 @@ internal sealed partial class Launcher
         var last=scan?.Used??LastFor(game);
         var resume=Resuming(game);
         c.Icon("disk",24,21,21,Mint);
-        c.T(last.HasValue?L.S("Игра по последней проверке"):L.S("Прогноз после сжатия"),55,19,301,15,Sub,550);
-        c.T("≈ "+Catalog.SimpleSize(last??config.Estimate),22,43,317,30,Text,700);
-        if(last is long used && game.Raw>used && used>=0){
+        var latestScan=lastInventory?.Samples.FirstOrDefault();
+        bool fresh=latestScan!=null&&latestScan.SameGame(game.Build,preview?0:LogStamp(game.Lib));
+        if(fresh&&latestScan!=null){
+            c.T(L.S("На диске")+"  ·  "+latestScan.Utc.ToLocalTime().ToString("g",L.Culture),55,19,291,15,Sub,550);
+            c.T(Catalog.SimpleSize(latestScan.Disk),22,43,317,30,Text,700);
+            double percent=latestScan.Plain>0?100d*latestScan.Saved/latestScan.Plain:0;
+            c.T(L.F($"Экономия {Catalog.SimpleSize(latestScan.Saved)} · {percent:0.#}%"),25,88,330,15,Mint,600);
+        }else{
+            c.T(last.HasValue?L.S("Игра по последней проверке"):L.S("Прогноз после сжатия"),55,19,301,15,Sub,550);
+            c.T("≈ "+Catalog.SimpleSize(last??config.Estimate),22,43,317,30,Text,700);
+        }
+        if(!fresh&&last is long used && game.Raw>used && used>=0){
             var saved=game.Raw-used;
             c.T(L.F($"Экономия {Catalog.SimpleSize(saved)} · {100d*saved/game.Raw:0.#}%"),25,88,330,15,Mint,600);
         }
         c.Action(L.S("Измерить папку"),16,111,209,37,()=>MeasureFolder(game),"scan",false,true,Sub,14);
+        if(lastInventory is {Samples.Length:>0} savedLog)
+            c.Action(L.S("История"),224,111,121,37,()=>HistoryView(savedLog,Dismiss),"",false,true,Mint,14);
         c.Box(358,24,1,110,Line,0);
         c.T(L.S("Режим сжатия"),390,24,272,15,Sub);
         c.T(mode.Label(),389,50,270,22,Text,650);

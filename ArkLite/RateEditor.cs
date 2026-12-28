@@ -38,18 +38,19 @@ internal sealed partial class Launcher
                 f.T(groups[i],48,13,147,16,group==i?Text:Sub,600);
             }
             c.Box(246,113,1,445,Line,0);
-            string[] presets=[L.S("По 1×"),L.S("Комфорт"),L.S("Быстрый рост")];
+            var presets=RateDraft.Names;
             var profileBar=c.Panel(272,113,665,54);
             void Presets(int active)
             {
                 profileBar.Children.Clear();
-                for(int i=0;i<presets.Length;i++){
-                    int n=i;
-                    var f=profileBar.Hit(presets[i],i*161,0,152,43,()=>{draft.Preset(n);Render(0);},
-                        i==active?Deep:Card,i==active?Mint:Line).Face();
-                    f.T(presets[i],4,10,144,15,i==active?Mint:Sub,600,TextAlignment.Center);
+                int[] order=[0,3,1,4,2];
+                for(int i=0;i<order.Length;i++){
+                    int n=order[i];
+                    var button=profileBar.Hit(presets[n],i*134,0,126,43,()=>{draft.Preset(n);Render(0);},
+                        n==active?Deep:Card,n==active?Mint:Line);
+                    button.Face().T(presets[n],4,10,118,15,n==active?Mint:Sub,600,TextAlignment.Center);
+                    button.ToolTip=string.Join("\n",RateDraft.Presets[n].Select((v,k)=>Rates.Titles[k]+"  ×"+v.ToString("0.##",L.Culture)));
                 }
-                profileBar.T(active<0?L.S("Свой набор"):L.S("6 рейтов"),489,11,168,14,Sub,500,TextAlignment.Right);
             }
             if(group==0)Presets(draft.Selected);
             else profileBar.T(groups[group],1,4,656,23,Text,650);

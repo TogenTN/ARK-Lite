@@ -21,7 +21,7 @@ The launcher rounds 48.64% to 49% in a whole-percent display. In binary units th
 - Steam reports 465,405,461,158 bytes. ARK Lite scanned 80,354 eligible files, skipped none for access errors and calculated 226,377,715,712 bytes saved. Subtracting this from the Steam size gives 239,027,745,446 bytes. The Steam manifest alone does not track Windows compression.
 - The independent [folder inventory](scripts/Measure-Ark.ps1) counted 130,040 files, zero errors and zero skipped links. The files contain 468,132,638,206 logical bytes. Rounding each file to a cluster gives 468,374,859,776 bytes before compression. The measured allocation is 241,997,144,064 bytes after compression. Both calculations give exactly 226,377,715,712 bytes saved.
 - The [folder measurement](ArkLite/SpaceReport.cs) uses Windows [GetCompressedFileSizeW](https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getcompressedfilesizew) and rounds by cluster. It counts paths, skips reparse points, and does not measure filesystem metadata, alternate streams or other folders. Sparse files or multiple hard links can affect the result.
-- In ARK Lite 2.4, choose **My game → Measure folder**. Alternatively, close ARK, wait for Steam to finish updates, and run this in PowerShell 7 from the source folder with your own ARK path.
+- In ARK Lite 2.5, choose **My game → Measure folder**. Alternatively, close ARK, wait for Steam to finish updates, and run this in PowerShell 7 from the source folder with your own ARK path.
 
 ```powershell
 .\scripts\Measure-Ark.ps1 -GamePath 'D:\SteamLibrary\steamapps\common\ARK'
@@ -43,6 +43,21 @@ Use the same folder and units for both readings. Compressing a game changes its 
 For example, if a scene normally runs at 60 FPS, roughly 60 FPS is a reasonable starting assumption under the same GPU limit. This example is illustrative. Windows [decompresses files as they are read](https://learn.microsoft.com/windows/win32/api/wofapi/nf-wofapi-wofsetfiledatalocation). The launcher can be closed during play.
 
 For a matched test, use one local save, the same build, mods, resolution, graphics settings and frame cap. Restart the game between runs. Keep cold and warm runs separate. Time from confirming **The Island** to the first controllable frame. Record FPS for the next 60 seconds on the same route. Compare the median of at least three runs per state. Include your drive, CPU and GPU. There is no need to expand your only working copy just to provide data.
+
+## 2.5 Beta 1 checks
+
+A second folder scan with 2.5 on 28 December 2026 counted 130,040 files with no skips. Updated saves changed the totals to 468,375,257,088 bytes estimated without compression and 241,997,541,376 bytes on disk. The difference was still **226,377,715,712 bytes (48.33%)**. We have no paired FPS or load time measurements.
+
+| Test | Result |
+| --- | --- |
+| Interface | 402 interaction checks and 100 previews in each of five languages. No clipped text flagged. Screenshots use sample crash, update and comparison data. |
+| 2.5 logic | 139 checks, including storage history, recent worlds, mod detection, legacy settings, rate presets and crash hints. |
+| Automatic backups | Tested count and size limits, cancelled or oversized copies, modified archives and paths over 260 characters. Manual copies and other worlds remained intact. |
+| Update and rollback | Tested locked files, mismatched checksums and a failed rollback receipt write. Two isolated test builds using the same updater switched forward and back. Both restarted with the correct version and all seven files. |
+
+We also checked real settings and local save detection without launching ARK or a server. No Steam sign-in or future GitHub release was involved. The shortcut remembers a request to connect. Only ARK can confirm that a player joined.
+
+Startup checks warn below 2 GiB of available memory or 5 GiB of free space on the game drive. These are advisory thresholds. Mod checks use the selected profile or active IDs in the client configuration. Crash hints use limited portions of recent local logs. Only the reviewed timestamp is stored. A hint may be wrong.
 
 ## 2.4 Beta 2 checks
 
@@ -137,6 +152,6 @@ The stop and resume tests used a synthetic installation. Lowering the threshold 
 - Test QR sign-in and the full handoff to Steam separately.
 - Test friend visibility, accepting an invite and joining a local dedicated server through Radmin from two different PCs.
 
-[Share a compression result](https://github.com/TogenTN/ARK-Lite/issues/new?title=%5B2.4%5D%20Compression%20results%20%E2%80%94%20&body=%23%23%23%20Setup%0A-%20Windows%20and%20drive%20type%20%28HDD%2C%20SATA%20SSD%20or%20NVMe%29%0A-%20ARK%20branch%2C%20maps%20and%20mods%0A-%20Compression%20mode%20and%20threshold%0A-%20Was%20any%20content%20already%20compressed%3F%0A%0A%23%23%23%20Result%0A-%20Size%20on%20disk%20before%20and%20after%2C%20with%20units%0A-%20Elapsed%20time%2C%20excluding%20pauses%0A-%20Did%20ARK%20start%20from%20Steam%20with%20ARK%20Lite%20closed%3F%0A-%20Did%20the%20same%20save%20load%3F%20Did%20a%20Steam%20update%20change%20anything%3F%0A%0APlease%20omit%20names%2C%20paths%2C%20network%20details%2C%20QR%20codes%2C%20passwords%20and%20raw%20logs.) · [Report a problem](https://github.com/TogenTN/ARK-Lite/issues/new?title=%5B2.4%5D%20Bug%20%E2%80%94%20&body=%23%23%23%20What%20happened%3F%0A%0A%23%23%23%20What%20did%20you%20expect%3F%0A%0A%23%23%23%20Steps%20to%20reproduce%0A1.%20%0A%0A%23%23%23%20Setup%0AWindows%20version%2C%20drive%20type%2C%20ARK%20branch%2C%20launcher%20version%20and%20compression%20mode%0A%0A%23%23%23%20Error%20message%0ARemove%20names%2C%20paths%2C%20IP%20addresses%2C%20QR%20codes%2C%20passwords%2C%20tokens%20and%20invite%20codes.%20Do%20not%20attach%20complete%20logs%20or%20config%20files.)
+[Share a compression result](https://github.com/TogenTN/ARK-Lite/issues/new?title=%5B2.5%5D%20Compression%20results%20%E2%80%94%20&body=%23%23%23%20Setup%0A-%20Windows%20and%20drive%20type%20%28HDD%2C%20SATA%20SSD%20or%20NVMe%29%0A-%20ARK%20branch%2C%20maps%20and%20mods%0A-%20Compression%20mode%20and%20threshold%0A-%20Was%20any%20content%20already%20compressed%3F%0A%0A%23%23%23%20Result%0A-%20Size%20on%20disk%20before%20and%20after%2C%20with%20units%0A-%20Elapsed%20time%2C%20excluding%20pauses%0A-%20Did%20ARK%20start%20from%20Steam%20with%20ARK%20Lite%20closed%3F%0A-%20Did%20the%20same%20save%20load%3F%20Did%20a%20Steam%20update%20change%20anything%3F%0A%0APlease%20omit%20names%2C%20paths%2C%20network%20details%2C%20QR%20codes%2C%20passwords%20and%20raw%20logs.) · [Report a problem](https://github.com/TogenTN/ARK-Lite/issues/new?title=%5B2.5%5D%20Bug%20%E2%80%94%20&body=%23%23%23%20What%20happened%3F%0A%0A%23%23%23%20What%20did%20you%20expect%3F%0A%0A%23%23%23%20Steps%20to%20reproduce%0A1.%20%0A%0A%23%23%23%20Setup%0AWindows%20version%2C%20drive%20type%2C%20ARK%20branch%2C%20launcher%20version%20and%20compression%20mode%0A%0A%23%23%23%20Error%20message%0ARemove%20names%2C%20paths%2C%20IP%20addresses%2C%20QR%20codes%2C%20passwords%2C%20tokens%20and%20invite%20codes.%20Do%20not%20attach%20complete%20logs%20or%20config%20files.)
 
 Please keep account details, paths, IP addresses, invitation codes, QR images and private logs out of public issues.

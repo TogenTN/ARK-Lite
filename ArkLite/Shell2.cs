@@ -14,14 +14,15 @@ internal enum Deck { Game, Friends, Host, Tools }
 internal sealed record WorkspaceOptions(bool Motion=true,bool Audio=false,int Accent=0,
     string? CustomRoot=null,ServerPlan? Last=null,List<Together>? Servers=null,bool Snapshots=false,
     string? AutoFolder=null,string? AutoRoot=null,List<ServerPlan>? Presets=null,string? Language=null,string? ApprovedStart=null,
-    WorldStart[]? Started=null,bool NotifyReleases=true);
+    WorldStart[]? Started=null,bool NotifyReleases=true,long ReviewedCrash=0,PlayTarget? Recent=null,long RecentUtc=0,
+    AutoPolicy? Retention=null,string? AutoFingerprint=null,string? AutoArchive=null);
 internal sealed partial class Launcher
 {
     Deck page;
     bool details;
     void Details(){details=true;Draw();}
     WorkspaceOptions settings=new();
-    static string WorkspaceFile=>Path.Combine(LocalStore.Folder,"workspace-v24.json");
+    static string WorkspaceFile=>Path.Combine(LocalStore.Folder,"workspace-v25.json");
     string? customRoot;
     readonly List<Together> friends=[];
     readonly List<ServerPlan> worlds=[];
@@ -40,13 +41,14 @@ internal sealed partial class Launcher
     string? startInvite;
     System.Media.SoundPlayer? click;
     bool Fx=>!preview&&settings.Motion&&SystemParameters.ClientAreaAnimation;
+    internal static string WorkspacePath(string folder)=>new[]{"workspace-v25.json","workspace-v24.json","workspace-v21.json","workspace-v2.json"}
+        .Select(n=>Path.Combine(folder,n)).FirstOrDefault(File.Exists)??Path.Combine(folder,"workspace-v25.json");
     void Init2(string? start)
     {
         if(preview)return;
         L.Select(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
         try{
-            string previous=Path.Combine(LocalStore.Folder,"workspace-v21.json");
-            string file=File.Exists(WorkspaceFile)?WorkspaceFile:File.Exists(previous)?previous:Path.Combine(LocalStore.Folder,"workspace-v2.json");
+            string file=WorkspacePath(LocalStore.Folder);
             if(File.Exists(file)){
                 var cfg=LocalStore.Read<WorkspaceOptions>(file);
                 if(!string.IsNullOrEmpty(cfg.Language))L.Select(cfg.Language);
@@ -56,6 +58,10 @@ internal sealed partial class Launcher
                 if(cfg.Servers!=null)foreach(var f in cfg.Servers.Take(100))if(f!=null)friends.Add(f.Checked());
                 if(cfg.Presets!=null)foreach(var p in cfg.Presets.Take(60))if(p!=null)worlds.Add(p.Checked());
                 hostPlan=cfg.Last?.Checked();configuredRoot=ServerRoot;friend=friends.FirstOrDefault();
+                if(file!=WorkspaceFile&&cfg.Started?.FirstOrDefault(x=>x!=null&&EqualRoot(x.Root,ServerRoot)) is {} prior)
+                    settings=settings with{Recent=PlayTarget.Local(prior.Root,prior.Map,prior.Save),RecentUtc=prior.Utc.Ticks};
+                if(settings.Recent is {Valid:false})settings=settings with{Recent=null};
+                if(settings.Retention is {Valid:false})settings=settings with{Snapshots=false,Retention=null};
             }
         }catch(Exception e)when(e is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException or JsonException){
             settings=new();Ui.Accent=0;worlds.Clear();friends.Clear();hostPlan=null;
@@ -75,7 +81,7 @@ internal sealed partial class Launcher
             e.Handled=true;
         };
         startInvite=start;
-        ContentRendered+=(_,_)=>{if(startInvite is {} path){startInvite=null;Receive(path);}};
+        ContentRendered+=(_,_)=>{ProbeCrashes();if(startInvite is {} path){startInvite=null;Receive(path);}};
     }
     static string? Incoming(IDataObject data)=>data.GetData(DataFormats.FileDrop) is string[] {Length:1} list&&list[0].EndsWith(".arklite",StringComparison.OrdinalIgnoreCase)?list[0]:null;
     void Save2()

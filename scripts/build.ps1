@@ -70,7 +70,7 @@ try {
     $inputs = @('global.json','NuGet.Config','BUILD.md','scripts/build.ps1','scripts/Measure-Ark.ps1',
         '.github/workflows/build.yml','third-party/SteamKit-source.zip',
         'docs/en/Start.txt','docs/ru/Start.txt','ArkLite/app.manifest',
-        'ArkLite/Theme.xaml','ArkLite/Languages.tsv','ArkLite/Notices.txt','ArkLite/NoticesHeader.txt',
+        'ArkLite/Theme.xaml','ArkLite/Languages.tsv','ArkLite/Notices.txt',
         'ArkLite/ArkLite.csproj','Tests/Tests.csproj','Tests/packages.lock.json','ArkLite/packages.lock.json',
         'ArkLite/Assets/ARKLite.ico','ArkLite/Assets/Island.png','ArkLite/Assets/Dawn.png','ArkLite/Assets/Biomes.png')
     foreach ($folder in @('ArkLite','Tests')) {

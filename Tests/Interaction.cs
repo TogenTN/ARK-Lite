@@ -58,7 +58,8 @@ internal static partial class Program
             Layout();return Children<TextBox>(ui.Page).Single(x=>System.Windows.Automation.AutomationProperties.GetName(x)==label);
         }
         ui.Example(0);Click("Умный");Assert(Has("59,6"),"smart base estimate");
-        Click("Справка");Click("Новое в 2.3");Assert(Has("Что умеет ARK"),"new help");Click("Понятно");
+        Click("Справка");Click("О программе и лицензии");Assert(Has(ReleaseNumber.Current.Tag),"about uses the running build version");
+        Click("Назад");Click("Возможности");Assert(Has("Что умеет ARK Lite"),"features help");Click("Понятно");
         Click("Вместе");Click("Все серверы");Assert(Has("Создать приглашение"),"empty together");
         ui.Example(14);Click("Играть с другом");Assert(Has("open ark.example.org:7779"),"copy console join command");Click("Отмена");
         Click("Моды для игры");Assert(Has("Набор друга"),"friend mods");Click("Мод 731604991");Assert(Has("Steam ID 731604991"),"inspect workshop item");Click("Назад");Click("Закрыть");

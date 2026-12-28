@@ -77,12 +77,12 @@ internal sealed partial class Launcher
         c.Para(L.S("Для обновлений и распаковки нужен запас места. После обновления часть файлов может снова занять больше места."),31,507,697,51,14,Gold);
         c.Rule(30,570,704);
         c.Action(L.S("О программе и лицензии"),30,592,268,43,About,"info",false,true,Sub,14);
-        c.Action(L.S("Новое в 2.3"),313,587,207,48,HelpTwo,"grid");
+        c.Action(L.S("Возможности"),313,587,207,48,HelpTwo,"grid");
         c.Action(L.S("Понятно"),551,587,182,48,Dismiss,accent:true);
     }
     void HelpTwo()
     {
-        var c=Dialog(L.S("Что умеет ARK Lite 2.3"),808,702,Help);
+        var c=Dialog(L.S("Что умеет ARK Lite"),808,702,Help);
         void Item(int y,string icon,string title,string note){
             c.Icon(icon,31,y,23,Mint);c.T(title,72,y-3,684,17,Text,650);
             c.Para(note,72,y+28,692,71,15,Sub);
@@ -98,7 +98,7 @@ internal sealed partial class Launcher
     }
     void About()
     {
-        var c=Dialog("ARK Lite  2.3",684,535);
+        var c=Dialog("ARK Lite  "+ReleaseNumber.Current.Tag,684,535);
         c.Para(L.S("Независимая утилита для Windows 10 и 11 x64. Она не связана с Valve или Studio Wildcard. Игровые файлы в комплект не входят. Нужна лицензия Steam на ARK: Survival Evolved и выбранные DLC."),30,78,622,95);
         c.Para(L.S("При установке по частям и запросе каталога серверов вход через QR-код выполняет SteamKit2. Лаунчер не сохраняет пароль и токен Steam. Пароли локального сервера могут храниться в его INI и их копиях."),30,186,623,110);
         c.Para(L.S("Используются SteamKit2 (LGPL 2.1), QRCoder, ZstdSharp и .NET (MIT), protobuf-net (Apache 2.0). Тексты лицензий и сведения об исходниках включены в программу."),30,311,624,89);

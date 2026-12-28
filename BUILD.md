@@ -19,7 +19,7 @@ pwsh -NoProfile -File .\scripts\build.ps1
 
 The script restores NuGet packages in locked mode and runs the compression, storage history, update, backup, diagnostics, interaction and localization suites against temporary files and preview data. It then publishes a self-contained, single-file x64 Windows application, runs `ArkLite.exe --self-check` and packages the result in `artifacts/Windows-x64/`. On the disposable GitHub-hosted Windows Server machine only, the synthetic compression fixture runs on the OS volume because the separate checkout disk rejects Windows Overlay Filter requests. Local tests stay in the working tree. No filter or driver settings are changed. Intermediate output and test screenshots stay under `artifacts/work/`. A fresh run creates a separate work directory.
 
-The Windows job has read-only repository access, checks out the triggering revision and uses actions pinned to commits. It runs the same build script. The separate `beta_26` job runs only for a push to this repository’s `main` with the exact release message `Release ARK Lite 2.6 Beta 1`. It has read access to Actions and write access to releases. It checks the archive digest, revision and executable hash before publishing that exact artifact under `v2.6.0-beta.1`. This job does not check out or execute the application. Pull requests and normal builds cannot run the release job.
+The Windows job checks out the exact triggering revision with read-only access. It builds, runs the tests, verifies the product version and checks the unsigned package. For official `main` builds a separate job issues [GitHub build provenance](SIGNING.md) with a short-lived identity and verifies it for both the ZIP and EXE. This job has no release write permission. The original [2.6 Beta 1 release workflow](https://github.com/TogenTN/ARK-Lite/blob/0bf37c154b9c6f899477c252aa3b9fa36eba1dd0/.github/workflows/build.yml) is preserved at its source commit. The new [SignPath process](signing/README.md) is disabled pending approval and only stages candidates for manual review.
 
 Open a successful [main build](https://github.com/TogenTN/ARK-Lite/actions/workflows/build.yml?query=branch%3Amain+event%3Apush) and check that the commit matches the revision you want. Sign in to GitHub to download the **ARK-Lite-Windows-x64** artifact. The retention period is 30 days. Use a build from the project’s main branch, since a pull request can contain changes that have not been reviewed.
 
@@ -34,6 +34,16 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\ArkLite.exe
 ```
 
 The checksum applies to that executable. The GitHub download archive has a separate digest. Changing the SDK, source revision, build path or packaging may change a local hash. This project does not claim bit-for-bit reproducibility or ship an Authenticode signature.
+
+### Check a release candidate
+
+After a local build, run the actual updater package reader on the unmodified ZIP. Supply the SHA-256 from the trusted workflow summary and the version without the leading `v`. Run from a disposable test directory on NTFS with the paths adjusted for your checkout.
+
+```powershell
+& 'D:\ARK-Lite\Tests\bin\Release\net10.0-windows\Tests.exe' package24 'D:\Downloads\ARK-Lite-2.6-Windows-x64.zip' 'REPLACE_WITH_64_HEX_CHARACTERS' '2.6.0-beta.1'
+```
+
+The test checks the archive digest, the seven expected entries, six checksums and the executable's product version without launching the downloaded program. Check the [signed evidence](SIGNING.md) separately.
 
 ## Inspect the code
 
@@ -59,4 +69,4 @@ The build and ZIP have no PresentMon dependency. A user can request the official
 Готовая программа, исходники, инструкции и контрольные суммы появятся в `artifacts/Windows-x64/`. В GitHub Actions выбери успешный запуск для ветки `main`. Внизу страницы скачай архив из **Artifacts** и сверь SHA-256 файла `ArkLite.exe` с результатом сборки. Для скачивания артефакта нужен вход в GitHub. Сборки из запросов на слияние могут содержать непроверенные изменения.
 
 
-Архив из [релиза 2.6 Beta 1](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.6.0-beta.1) можно скачать без входа. Сверь его с контрольной суммой на странице релиза. Файл SHA256SUMS.txt внутри архива проверяет содержимое. Задача сборки Windows имеет доступ на чтение. Отдельная задача публикации этой беты проверяет архив и номер коммита. Для сборки и запуска лаунчера PresentMon не нужен. Его можно отдельно загрузить в разделе «Тест в игре».
+Архив из [релиза 2.6 Beta 1](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.6.0-beta.1) можно скачать без входа. Сверь его с контрольной суммой на странице релиза. Файл SHA256SUMS.txt внутри архива проверяет содержимое. Задача сборки Windows имеет доступ на чтение. Для опубликованной беты доступно [подтверждение GitHub](SIGNING.md#проверка-файлов). Новые сборки из основной ветки получают отдельную проверку происхождения ZIP и EXE. Публикация релиза остаётся ручной. Для сборки и запуска лаунчера PresentMon не нужен. Его можно отдельно загрузить в разделе «Тест в игре».

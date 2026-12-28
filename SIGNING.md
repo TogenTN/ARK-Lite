@@ -6,7 +6,7 @@
 
 **Для Windows** · У текущего `ArkLite.exe` нет подписи издателя Authenticode. Оставь защиту Windows включённой. Если источник или содержимое архива вызывает сомнения, не запускай приложение.
 
-[Release](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.6.0-beta.1) · [Original build](https://github.com/TogenTN/ARK-Lite/actions/runs/52366868418) · [Source commit](https://github.com/TogenTN/ARK-Lite/commit/0bf37c154b9c6f899477c252aa3b9fa36eba1dd0)
+[Successful verification](https://github.com/TogenTN/ARK-Lite/actions/runs/52380584123/job/162019770439) · [Privacy policy](#privacy-policy) · [Removal](#removal) · [Release](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.6.0-beta.1) · [Original build](https://github.com/TogenTN/ARK-Lite/actions/runs/52366868418) · [Source commit](https://github.com/TogenTN/ARK-Lite/commit/0bf37c154b9c6f899477c252aa3b9fa36eba1dd0)
 
 ## Verify a file
 
@@ -42,6 +42,40 @@ The predicate type is `https://github.com/TogenTN/ARK-Lite/blob/main/SIGNING.md#
 | `ARK-Lite-2.6-Windows-x64.zip` | `5cda00ad46e02463a3024c8368fb9655cd923835b7a20b0af56448faf5efe533` |
 | `ArkLite.exe` | `a685be566056500ac5184d4f1d0798fa136a652fa8846d87021a8b471a9205c7` |
 
-The check establishes file identity. A GitHub signature does not certify the safety of an application or change Windows SmartScreen behavior.
+The first run issued the statement, then the online lookup failed on a custom predicate filter. The [follow-up check](https://github.com/TogenTN/ARK-Lite/actions/runs/52380584123/job/162019770439) retrieved the same signed statement by digest, verified both copies of the evidence and rejected a modified executable. The check establishes file identity. A GitHub signature does not certify the safety of an application or change Windows SmartScreen behavior.
 
 GitHub сверяет ZIP с архивом исходной сборки и проверяет `ArkLite.exe` внутри. Подтверждение позволяет проверить, что у тебя те же файлы. Оно не гарантирует безопасность приложения и не меняет предупреждения Windows.
+
+## Build provenance for newer builds
+
+For a new successful `main` build, [the Windows workflow](.github/workflows/build.yml) checks the source commit and all six file hashes, then creates [GitHub build provenance](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations) for the exact ZIP and EXE. The verification job checks both files with the GitHub CLI. Compare the commit with the release before trusting any build. Different builds can have the same file name.
+
+```powershell
+gh attestation verify .\ArkLite.exe --repo TogenTN/ARK-Lite --signer-workflow TogenTN/ARK-Lite/.github/workflows/build.yml --source-ref refs/heads/main --source-digest COMMIT_SHA --deny-self-hosted-runners
+```
+
+Replace `COMMIT_SHA` with the full **new build's** commit. For the published **2.6 Beta 1**, use [the earlier instructions](#verify-a-file). Its verification happened after the original build and uses a separate statement.
+
+## Windows signing plan
+
+The [SignPath Foundation](https://signpath.org/terms) integration is prepared and disabled. ARK Lite has no Foundation approval or Windows publisher certificate. The current project has no declared project-wide open source license. Third-party notices cover their respective components.
+
+The repository owner [TogenTN](https://github.com/TogenTN) maintains the source. Proposed roles for a future signing process are author and reviewer of outside contributions, and release approver, all assigned to the owner pending confirmation. No SignPath signing role is active. Before activation the maintainer must confirm the roles, enable MFA on both services, resolve licensing and obtain project approval. External contributions require review. Each signature request needs manual approval and covers only the launcher built from this repository.
+
+A signed candidate must pass the [Windows verification checks](signing/README.md) before release. Signing a new version changes the Windows executable and the ZIP checksum. Existing downloads keep their original identity. The workflow never publishes a release automatically.
+
+## Privacy policy
+
+- **Local files.** ARK Lite stores preferences and optional friend records under `%LOCALAPPDATA%\ArkLite`. Compression, folder measurements and local backups work on the PC. Keep your backup locations, game saves, server passwords and private invitations out of public issues.
+- **Updates.** By default the launcher requests the releases list from GitHub on startup. GitHub receives the connecting IP address and the launcher version in the user agent. Turn this off under **Settings → ARK Lite updates → Check at startup**. Manual checks and downloads still contact GitHub. [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
+- **Steam.** Local compression and local hosting require no Steam sign-in inside the launcher. Optional downloads, Steam metadata, Workshop and server lookup use Steam services. A requested Steam Guard QR session identifies the device with the computer name. It requests a nonpersistent session. Verify the device before approving it. [Valve privacy policy](https://store.steampowered.com/privacy_agreement/)
+- **Multiplayer.** Friends are off by default. When enabled, peers communicate over the selected private network. Contacts can see presence, and sharing a world or lobby may expose its map, ports and mod choices. Network peers can see each other's network addresses. Disable the friends feature to stop presence updates. Server status requests go to the selected server. Radmin VPN is a separate optional service with its own [privacy policy](https://www.radmin-vpn.com/privacy/).
+- **Verification.** The companion verification script reads the selected download locally. Online mode queries GitHub by the known file digest. GitHub CLI may refresh signing trust data from Sigstore.
+
+**По-русски.** При запуске GitHub получает сетевой адрес и версию лаунчера. Отключить проверку можно в **Настройки → Обновления ARK Lite → Проверять при запуске**. Загрузки, Мастерская и поиск серверов используют Steam. При входе по QR Steam получает имя компьютера. Функция друзей по умолчанию отключена. При её включении контакты могут видеть сетевой адрес и статус, а при совместной игре ещё карту и список модов. Не публикуй приглашения, пароли и необработанные журналы.
+
+## Removal
+
+Stop the server and close ARK Lite. Remove the extracted launcher folder and its shortcut. To reset local preferences and friends, back up any needed data in `%LOCALAPPDATA%\ArkLite` first. Leave Steam, saves and backup folders alone. Removing the launcher leaves existing compression in place. To undo it, use the launcher's restore controls first, with enough free space. Keep the related records in `steamapps\ArkLite-346110` and `steamapps\ArkLite-2399830`.
+
+**Удаление.** Останови сервер и закрой программу. Удали папку распакованного лаунчера и ярлык. Удаление лаунчера сохраняет сжатие. Если хочешь распаковать файлы игры, сначала сделай это через лаунчер. Сохрани копии миров, резервные копии и журналы сжатия в папках `ArkLite-346110` и `ArkLite-2399830` внутри `steamapps`. Настройки и друзья хранятся в `%LOCALAPPDATA%\ArkLite`.

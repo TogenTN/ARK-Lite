@@ -72,11 +72,15 @@ try {
 
     # Only ship build inputs and documentation. Do not copy bin, obj, settings, logs or local saves.
     $inputs = @('global.json','NuGet.Config','BUILD.md','scripts/build.ps1','scripts/Measure-Ark.ps1',
+        'scripts/Signing.ps1','scripts/Test-Signing.ps1','scripts/Complete-Signing.ps1',
+        'scripts/Verify-Release.ps1','signing/ArkLite.xml','signing/README.md','SIGNING.md',
+        'docs/verification/ark-lite-2.6.sigstore.json',
         '.github/workflows/build.yml','third-party/SteamKit-source.zip',
         'docs/en/Start.txt','docs/ru/Start.txt','ArkLite/app.manifest',
         'ArkLite/Theme.xaml','ArkLite/Languages.tsv','ArkLite/Notices.txt',
         'ArkLite/ArkLite.csproj','Tests/Tests.csproj','Tests/packages.lock.json','ArkLite/packages.lock.json',
         'ArkLite/Assets/ARKLite.ico','ArkLite/Assets/Island.png','ArkLite/Assets/Dawn.png','ArkLite/Assets/Biomes.png')
+    if (Test-Path -LiteralPath 'LICENSE' -PathType Leaf) { $inputs += 'LICENSE' }
     foreach ($folder in @('ArkLite','Tests')) {
         $inputs += Get-ChildItem -LiteralPath $folder -File -Filter '*.cs' | ForEach-Object { "$folder/$($_.Name)" }
     }

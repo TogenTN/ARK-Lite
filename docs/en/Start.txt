@@ -12,6 +12,11 @@ For Evolved, choose My game > Check and compress. For Ascended, click
 ARK Ascended at the top right, then Compress and restore.
 You can do this without signing in to Steam in ARK Lite.
 
+By default the launcher checks GitHub for releases at startup.
+GitHub sees your IP address and ARK Lite version. To turn it off, open
+Settings > ARK Lite updates > Check at startup. Read before first use
+https://github.com/TogenTN/ARK-Lite/blob/main/SIGNING.md#privacy-policy
+
 This is an unsigned beta. Keep Windows security enabled and back up
 important worlds first. You need the game separately on Steam.
 If you only see source folders, get the Windows ZIP directly here
@@ -134,3 +139,10 @@ by side. You can keep your existing ARK installation and compression.
 ArkLite-Source.zip includes source and BUILD.md. SHA256SUMS.txt covers
 the files inside this archive. The release page also lists the ZIP checksum.
 https://github.com/TogenTN/ARK-Lite
+
+Removal
+Close ARK Lite and the server. Remove the extracted launcher folder
+and shortcut. Keep saves, backups and compression records. If you want
+to undo compression, use the launcher to restore files before removal.
+Code signing policy
+https://github.com/TogenTN/ARK-Lite/blob/main/SIGNING.md

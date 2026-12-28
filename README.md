@@ -163,6 +163,10 @@ The checksum inside the ZIP covers the other six files. [GitHub Actions built th
 
 Please remove names, paths, IP addresses, QR codes and invite codes before posting. Keep passwords, full logs and configuration files private.
 
+## License
+
+Copyright © 2026 TogenTN. ARK Lite is available under the [GNU General Public License version 3 only](LICENSE) (<code>GPL-3.0-only</code>). You may run, share and modify the launcher. When distributing a modified version, keep it under GPLv3 and make the corresponding source available to recipients. [Scope and third-party sources](LICENSING.md).
+
 <sub>Independent community project. ARK Lite has no affiliation with Valve, Studio Wildcard or the SteamKit developers.</sub>
 
 [download]: https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip

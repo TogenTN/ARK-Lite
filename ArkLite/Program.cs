@@ -30,6 +30,8 @@ internal static class Program
                 }
                 _=SteamKit2.KeyValue.LoadFromString("\"check\" { \"value\" \"1\" }")??throw new InvalidDataException();
                 _=QRCoder.PngByteQRCodeHelper.GetQRCode("ArkLite local test",QRCoder.QRCodeGenerator.ECCLevel.M,4);
+                using var license=typeof(Launcher).Assembly.GetManifestResourceStream("ArkLite.License");
+                if(license is not {Length:>1000})throw new InvalidDataException("Missing ARK Lite license.");
                 if(typeof(Launcher).Assembly.GetManifestResourceStream("ArkLite.Notices") is not {Length:>30000})throw new InvalidDataException();
                 application.Shutdown();return;
             }

@@ -13,6 +13,8 @@
     <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
     <Product>ARK Lite</Product>
     <Title>ARK Lite</Title>
+    <Copyright>Copyright (C) 2026 TogenTN</Copyright>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
     <Description>ARK Lite for Steam • Survival Evolved and Survival Ascended</Description>
     <DebugType>none</DebugType>
     <ApplicationIcon>Assets\ARKLite.ico</ApplicationIcon>
@@ -27,6 +29,7 @@
     <Resource Include="Assets\Dawn.png" />
     <Resource Include="Assets\Biomes.png" />
     <EmbeddedResource Include="Languages.tsv" LogicalName="ArkLite.Languages" />
+    <EmbeddedResource Include="../LICENSE" Link="LICENSE" LogicalName="ArkLite.License" />
     <EmbeddedResource Include="Notices.txt" LogicalName="ArkLite.Notices" />
   </ItemGroup>
 </Project>

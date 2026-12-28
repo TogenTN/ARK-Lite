@@ -102,15 +102,22 @@ internal sealed partial class Launcher
         c.Para(L.S("Независимая утилита для Windows 10 и 11 x64. Она не связана с Valve или Studio Wildcard. Игровые файлы в комплект не входят. Нужна лицензия Steam на выбранную игру и DLC."),30,78,622,95);
         c.Para(L.S("При установке по частям и запросе каталога серверов вход через QR-код выполняет SteamKit2. Лаунчер не сохраняет пароль и токен Steam. Пароли локального сервера могут храниться в его INI и их копиях."),30,186,623,110);
         c.Para(L.S("Используются SteamKit2 (LGPL 2.1), QRCoder, ZstdSharp и .NET (MIT), protobuf-net (Apache 2.0). Тексты лицензий и сведения об исходниках включены в программу."),30,311,624,89);
+        c.T("ARK Lite  ·  © 2026 TogenTN  ·  GPL-3.0-only",30,406,624,15,Sub);
         c.Action(L.S("Лицензии"),30,453,205,48,Notices,"info");
         c.Action(L.S("Назад"),455,453,199,48,Help,"back",true);
     }
     void Notices()
     {
         var c=Dialog(L.S("Лицензии"),790,640,About);
-        using var stream=typeof(Launcher).Assembly.GetManifestResourceStream("ArkLite.Notices");
-        using var reader=stream==null?null:new StreamReader(stream);
-        var text=reader?.ReadToEnd()??L.S("Лицензии приложены к исходному коду.");
+        static string ReadNotice(string resource)
+        {
+            using var stream=typeof(Launcher).Assembly.GetManifestResourceStream(resource);
+            using var reader=stream==null?null:new StreamReader(stream);
+            return reader?.ReadToEnd()??L.S("Лицензии приложены к исходному коду.");
+        }
+        var text="ARK Lite  ·  Copyright (C) 2026 TogenTN  ·  GPL-3.0-only\n"+
+            "ArkLite-Source.zip  ·  LICENSE  ·  LICENSING.md\n\n"+
+            ReadNotice("ArkLite.License")+"\n\n"+ReadNotice("ArkLite.Notices");
         c.At(new TextBox{Text=text,IsReadOnly=true,TextWrapping=TextWrapping.Wrap,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,FontSize=14,
             Foreground=B(Sub),Background=B(Bg),BorderBrush=B(Line),Padding=new Thickness(14),IsUndoEnabled=false},28,75,734,480);
         c.Action(L.S("Назад"),565,570,198,45,About,"back",true);

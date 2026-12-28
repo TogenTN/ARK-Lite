@@ -23,6 +23,10 @@ The Windows job checks out the exact triggering revision with read-only access. 
 
 Open a successful [main build](https://github.com/TogenTN/ARK-Lite/actions/workflows/build.yml?query=branch%3Amain+event%3Apush) and check that the commit matches the revision you want. Sign in to GitHub to download the **ARK-Lite-Windows-x64** artifact. The retention period is 30 days. Use a build from the project’s main branch, since a pull request can contain changes that have not been reviewed.
 
+## License in new builds
+
+The root [LICENSE](LICENSE) applies to the original ARK Lite work described in [LICENSING.md](LICENSING.md). Both files are bundled inside `ArkLite-Source.zip`. The launcher embeds the full license under **F1 → About and licenses → Licenses**. The seven-file update format stays unchanged. The original public 2.6 Beta 1 archive predates these changes.
+
 ## Check your download
 
 Download [2.6 Beta 1](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.6.0-beta.1) without a GitHub account. Verify the ZIP against the release's `SHA256SUMS.txt`, then verify the contents with the file inside the ZIP. A checksum identifies a particular file. It cannot tell you whether software is safe to run.

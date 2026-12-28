@@ -58,9 +58,9 @@ Replace `COMMIT_SHA` with the full **new build's** commit. For the published **2
 
 ## Windows signing plan
 
-The [SignPath Foundation](https://signpath.org/terms) integration is prepared and disabled. ARK Lite has no Foundation approval or Windows publisher certificate. The current project has no declared project-wide open source license. Third-party notices cover their respective components.
+The [SignPath Foundation](https://signpath.org/terms) integration is prepared and disabled. ARK Lite has no Foundation approval or Windows publisher certificate. ARK Lite uses [GPL-3.0-only](LICENSE) for its own work. See [licensing scope and dependency sources](LICENSING.md). The 2.6 Beta 1 ZIP predates this licensing update.
 
-The repository owner [TogenTN](https://github.com/TogenTN) maintains the source. Proposed roles for a future signing process are author and reviewer of outside contributions, and release approver, all assigned to the owner pending confirmation. No SignPath signing role is active. Before activation the maintainer must confirm the roles, enable MFA on both services, resolve licensing and obtain project approval. External contributions require review. Each signature request needs manual approval and covers only the launcher built from this repository.
+The repository owner [TogenTN](https://github.com/TogenTN) maintains the source. Proposed roles for a future signing process are author and reviewer of outside contributions, and release approver, all assigned to the owner pending confirmation. No SignPath signing role is active. Before activation the maintainer must confirm the roles, enable MFA on both services, verify all component and artwork rights and obtain project approval. External contributions require review. Each signature request needs manual approval and covers only the launcher built from this repository.
 
 A signed candidate must pass the [Windows verification checks](signing/README.md) before release. Signing a new version changes the Windows executable and the ZIP checksum. Existing downloads keep their original identity. The workflow never publishes a release automatically.
 

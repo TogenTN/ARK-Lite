@@ -4,7 +4,7 @@
 
 ## Before applying
 
-1. Review the [Foundation requirements](https://signpath.org/terms). Confirm rights to the code, artwork, fonts and dependencies. Agree on an OSI-approved project license, add the actual approved text as `LICENSE`, preserve notices and review the source archive. A file presence check cannot determine legal eligibility.
+1. Review the [Foundation requirements](https://signpath.org/terms). Confirm rights to the code, artwork, fonts and dependencies. Check the [project license](../LICENSE), [third-party sources](../LICENSING.md), notices and the source archive against the material being submitted. A file presence check cannot determine legal eligibility.
 2. Confirm maintainers, independent review of outside changes, release approval responsibilities and MFA. Review the privacy notice, the startup update request and the user's ability to opt out. Document public evidence of use and maintenance. Apply only with the maintainer's consent at [SignPath Foundation](https://signpath.org/apply).
 3. Keep public registration and certificate claims accurate. After acceptance, publish the Foundation's required credit on the [policy](../SIGNING.md), homepage, download and release pages before distributing any signed version.
 

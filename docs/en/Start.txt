@@ -140,6 +140,11 @@ ArkLite-Source.zip includes source and BUILD.md. SHA256SUMS.txt covers
 the files inside this archive. The release page also lists the ZIP checksum.
 https://github.com/TogenTN/ARK-Lite
 
+ARK Lite · Copyright (C) 2026 TogenTN · GPL-3.0-only
+The launcher comes without warranty. See F1 > About and licenses >
+Licenses for the terms. Source, LICENSE and LICENSING.md are in
+ArkLite-Source.zip. Third-party terms are in THIRD-PARTY-NOTICES.txt.
+
 Removal
 Close ARK Lite and the server. Remove the extracted launcher folder
 and shortcut. Keep saves, backups and compression records. If you want

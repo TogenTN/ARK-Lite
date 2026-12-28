@@ -71,7 +71,7 @@ try {
     if ($check.ExitCode -ne 0) { throw "The bundled application failed its self-check ($($check.ExitCode))." }
 
     # Only ship build inputs and documentation. Do not copy bin, obj, settings, logs or local saves.
-    $inputs = @('global.json','NuGet.Config','BUILD.md','scripts/build.ps1','scripts/Measure-Ark.ps1',
+    $inputs = @('global.json','NuGet.Config','LICENSE','LICENSING.md','BUILD.md','scripts/build.ps1','scripts/Measure-Ark.ps1',
         'scripts/Signing.ps1','scripts/Test-Signing.ps1','scripts/Complete-Signing.ps1',
         'scripts/Verify-Release.ps1','signing/ArkLite.xml','signing/README.md','SIGNING.md',
         'docs/verification/ark-lite-2.6.sigstore.json',
@@ -80,7 +80,6 @@ try {
         'ArkLite/Theme.xaml','ArkLite/Languages.tsv','ArkLite/Notices.txt',
         'ArkLite/ArkLite.csproj','Tests/Tests.csproj','Tests/packages.lock.json','ArkLite/packages.lock.json',
         'ArkLite/Assets/ARKLite.ico','ArkLite/Assets/Island.png','ArkLite/Assets/Dawn.png','ArkLite/Assets/Biomes.png')
-    if (Test-Path -LiteralPath 'LICENSE' -PathType Leaf) { $inputs += 'LICENSE' }
     foreach ($folder in @('ArkLite','Tests')) {
         $inputs += Get-ChildItem -LiteralPath $folder -File -Filter '*.cs' | ForEach-Object { "$folder/$($_.Name)" }
     }

@@ -103,7 +103,7 @@ at the start of loading and again when you can move. Stay in the same scene
 for another 30 seconds. Only compare similar runs. A dash means no sample.
 Save a PNG card if you want to share. Nothing is uploaded automatically.
 
-More Evolved features from 2.5
+More Evolved features
 • Resume brings back a recent server, hosted world or local map. For
   single-player, select the indicated map in ARK's Host/Local menu.
   Play starts ARK normally. Click the name below Resume to hide it.
@@ -119,8 +119,8 @@ More Evolved features from 2.5
   Every 30 minutes while the launcher is open, it checks for changes.
   By default it keeps up to 5 new automatic backups within 10 GB total.
   After verifying each new backup it removes excess scheduled copies of
-  that world. Manual, pre-launch and 2.4 archives are kept. Close ARK
-  and the server before restoring.
+  that world. Manual, pre-launch and legacy backups stay intact.
+  Close ARK and the server before restoring.
 
 Updates
 Press F1 > About and licenses to see v2.6.0-beta.1. The header shows 2.6 β1.
@@ -129,8 +129,7 @@ GitHub releases. When a newer build appears, choose Update and restart.
 The launcher verifies the files, tests the new version and keeps the old
 one for Roll back. Your shortcut keeps working. Keep all seven files
 together. If files changed or the folder is read-only, use Install side
-by side. Version 2.4 uses side-by-side installation. You can keep your
-existing ARK installation and compression.
+by side. You can keep your existing ARK installation and compression.
 
 ArkLite-Source.zip includes source and BUILD.md. SHA256SUMS.txt covers
 the files inside this archive. The release page also lists the ZIP checksum.

@@ -1,27 +1,36 @@
-# Download ARK Lite · Скачать ARK Lite
+<p align="center">
+  <a href="README.md">English guide</a> · <a href="README.ru.md">Инструкция на русском</a>
+</p>
 
-[![Download ARK Lite for Windows](docs/en/download.svg)](https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip)
+# ARK Lite 2.6 Beta 1
 
-**[Download ZIP · Скачать ZIP](https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip)** · 2.6 Beta 1 · Windows 10/11 x64
+<p align="center">
+  <a href="https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip"><img src="docs/download.svg" width="384" alt="Download ARK Lite for Windows · Скачать ARK Lite для Windows — ZIP, 87 МБ"></a><br>
+  <sub>Windows 10 / 11 x64 &nbsp; · &nbsp; NTFS &nbsp; · &nbsp; <a href="https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip">ARK-Lite-2.6-Windows-x64.zip</a></sub>
+</p>
 
 ## Первый запуск
 
-1. Нажми **Скачать ZIP** выше. Вход в GitHub не нужен.
-2. Открой загрузки браузера с помощью **Ctrl + J** и нажми значок папки рядом с `ARK-Lite-2.6-Windows-x64.zip`.
-3. Нажми правой кнопкой на архив → **Извлечь всё**. Укажи отдельную папку вне игры.
-4. Открой распакованную папку и дважды нажми **ArkLite.exe**. Windows может показывать имя **ArkLite**. Оставь все семь файлов вместе.
+1. Нажми **Скачать** выше. Вход в GitHub не нужен. Сама игра нужна в Steam.
+2. Открой загрузки браузера через <kbd>Ctrl</kbd> + <kbd>J</kbd>. Нажми значок папки рядом с архивом.
+3. Нажми правой кнопкой на ZIP → **Извлечь всё**. Выбери новую папку вне игры.
+4. Открой папку и дважды нажми **`ArkLite.exe`**. Оставь все семь файлов вместе.
 
-Если видишь `ArkLite`, `Tests` и `scripts` вместо приложения, ты скачал исходники через **Code → Download ZIP**. [Скачать готовый лаунчер](https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip).
+**Видишь только папки с кодом?** Через зелёную кнопку **Code** скачиваются исходники. Используй кнопку **Скачать** вверху этой страницы. Если Windows скрывает расширения, ищи приложение **ArkLite**.
 
-Сама игра нужна в Steam. Бета без цифровой подписи. Не отключай защиту Windows. [Инструкция на русском](README.ru.md)
+Чтобы сменить язык, нажми **Ctrl + L**. Бета без цифровой подписи. Оставь защиту Windows включённой и сделай копию важных миров.
 
 ## First launch
 
-1. Click **Download ZIP** above. No GitHub account is required.
-2. Press **Ctrl + J** in your browser and use the folder icon next to `ARK-Lite-2.6-Windows-x64.zip`.
-3. Right-click the downloaded ZIP → **Extract All**. Pick a new folder outside the game.
-4. Open the extracted folder and double-click **ArkLite.exe**. Windows may show the name as **ArkLite**. Keep all seven files together.
+1. Click **Download** above. No GitHub account is required. You need the game on Steam.
+2. Press <kbd>Ctrl</kbd> + <kbd>J</kbd> in your browser and click the folder icon beside the ZIP.
+3. Right-click the ZIP → **Extract All**. Choose a new folder outside the game.
+4. Open the folder and double-click **`ArkLite.exe`**. Keep all seven files together.
 
-If you see `ArkLite`, `Tests` and `scripts` instead of the app, you downloaded the source code through **Code → Download ZIP**. [Get the Windows launcher](https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip).
+**Only seeing code folders?** GitHub’s green **Code** button downloads the source. Use **Download** at the top of this page. If Windows hides extensions, look for the **ArkLite** application.
 
-You need the game on Steam. This beta is unsigned. Keep Windows security enabled. [English guide](README.md)
+Press **Ctrl + L** to change language. This beta is unsigned. Leave Windows security on and back up your saves.
+
+---
+
+[Release notes · О релизе](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.6.0-beta.1) &nbsp; · &nbsp; [SHA-256](https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/SHA256SUMS.txt) &nbsp; · &nbsp; [Feedback · Отзывы](https://github.com/TogenTN/ARK-Lite/issues/1)

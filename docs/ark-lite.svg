@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="200" viewBox="0 0 1120 200" role="img" aria-labelledby="name">
+  <title id="name">ARK Lite</title>
+  <defs>
+    <clipPath id="edge"><rect width="1120" height="200" rx="20"/></clipPath>
+    <linearGradient id="sky" x2="0.1" y2="1">
+      <stop stop-color="#14263a"/><stop offset=".36" stop-color="#4f5971"/><stop offset=".68" stop-color="#ed946a"/><stop offset=".82" stop-color="#ffd384"/><stop offset="1" stop-color="#3c7181"/>
+    </linearGradient>
+    <linearGradient id="dusk">
+      <stop stop-color="#091822"/><stop offset=".28" stop-color="#0b1d2b"/><stop offset=".47" stop-color="#0b2330" stop-opacity=".97"/><stop offset=".7" stop-color="#112534" stop-opacity=".1"/><stop offset="1" stop-color="#0a1d27" stop-opacity=".04"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#ffe7a1"/><stop offset=".38" stop-color="#ffbc64" stop-opacity=".78"/><stop offset="1" stop-color="#ff795c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#ee9e64"/><stop offset=".23" stop-color="#92706d"/><stop offset=".6" stop-color="#315b6b"/><stop offset="1" stop-color="#142f41"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2="0" y2="1">
+      <stop stop-color="#122938"/><stop offset="1" stop-color="#081823"/>
+    </linearGradient>
+    <path id="wing" d="M-43 -11 Q-26 -13 -16 -7 L-7 -4 -2 -7 -4 -13 2 -8 11 -7 3 -4 7 -1 18 -8 Q29 -10 45 -19 L24 -3 15 -2 3 5 -1 10 -4 4 -14 -1 -23 -6Z"/>
+    <path id="palm" d="M1 0 Q-6 -21 -21 -34 Q-29 -43 -43 -44 L-39 -41 -53 -43 -48 -39 -61 -39 -58 -36 -69 -35 -64 -33 -78 -29 -74 -28 Q-88 -21 -97 -7 L-83 -15 -85 -11 -71 -20 -73 -15 -58 -24 -59 -19 -46 -27 -48 -23 -35 -28 -37 -24 Q-18 -29 1 0"/>
+    <g id="canopy">
+      <use xlink:href="#palm" transform="rotate(-42) scale(.72)"/><use xlink:href="#palm" transform="rotate(-12) scale(1.04)"/>
+      <use xlink:href="#palm" transform="rotate(20) scale(1.18 .92)"/>
+      <use xlink:href="#palm" transform="rotate(52) scale(.88 .8)"/>
+      <use xlink:href="#palm" transform="scale(-1 1) rotate(37) scale(.8)"/>
+      <use xlink:href="#palm" transform="scale(-1 1) rotate(3) scale(.85)"/>
+      <use xlink:href="#palm" transform="scale(-1 1) rotate(-37) scale(.8)"/>
+    </g>
+  </defs>
+  <g clip-path="url(#edge)">
+    <path fill="url(#sky)" d="M0 0H1120V200H0z"/>
+    <ellipse cx="853" cy="112" rx="251" ry="162" fill="url(#light)"/>
+    <circle cx="853" cy="111" r="41" fill="#fff0b2"/>
+    <g fill="#ffcf8c" opacity=".84">
+      <path d="M554 65l86 -4 19 1 12 -3 10 2 61 5-56 1-20 -1zM699 93l55 -6 18 1 13 -2 31 2 48 5-55 -1-22 2zM885 52l39 -4 17 -5 23 2 8 -3 57 4-84 7z"/>
+      <path d="M861 117l37 -5 39 2 29 -1 16 3-39 3zM732 72l39 -3 16 3z"/>
+    </g>
+    <path d="M501 64L604 89 662 113 699 101 733 120 750 116 769 126 795 120 826 137 845 138 895 119 919 129 970 96 1120 123V166H500Z" fill="#bc7962"/>
+    <path d="M526 74L615 49 644 80 667 85 692 113 713 118 726 129 768 139 802 139 830 145 850 146 880 142 908 128 921 130 961 110 991 111 1067 73 1120 98V170H530Z" fill="#815c5e"/>
+    <path d="M486 71L596 94 619 82 655 109 674 102 717 138 763 143 802 154 897 152 937 137 962 139 999 119 1013 121 1120 64V170H480Z" fill="#4c4e62"/>
+    <path d="M480 151H1120V200H480z" fill="url(#sea)"/>
+    <path d="M781 152h140l-41 3 11 2-74 1 15 -3zM808 162h85l-24 3-37 1zM829 170h53l-21 2h-24zM836 178h31l-18 2zM846 185h16l-8 1z" fill="#ffcf85"/>
+    <path fill="#213e4d" d="M489 52l81 21 32 -4 16 11 25 8 10 19 32 21 22 8 12 10 32 4 44 13-57 -1 20 4-302 13zM1120 79l-79 8 -46 31 -17 1 -27 19 -11 3 -29 13 -26 4 61 5 174 2z"/>
+    <path fill="#152f40" d="M468 111l109 -23 41 22 36 8 16 21 27 6 4 9 30 8 19 11 51 8-37 -1 42 8 21 8H460zM1120 101l-63 8-21 14-11 -1-37 21-30 8-18 12-32 6 43 6 89 8h80z"/>
+    <path fill="url(#dusk)" d="M0 0h1120v200H0z"/>
+    <g fill="#2b2931">
+      <use xlink:href="#wing" transform="translate(779 47) rotate(-13) scale(.72)"/>
+      <use xlink:href="#wing" transform="translate(735 64) rotate(13) scale(.36)"/>
+      <use xlink:href="#wing" transform="translate(812 63) rotate(-2) scale(.3)"/>
+    </g>
+    <g fill="url(#leaf)">
+      <path d="M1120 118q-13 -4-21 8l-5 -6-3 11-6 -15-1 17-15 -5 6 13-16 -1-8 9-14 -4-14 8-8 -11-3 12-11 -3-2 11-21 2-13 11-14 -3-18 10-27 -1-8 7-37 6 -11 6H1120Z"/>
+      <path d="M1062 176Q1087 112 1054 48L1059 46Q1099 114 1076 181Z"/>
+      <use xlink:href="#canopy" transform="translate(1057 49) rotate(8) scale(1.04)"/>
+      <path d="M1014 177Q1025 142 1007 109L1010 108Q1035 143 1022 177Z"/>
+      <use xlink:href="#canopy" transform="translate(1009 110) rotate(-5) scale(.58)"/>
+    </g>
+    <path d="M0 194l62 -15 38 7 103 -3 47 8 165 -10 35 4 92 -29 52 -30 11 11 13 -4 63 35 64 15 58 17H0Z" fill="#081923"/>
+    <g fill="none" stroke="#42918e" stroke-width="1.3" opacity=".19">
+      <path d="M-10 32Q85 48 149 2T308 -30M-11 19Q85 33 145 -8T292 -40M-6 5Q80 20 133 -19M-10 48Q81 67 164 14T320 -15M-9 61Q90 80 173 25T365 -9M-9 74Q89 95 175 38T354 0"/>
+      <path d="M358 223C389 143 500 189 526 120S544 19 637 -5M338 223C359 139 487 178 513 112S533 18 610 -9M320 223C344 126 479 167 497 106S518 13 588 -11M302 223C335 111 459 168 480 102S507 7 561 -12M380 223C403 159 514 200 540 125S558 25 678 -10"/>
+    </g>
+    <g transform="translate(63 56)">
+      <path fill="#187989" d="M0 55l41 23 41 -23v10L41 89 0 65z"/>
+      <path fill="#21bdb1" d="M0 37l41 23 41 -23v10L41 71 0 47z"/>
+      <path fill="#64f1d1" fill-rule="evenodd" d="M41 0L83 25 41 50 -1 25zM41 15L24 25 41 35 58 25z"/>
+      <g transform="translate(106 12)" fill="#f7fbff" fill-rule="evenodd">
+        <path d="M0 65L22 0h25l22 65H48l-3 -12H23l-3 12zM27 39h14L34 14Z"/>
+        <path d="M74 65V0h31q27 0 27 22 0 14-13 19l16 24h-23L99 44h-5v21zM94 29h10q8 0 8-7.5T104 14h-10z"/>
+        <path d="M140 65V0h20v25l20 -25h23l-24 29 25 36h-24l-14 -22-6 7v15z"/>
+        <path fill="#64efd1" d="M227 0h20v49h28v16h-48zM281 0h20v65h-20zM307 0h58v16h-19v49h-20V16h-19zM371 0h50v15h-30v10h27v14h-27v11h31v15h-51z"/>
+      </g>
+    </g>
+  </g>
+</svg>

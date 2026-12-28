@@ -111,3 +111,85 @@ jobs:
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title 'ARK Lite 2.6 Beta 1 · Download for Windows' --prerelease --latest=false --notes-file notes.md \
             "$file" SHA256SUMS.txt
+
+  release_match_26:
+    name: Verify and attest the two published 2.6 files
+    # Retrospective check. The original build and this verification have different commits.
+    if: github.event_name == 'push' && github.repository == 'TogenTN/ARK-Lite' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Attest published ARK Lite 2.6 Beta 1 files'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+      attestations: write
+    env:
+      ZIP_NAME: 'ARK-Lite-2.6-Windows-x64.zip'
+      ZIP_SHA: '5cda00ad46e02463a3024c8368fb9655cd923835b7a20b0af56448faf5efe533'
+      EXE_SHA: 'a685be566056500ac5184d4f1d0798fa136a652fa8846d87021a8b471a9205c7'
+      BUILD_SHA: '0bf37c154b9c6f899477c252aa3b9fa36eba1dd0'
+      PREDICATE_TYPE: 'https://github.com/TogenTN/ARK-Lite/blob/main/SIGNING.md#release-match-v1'
+    steps:
+      - name: Match the original build, current release and ZIP member
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api=repos/TogenTN/ARK-Lite
+          test "$(gh api "$api/git/ref/tags/v2.6.0-beta.1" --jq .object.sha)" = "$BUILD_SHA"
+          gh api "$api/actions/runs/52366868418" | jq -e '
+            .id == 52366868418 and .event == "push" and .head_branch == "main" and
+            .repository.id == 1514361216 and .path == ".github/workflows/build.yml" and
+            .conclusion == "success" and .head_sha == env.BUILD_SHA and .run_attempt == 1'
+          gh api "$api/actions/artifacts/18080231500" | jq -e '
+            .workflow_run.id == 52366868418 and .workflow_run.head_sha == env.BUILD_SHA and
+            .name == ("ARK-Lite-Windows-x64-" + env.BUILD_SHA) and .expired == false and
+            .size_in_bytes == 86989113 and .digest == ("sha256:" + env.ZIP_SHA)'
+          gh api "$api/releases/501356229" | jq -e '
+            .tag_name == "v2.6.0-beta.1" and .draft == false and .target_commitish == env.BUILD_SHA and
+            any(.assets[]; .id == 960414741 and .name == env.ZIP_NAME and .state == "uploaded" and
+              .size == 86989113 and .digest == ("sha256:" + env.ZIP_SHA))'
+          gh api "$api/actions/artifacts/18080231500/zip" > "$ZIP_NAME"
+          printf '%s  %s\n' "$ZIP_SHA" "$ZIP_NAME" | sha256sum -c -
+          test "$(unzip -Z1 "$ZIP_NAME" | grep -cxF 'ArkLite.exe')" = 1
+          unzip -p "$ZIP_NAME" BUILD.txt | tr -d '\r' | grep -Fx "Source revision  $BUILD_SHA"
+          unzip -p "$ZIP_NAME" ArkLite.exe > ArkLite.exe
+          printf '%s  ArkLite.exe\n' "$EXE_SHA" | sha256sum -c -
+          unzip -p "$ZIP_NAME" SHA256SUMS.txt | tr -d '\r' | grep -iFx "$EXE_SHA  ArkLite.exe"
+          jq -n '{
+            source: {repository: "https://github.com/TogenTN/ARK-Lite", commit: env.BUILD_SHA},
+            build: {runId: 52366868418, runAttempt: 1, artifactId: 18080231500, workflow: ".github/workflows/build.yml"},
+            release: {tag: "v2.6.0-beta.1", releaseId: 501356229, assetId: 960414741, name: env.ZIP_NAME, sha256: env.ZIP_SHA},
+            member: {name: "ArkLite.exe", sha256: env.EXE_SHA}
+          }' > match.json
+      - name: Sign the verified release match using GitHub Actions
+        id: proof
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            ARK-Lite-2.6-Windows-x64.zip
+            ArkLite.exe
+          predicate-type: ${{ env.PREDICATE_TYPE }}
+          predicate-path: match.json
+          create-storage-record: false
+      - name: Verify the signed bundle and look up both files independently
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE: ${{ steps.proof.outputs.bundle-path }}
+          PROOF: ${{ steps.proof.outputs.attestation-url }}
+        run: |
+          set -euo pipefail
+          flags=(-R "$GITHUB_REPOSITORY" --predicate-type "$PREDICATE_TYPE" --deny-self-hosted-runners
+                 --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/build.yml"
+                 --source-ref refs/heads/main --source-digest "$GITHUB_SHA")
+          echo "Signed verification: $PROOF"
+          for file in "$ZIP_NAME" ArkLite.exe; do
+            gh attestation verify "$file" "${flags[@]}" --bundle "$BUNDLE"
+            for delay in 2 5 10 20 30 0; do
+              if gh attestation verify "$file" "${flags[@]}"; then break; fi
+              if [ "$delay" = 0 ]; then exit 1; fi
+              sleep "$delay"
+            done
+          done

@@ -11,7 +11,8 @@
 
 <p align="center">
   <a href="https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip"><img alt="Download ARK Lite 2.6 Beta 1 for Windows x64 — ZIP, 87 MB" src="docs/en/download.svg" width="384"></a><br>
-  <sub>Windows 10 / 11 x64 &nbsp; · &nbsp; NTFS &nbsp; · &nbsp; <a href="https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip">Direct ZIP link</a> &nbsp; · &nbsp; No GitHub account required</sub>
+  <sub>Windows 10 / 11 x64 &nbsp; · &nbsp; NTFS &nbsp; · &nbsp; <a href="https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip">Direct ZIP link</a> &nbsp; · &nbsp; No GitHub account required</sub><br>
+  <sub><a href="https://github.com/TogenTN/ARK-Lite/attestations/88040149">GitHub attestation</a> &nbsp; · &nbsp; <a href="SIGNING.md">Code signing policy</a></sub>
 </p>
 
 ## First launch
@@ -41,7 +42,7 @@ Already installed? Open **Settings → ARK Lite updates → Check now → Update
 
 ### Before you start
 
-This beta is unsigned. Keep Windows security enabled and back up your saves. Compressing installed files and hosting a local server work without signing in to Steam inside ARK Lite. The optional download with a Steam Guard QR code is experimental.
+Windows may show an unknown publisher for this beta. Keep Windows security enabled and back up your saves. Compressing installed files and hosting a local server work without signing in to Steam inside ARK Lite. The optional download with a Steam Guard QR code is experimental.
 
 ## Guides
 

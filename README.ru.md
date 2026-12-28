@@ -11,7 +11,8 @@
 
 <p align="center">
   <a href="https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip"><img alt="Скачать ARK Lite 2.6 Beta 1 для Windows x64 — ZIP, 87 МБ" src="docs/ru/download.svg" width="384"></a><br>
-  <sub>Windows 10 / 11 x64 &nbsp; · &nbsp; NTFS &nbsp; · &nbsp; <a href="https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip">Прямая ссылка на ZIP</a> &nbsp; · &nbsp; Без регистрации на GitHub</sub>
+  <sub>Windows 10 / 11 x64 &nbsp; · &nbsp; NTFS &nbsp; · &nbsp; <a href="https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip">Прямая ссылка на ZIP</a> &nbsp; · &nbsp; Без регистрации на GitHub</sub><br>
+  <sub><a href="https://github.com/TogenTN/ARK-Lite/attestations/88040149">Подтверждение GitHub</a> &nbsp; · &nbsp; <a href="SIGNING.md#проверка-файлов">Как проверить файлы</a></sub>
 </p>
 
 ## Первый запуск
@@ -41,7 +42,7 @@
 
 ### Перед началом
 
-У беты нет цифровой подписи. Оставь защиту Windows включённой и сделай копию сохранений. Для сжатия установленной игры и запуска локального сервера вход в Steam через лаунчер не нужен. Загрузка игры через QR-код Steam Guard пока экспериментальная.
+У этой беты пока нет подписи издателя для Windows. [Code signing policy](SIGNING.md). Оставь защиту Windows включённой и сделай копию сохранений. Для сжатия установленной игры и запуска локального сервера вход в Steam через лаунчер не нужен. Загрузка игры через QR-код Steam Guard пока экспериментальная.
 
 ## Руководства
 

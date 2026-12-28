@@ -42,154 +42,97 @@ jobs:
           compression-level: 0
           retention-days: 30
 
-  beta_26:
-    name: Publish the tested 2.6 Beta 1 archive
-    # One explicit release on this repository. No checkout or build with a write token.
-    if: github.event_name == 'push' && github.repository == 'TogenTN/ARK-Lite' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release ARK Lite 2.6 Beta 1'
-    needs: windows
+  verify_26:
+    name: Verify both 2.6 downloads and reject a modified copy
+    if: github.event_name == 'push' && github.repository == 'TogenTN/ARK-Lite' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Verify signed evidence for ARK Lite 2.6 Beta 1'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
+      contents: read
       actions: read
+    steps:
+      - name: Check out the verification tool
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Match the release to the original Actions artifact
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          api=repos/TogenTN/ARK-Lite
+          test "$(gh api "$api/git/ref/tags/v2.6.0-beta.1" --jq .object.sha)" = 0bf37c154b9c6f899477c252aa3b9fa36eba1dd0
+          gh api "$api/releases/501356229" | jq -e '
+            .tag_name == "v2.6.0-beta.1" and .draft == false and
+            any(.assets[]; .id == 960414741 and .name == "ARK-Lite-2.6-Windows-x64.zip" and
+              .size == 86989113 and .digest == "sha256:5cda00ad46e02463a3024c8368fb9655cd923835b7a20b0af56448faf5efe533")'
+          gh api "$api/actions/artifacts/18080231500/zip" > ARK-Lite-2.6-Windows-x64.zip
+          echo '5cda00ad46e02463a3024c8368fb9655cd923835b7a20b0af56448faf5efe533  ARK-Lite-2.6-Windows-x64.zip' | sha256sum -c -
+          unzip -p ARK-Lite-2.6-Windows-x64.zip ArkLite.exe > ArkLite.exe
+      - name: Verify four ways with the official GitHub CLI, including the live public API
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          gh --version
+          foreach ($name in @('ARK-Lite-2.6-Windows-x64.zip', 'ArkLite.exe')) {
+              $file = Join-Path $env:RUNNER_TEMP $name
+              ./scripts/Verify-Release.ps1 -Path $file
+              ./scripts/Verify-Release.ps1 -Path $file -Online
+          }
+          $changed = Join-Path $env:RUNNER_TEMP 'altered.exe'
+          Copy-Item -LiteralPath $file -Destination $changed
+          $stream = [IO.File]::Open($changed, 'Open', 'ReadWrite')
+          try {
+              $b = $stream.ReadByte()
+              $stream.Position = 0
+              $stream.WriteByte($b -bxor 1)
+          } finally { $stream.Dispose() }
+          try {
+              ./scripts/Verify-Release.ps1 -Path $changed
+              throw 'Unexpected success for tampered copy'
+          } catch {
+              if ($_.Exception.Message -notlike 'File differs from both*') { throw }
+              Write-Host 'Modified file rejected, as expected.'
+          }
+          'Verified ZIP and EXE against [GitHub](https://github.com/TogenTN/ARK-Lite/attestations/88040149) and the saved bundle. Rejected the modified copy.' |
+              Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
+
+  link_26:
+    name: Add verification links to the existing release notes only
+    needs: [verify_26, windows]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
       contents: write
     steps:
-      - name: Verify the exact Actions archive and release it as a prerelease
+      - name: Preserve the existing tag and both release assets
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          BUNDLE_ID: ${{ needs.windows.outputs.bundle_id }}
-          BUNDLE_DIGEST: ${{ needs.windows.outputs.bundle_digest }}
+          LINKS: '[GitHub attestation · Подтверждение GitHub](https://github.com/TogenTN/ARK-Lite/attestations/88040149) · [Code signing policy](https://github.com/TogenTN/ARK-Lite/blob/main/SIGNING.md) · [Как проверить файлы](https://github.com/TogenTN/ARK-Lite/blob/main/SIGNING.md#проверка-файлов)'
         run: |
           set -euo pipefail
-          [[ "$BUNDLE_ID" =~ ^[0-9]+$ ]]
-          file=ARK-Lite-2.6-Windows-x64.zip
-          tag=v2.6.0-beta.1
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$BUNDLE_ID/zip" > "$file"
-          digest=$(sha256sum "$file" | cut -d ' ' -f1)
-          test "$digest" = "${BUNDLE_DIGEST#sha256:}"
-          unzip -tq "$file"
-          test "$(unzip -Z1 "$file" | wc -l)" -eq 7
-          unzip -p "$file" BUILD.txt | tr -d '\r' | grep -Fx "Source revision  $GITHUB_SHA"
-          unzip -p "$file" 'START HERE - English.txt' | tr -d '\r' | grep -F "$tag"
-          exe=$(unzip -p "$file" ArkLite.exe | sha256sum | cut -d ' ' -f1)
-          unzip -p "$file" SHA256SUMS.txt | tr -d '\r' | grep -iFx "$exe  ArkLite.exe"
-          printf '%s  %s\n%s  ArkLite.exe\n' "$digest" "$file" "$exe" > SHA256SUMS.txt
-          cat > notes.md <<'NOTES'
-          [![Download ARK Lite for Windows x64](https://raw.githubusercontent.com/TogenTN/ARK-Lite/v2.6.0-beta.1/docs/en/download.svg)](https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip)
-
-          **[Download ZIP · Скачать для Windows](https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip)** · Windows 10/11 x64 · [Русская инструкция](https://github.com/TogenTN/ARK-Lite/blob/v2.6.0-beta.1/docs/ru/Start.txt)
-
-          1. Click **Download ZIP** above. You can download without a GitHub account.
-          2. Right-click `ARK-Lite-2.6-Windows-x64.zip` and choose **Extract All**. Pick a new folder outside ARK.
-          3. Open the extracted folder and double-click **ArkLite.exe**. Press **Ctrl + L** to change language.
-
-          **Already on 2.5?** Open **Settings → ARK Lite updates → Check now → Update and restart**.
-
-          ### Первый запуск
-
-          1. Нажми **[Скачать для Windows](https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip)**. Регистрация на GitHub не нужна.
-          2. Нажми правой кнопкой на скачанный ZIP → **Извлечь всё**. Выбери новую папку вне игры.
-          3. Открой распакованную папку и дважды нажми **ArkLite.exe**. Сменить язык можно через **Ctrl + L**.
-
-          **Уже есть 2.5?** Открой **Настройки → Обновления ARK Lite → Проверить → Обновить и перезапустить**.
-
-          ### New in 2.6 · Что нового
-
-          - **Evolved** — search Steam Workshop, import links or collections and save mod order separately for single player and servers. Поиск, коллекции и наборы модов для одиночной игры и сервера.
-          - **Ascended** — check which maps use space, compare updates and recheck compressed packages. Оценка размера карт и проверка файлов после обновлений. Steam still determines temporary space requirements.
-          - **New installs** — verified files can be compressed while downloads continue. Для новой установки доступен режим «Сразу сжимать». Полный цикл с QR ещё требует проверки.
-
-          The ZIP includes ARK Lite. You need the game on Steam. No launcher sign-in is needed to compress an existing installation. The experimental download needs a Steam Guard QR code and has only been tested with local data and public Steam metadata. **Unsigned beta.** Back up your saves first.
-
-          В архиве лаунчер. Сама игра нужна в Steam. Для сжатия установленной копии вход не нужен. Бета без цифровой подписи. Сохрани копию важных миров.
-
-          [English guide](https://github.com/TogenTN/ARK-Lite/blob/v2.6.0-beta.1/docs/en/Start.txt) · [Test results](https://github.com/TogenTN/ARK-Lite/blob/v2.6.0-beta.1/TESTS.md) · [Что проверено](https://github.com/TogenTN/ARK-Lite/blob/v2.6.0-beta.1/TESTS.ru.md) · [Feedback / Отзывы](https://github.com/TogenTN/ARK-Lite/issues/1)
-          NOTES
-          printf '\n[Windows build](%s/%s/actions/runs/%s) · [Source commit](%s/%s/commit/%s)\n\nZIP SHA-256\n\n    %s\n' \
-            "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" \
-            "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_SHA" "$digest" >> notes.md
-          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title 'ARK Lite 2.6 Beta 1 · Download for Windows' --prerelease --latest=false --notes-file notes.md \
-            "$file" SHA256SUMS.txt
-
-  release_match_26:
-    name: Verify and attest the two published 2.6 files
-    # Retrospective check. The original build and this verification have different commits.
-    if: github.event_name == 'push' && github.repository == 'TogenTN/ARK-Lite' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Attest published ARK Lite 2.6 Beta 1 files'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      actions: read
-      contents: read
-      id-token: write
-      attestations: write
-    env:
-      ZIP_NAME: 'ARK-Lite-2.6-Windows-x64.zip'
-      ZIP_SHA: '5cda00ad46e02463a3024c8368fb9655cd923835b7a20b0af56448faf5efe533'
-      EXE_SHA: 'a685be566056500ac5184d4f1d0798fa136a652fa8846d87021a8b471a9205c7'
-      BUILD_SHA: '0bf37c154b9c6f899477c252aa3b9fa36eba1dd0'
-      PREDICATE_TYPE: 'https://github.com/TogenTN/ARK-Lite/blob/main/SIGNING.md#release-match-v1'
-    steps:
-      - name: Match the original build, current release and ZIP member
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          api=repos/TogenTN/ARK-Lite
-          test "$(gh api "$api/git/ref/tags/v2.6.0-beta.1" --jq .object.sha)" = "$BUILD_SHA"
-          gh api "$api/actions/runs/52366868418" | jq -e '
-            .id == 52366868418 and .event == "push" and .head_branch == "main" and
-            .repository.id == 1514361216 and .path == ".github/workflows/build.yml" and
-            .conclusion == "success" and .head_sha == env.BUILD_SHA and .run_attempt == 1'
-          gh api "$api/actions/artifacts/18080231500" | jq -e '
-            .workflow_run.id == 52366868418 and .workflow_run.head_sha == env.BUILD_SHA and
-            .name == ("ARK-Lite-Windows-x64-" + env.BUILD_SHA) and .expired == false and
-            .size_in_bytes == 86989113 and .digest == ("sha256:" + env.ZIP_SHA)'
-          gh api "$api/releases/501356229" | jq -e '
-            .tag_name == "v2.6.0-beta.1" and .draft == false and .target_commitish == env.BUILD_SHA and
-            any(.assets[]; .id == 960414741 and .name == env.ZIP_NAME and .state == "uploaded" and
-              .size == 86989113 and .digest == ("sha256:" + env.ZIP_SHA))'
-          gh api "$api/actions/artifacts/18080231500/zip" > "$ZIP_NAME"
-          printf '%s  %s\n' "$ZIP_SHA" "$ZIP_NAME" | sha256sum -c -
-          test "$(unzip -Z1 "$ZIP_NAME" | grep -cxF 'ArkLite.exe')" = 1
-          unzip -p "$ZIP_NAME" BUILD.txt | tr -d '\r' | grep -Fx "Source revision  $BUILD_SHA"
-          unzip -p "$ZIP_NAME" ArkLite.exe > ArkLite.exe
-          printf '%s  ArkLite.exe\n' "$EXE_SHA" | sha256sum -c -
-          unzip -p "$ZIP_NAME" SHA256SUMS.txt | tr -d '\r' | grep -iFx "$EXE_SHA  ArkLite.exe"
-          jq -n '{
-            source: {repository: "https://github.com/TogenTN/ARK-Lite", commit: env.BUILD_SHA},
-            build: {runId: 52366868418, runAttempt: 1, artifactId: 18080231500, workflow: ".github/workflows/build.yml"},
-            release: {tag: "v2.6.0-beta.1", releaseId: 501356229, assetId: 960414741, name: env.ZIP_NAME, sha256: env.ZIP_SHA},
-            member: {name: "ArkLite.exe", sha256: env.EXE_SHA}
-          }' > match.json
-      - name: Sign the verified release match using GitHub Actions
-        id: proof
-        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
-        with:
-          subject-path: |
-            ARK-Lite-2.6-Windows-x64.zip
-            ArkLite.exe
-          predicate-type: ${{ env.PREDICATE_TYPE }}
-          predicate-path: match.json
-          create-storage-record: false
-      - name: Verify the signed bundle and look up both files independently
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BUNDLE: ${{ steps.proof.outputs.bundle-path }}
-          PROOF: ${{ steps.proof.outputs.attestation-url }}
-        run: |
-          set -euo pipefail
-          flags=(-R "$GITHUB_REPOSITORY" --predicate-type "$PREDICATE_TYPE" --deny-self-hosted-runners
-                 --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/build.yml"
-                 --source-ref refs/heads/main --source-digest "$GITHUB_SHA")
-          echo "Signed verification: $PROOF"
-          for file in "$ZIP_NAME" ArkLite.exe; do
-            gh attestation verify "$file" "${flags[@]}" --bundle "$BUNDLE"
-            for delay in 2 5 10 20 30 0; do
-              if gh attestation verify "$file" "${flags[@]}"; then break; fi
-              if [ "$delay" = 0 ]; then exit 1; fi
-              sleep "$delay"
-            done
-          done
+          api=repos/TogenTN/ARK-Lite/releases/501356229
+          gh api "$api" > before.json
+          jq -e '.id == 501356229 and .tag_name == "v2.6.0-beta.1" and .draft == false and
+            .target_commitish == "0bf37c154b9c6f899477c252aa3b9fa36eba1dd0" and
+            (.assets | length == 2) and
+            any(.assets[]; .id == 960414741 and .digest == "sha256:5cda00ad46e02463a3024c8368fb9655cd923835b7a20b0af56448faf5efe533") and
+            any(.assets[]; .id == 960414745 and .digest == "sha256:61d51755f3e42c548da60ed33ff2cfe0b4e1c01a26109fe02b8dbb8ee08c13e9")' before.json
+          jq -j .body before.json > previous.md
+          echo 'ddcb6a8081cd778cb7588ad2138d21e13417eea6489adceafc6e093cca0bb819  previous.md' | sha256sum -c -
+          python3 - <<'PY'
+          import os, pathlib
+          src = pathlib.Path("previous.md").read_text(encoding="utf-8")
+          src = src.replace("This beta is unsigned.", "This beta has no Windows publisher signature.")
+          src = src.replace("Бета без цифровой подписи.", "У беты пока нет подписи издателя для Windows.")
+          src = src.replace("**Ctrl + L** · English", os.environ["LINKS"] + "\n\n**Ctrl + L** · English")
+          pathlib.Path("next.md").write_text(src, encoding="utf-8")
+          PY
+          echo '86326c4f90c74368836d58fa70456e4020c578cce15370b5d9885a8864f82c60  next.md' | sha256sum -c -
+          jq -Rs '{body: .}' next.md | gh api --method PATCH "$api" --input - > after.json
+          jq -j .body after.json | cmp next.md -
+          fields='{id,name,tag_name,target_commitish,draft,prerelease,assets:[.assets[] | {id,name,size,digest,browser_download_url}]}'
+          diff -u <(jq "$fields" before.json) <(jq "$fields" after.json)

@@ -38,7 +38,7 @@ Windows 10/11 x64 · Локальный диск NTFS · Лицензия ARK: S
 
 **Первая установка?** Выбери **Через Steam**, нужную версию и карты. Полный цикл установки по QR ещё проверяем. Файлов игры и DLC в архиве нет. ARK: Survival Ascended не поддерживается.
 
-[Краткая инструкция](docs/ru/Start.txt) · [English quick start](docs/en/Start.txt) · [Предыдущая версия](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.4.0-beta.2)
+[Краткая инструкция](docs/ru/Start.txt) · [English quick start](docs/en/Start.txt)
 
 <details>
 <summary><strong>Как выбрать режим сжатия и продолжить после остановки</strong></summary>

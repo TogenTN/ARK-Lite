@@ -38,7 +38,7 @@ Saves, settings and executables are excluded from compression. Keep a separate b
 
 **Installing for the first time?** Choose **Via Steam** and select the branch and maps you own. The experimental QR installation still needs a full end-to-end test. The download includes no game files or DLC. ARK: Survival Ascended is unsupported.
 
-[English quick start](docs/en/Start.txt) · [Русская инструкция](docs/ru/Start.txt) · [Previous release](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.4.0-beta.2)
+[English quick start](docs/en/Start.txt) · [Русская инструкция](docs/ru/Start.txt)
 
 <details>
 <summary><strong>Choose a compression mode and resume later</strong></summary>

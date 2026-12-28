@@ -9,17 +9,19 @@ using Microsoft.Win32;
 using static ArkLite.Ui;
 namespace ArkLite;
 
+internal sealed record WorldStart(string Root,string Map,string Save,DateTime Utc);
 internal enum Deck { Game, Friends, Host, Tools }
 internal sealed record WorkspaceOptions(bool Motion=true,bool Audio=false,int Accent=0,
     string? CustomRoot=null,ServerPlan? Last=null,List<Together>? Servers=null,bool Snapshots=false,
-    string? AutoFolder=null,string? AutoRoot=null,List<ServerPlan>? Presets=null,string? Language=null,string? ApprovedStart=null);
+    string? AutoFolder=null,string? AutoRoot=null,List<ServerPlan>? Presets=null,string? Language=null,string? ApprovedStart=null,
+    WorldStart[]? Started=null,bool NotifyReleases=true);
 internal sealed partial class Launcher
 {
     Deck page;
     bool details;
     void Details(){details=true;Draw();}
     WorkspaceOptions settings=new();
-    static string WorkspaceFile=>Path.Combine(LocalStore.Folder,"workspace-v21.json");
+    static string WorkspaceFile=>Path.Combine(LocalStore.Folder,"workspace-v24.json");
     string? customRoot;
     readonly List<Together> friends=[];
     readonly List<ServerPlan> worlds=[];
@@ -43,7 +45,8 @@ internal sealed partial class Launcher
         if(preview)return;
         L.Select(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
         try{
-            string file=File.Exists(WorkspaceFile)?WorkspaceFile:Path.Combine(LocalStore.Folder,"workspace-v2.json");
+            string previous=Path.Combine(LocalStore.Folder,"workspace-v21.json");
+            string file=File.Exists(WorkspaceFile)?WorkspaceFile:File.Exists(previous)?previous:Path.Combine(LocalStore.Folder,"workspace-v2.json");
             if(File.Exists(file)){
                 var cfg=LocalStore.Read<WorkspaceOptions>(file);
                 if(!string.IsNullOrEmpty(cfg.Language))L.Select(cfg.Language);
@@ -57,7 +60,7 @@ internal sealed partial class Launcher
         }catch(Exception e)when(e is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException or JsonException){
             settings=new();Ui.Accent=0;worlds.Clear();friends.Clear();hostPlan=null;
         }
-        InitContacts();
+        InitContacts();InitUpdates();
         monitor.Tick+=async(_,_)=>await ReadMeters();
         snapshots.Tick+=(_,_)=>ScheduledBackup();
         if(settings.Snapshots)snapshots.Start();
@@ -129,6 +132,7 @@ internal sealed partial class Launcher
         var steam=strip.Hit(L.S("Состояние Steam"),888,9,24,40,()=>{if(!preview)Reload();});
         steam.Face().Dot(8,16,8,client==null?Gold:Mint);steam.ToolTip=client==null?L.S("Steam не найден"):L.S("Steam найден");
         strip.Tool(L.S("Настройки"),"settings",915,8,38,42,Options).ToolTip=L.S("Настройки  ·  Ctrl + ,");
+        updateMark=strip.Dot(946,13,7,Gold);updateMark.IsHitTestVisible=false;UpdateBeacon();
         strip.Tool(L.S("Справка"),"help",954,8,38,42,Help).ToolTip=L.S("Справка  ·  F1");
         strip.Box(995,18,1,22,Line,0);
         strip.Tool(L.S("Свернуть"),"minus",1004,8,48,42,()=>WindowState=WindowState.Minimized);
@@ -189,7 +193,7 @@ internal sealed partial class Launcher
     }
     void Options()
     {
-        var c=Dialog(L.S("Настройки лаунчера"),670,614);
+        var c=Dialog(L.S("Настройки лаунчера"),670,659);
         void Apply(){Save2();Draw();Options();}
         void ToggleAt(int y,string name,string hint,bool enabled,Action flip,string icon){
             var row=c.Hit(name,24,y,622,78,flip).Face();
@@ -209,7 +213,8 @@ internal sealed partial class Launcher
             cell.Dot(18,16,13,Ui.Accents[i]);cell.T(AccentNames[i],40,10,100,15,Text,600);
         }
         c.T(quiet?L.S("Щадящий режим включён · Вкл."):L.S("Щадящий режим выключен · Выкл."),31,469,606,14,Sub);
-        c.Action(L.S("Язык")+"   ·   "+L.Current.Native,25,535,355,50,Languages,"globe",false,true,Mint);
-        c.Action(L.S("Готово"),434,535,206,50,Dismiss,"check",true);
+        c.Action(UpgradeOffered?L.S("Доступно обновление"):L.S("Обновления ARK Lite"),25,503,617,49,Updates,"refresh",false,false,UpgradeOffered?Gold:Text);
+        c.Action(L.S("Язык")+"   ·   "+L.Current.Native,25,577,355,50,Languages,"globe",false,true,Mint);
+        c.Action(L.S("Готово"),434,577,206,50,Dismiss,"check",true);
     }
 }

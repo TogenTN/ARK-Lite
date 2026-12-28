@@ -10,14 +10,17 @@ internal sealed partial class Launcher
     record Measurement(string Library,string Release,long Used,long JournalWrite);
     Measurement? measured;
     string? packTarget;
+    SpaceGoal? savedGoal;
+    PackReading? readingSpeed;
     static string Target(Installed game)=>game.Lib.Root+"|"+game.Mark;
     bool Resuming(Installed game)=>scan!=null?scan.Processed(mode)>0&&scan.Remaining(mode)>0:
         packTarget==Target(game)||!preview&&LastFor(game)==null&&File.Exists(game.Lib.Journal);
-    void TrackPack(Installed game,bool restore,int floor=0){
+    void TrackPack(Installed game,bool restore,int floor=0,SpaceGoal? goal=null){
+        savedGoal=restore?null:goal;
         interruptedFloor=restore?0:floor;
         packTarget=restore?null:Target(game);SavePreferences();
     }
-    record Settings(PackMode Mode,bool Auto,string Mark,string Root,Measurement? Last,bool Quiet=false,bool Classic=false,string? Unfinished=null,int LargeMinimum=0);
+    record Settings(PackMode Mode,bool Auto,string Mark,string Root,Measurement? Last,bool Quiet=false,bool Classic=false,string? Unfinished=null,int LargeMinimum=0,SpaceGoal? Goal=null,PackReading? Speed=null);
     static long LogStamp(Library lib)=>File.Exists(lib.Journal)?File.GetLastWriteTimeUtc(lib.Journal).Ticks:0;
     void Remember(Installed state,long used){
         measured=new(state.Lib.Root,state.Mark,Math.Clamp(used,0L,state.Raw),LogStamp(state.Lib));
@@ -33,7 +36,9 @@ internal sealed partial class Launcher
             if(new FileInfo(Preferences).Length>65536)return;
             var cfg=JsonSerializer.Deserialize<Settings>(File.ReadAllText(Preferences));
             if(cfg!=null&&Catalog.Modes.Contains(cfg.Mode)){
-                measured=cfg.Last;packTarget=cfg.Unfinished;interruptedFloor=ExpressScope.Valid(cfg.LargeMinimum)?cfg.LargeMinimum:0;quiet=cfg.Quiet;classic=cfg.Classic;
+                measured=cfg.Last;packTarget=cfg.Unfinished;
+                savedGoal=cfg.Goal is {Valid:true}?cfg.Goal:null;readingSpeed=cfg.Speed;
+                interruptedFloor=ExpressScope.Valid(cfg.LargeMinimum)?cfg.LargeMinimum:0;quiet=cfg.Quiet;classic=cfg.Classic;
                 if(!ResumeAvailable||installed!=null)mode=cfg.Mode;
                 autoRoot=cfg.Root;autoMark=cfg.Mark;auto=cfg.Auto&&installed!=null&&installed.Lib.Root==autoRoot;
                 if(auto)changedAt=DateTime.UtcNow;
@@ -47,7 +52,7 @@ internal sealed partial class Launcher
             PathRules.CheckNoLinks(Preferences);
             Directory.CreateDirectory(Path.GetDirectoryName(Preferences)!);
             var tmp=Preferences+"."+Guid.NewGuid().ToString("N");
-            File.WriteAllText(tmp,JsonSerializer.Serialize(new Settings(mode,auto,autoMark,autoRoot,measured,quiet,classic,packTarget,interruptedFloor)));
+            File.WriteAllText(tmp,JsonSerializer.Serialize(new Settings(mode,auto,autoMark,autoRoot,measured,quiet,classic,packTarget,interruptedFloor,savedGoal,readingSpeed)));
             File.Move(tmp,Preferences,true);
         }catch(Exception e)when(e is IOException or UnauthorizedAccessException){}
     }
@@ -69,7 +74,7 @@ internal sealed partial class Launcher
                 var state=installed;var chosen=mode;var policy=Safety.For(quiet);
                 TrackPack(state,false);
                 RunOperation(async job=>{
-                    var check=Maintenance.Analyze(state,job);
+                    var check=Maintenance.Analyze(state,job,policy.Parallelism==1);
                     var result=await Maintenance.ChangeAsync(check,chosen,false,job,policy);
                     return ()=>Finished(result,false,state);
                 },kind:Operation.Compress);
@@ -95,7 +100,7 @@ internal sealed partial class Launcher
         var state=installed;
         if(state==null)return;
         RunOperation(job=>{
-            var result=Maintenance.Analyze(state,job);
+            var result=Maintenance.Analyze(state,job,quiet);
             return Task.FromResult<Action>(()=>{scan=result;Remember(state,result.Used);Draw();if(nextRestore||nextPack)ConfirmMaintenance(nextRestore);});
         },kind:Operation.Analyze);
     }
@@ -104,7 +109,7 @@ internal sealed partial class Launcher
         if(Busy())return;
         var check=scan;if(check==null)return;
         if(restore&&check.Owned==0){Info(L.S("Нечего распаковывать"),L.S("Здесь нет сжатых файлов, которые относятся к журналу ARK Lite. Другие файлы оставлены без изменений."));return;}
-        if(!restore&&check.Remaining(mode)==0){packTarget=null;SavePreferences();Info(L.S("Сжатие не требуется"),L.S("Для этого режима новых файлов нет. Готовые файлы и ресурсы без экономии пропущены."));return;}
+        if(!restore&&check.Remaining(mode)==0){packTarget=null;savedGoal=null;SavePreferences();Info(L.S("Сжатие не требуется"),L.S("Для этого режима новых файлов нет. Готовые файлы и ресурсы без экономии пропущены."));return;}
         if(!restore){ShowPackOptions(check);return;}
         var c=Dialog(L.S("Вернуть исходный размер?"),644,401);
         c.T(check.Install.Lib.Game,29,74,589,15,Mint,600);
@@ -116,10 +121,16 @@ internal sealed partial class Launcher
     void Finished(Outcome result,bool restore,Installed state,Scan? express=null)
     {
         if(auto){autoMark=state.Mark;autoRoot=state.Lib.Root;}
-        packTarget=null;interruptedFloor=0;Remember(state,result.Size);
+        packTarget=null;interruptedFloor=0;savedGoal=null;Remember(state,result.Size);
         scan=null;if(!folded)home=true;Refresh();if(!folded)Draw();
         string detail=restore?L.S("Дополнительно занято ")+Catalog.Space(-result.Saved)+".":L.S("Освобождено ")+Catalog.Space(result.Saved)+".";
         string warning=result.Skipped>0?L.F($"\nПропущено — {result.Skipped:N0}. {result.Warning??L.S("Некоторые файлы недоступны.")}"):"";
+        if(result.TargetBytes is long target){
+            var total=result.Saved+result.Credited;
+            OperationMessage(total>=target?L.S("Цель достигнута"):L.S("Подходящие файлы закончились"),
+                L.F($"Освобождено {Catalog.SimpleSize(total)} из {Catalog.SimpleSize(target)}.")+" "+L.S("Готовые файлы останутся сжатыми.")+warning);
+            return;
+        }
         if(express!=null&&express.DeferredCount>0){
             OperationMessage(L.S("Экспресс завершён"),detail+" "+L.F($"В полном режиме можно обработать ещё {express.DeferredCount:N0} мелких файлов ({Catalog.Space(express.Deferred)}).")+warning);
             return;
@@ -176,7 +187,7 @@ internal sealed partial class Launcher
                     if(polls>=4){
                         SteamFiles.EnsureQuiet(active);
                         await Dispatcher.InvokeAsync(()=>{SwitchToCompression(job);TrackPack(active,false);});
-                        var info=Maintenance.Analyze(active,job);
+                        var info=Maintenance.Analyze(active,job,policy.Parallelism==1);
                         var result=await Maintenance.ChangeAsync(info,cfg.Mode,false,job,policy);
                         return ()=>Finished(result,false,active);
                     }

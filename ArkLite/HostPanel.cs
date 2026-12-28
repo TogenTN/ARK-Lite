@@ -19,7 +19,7 @@ internal sealed partial class Launcher
     {
         if(hostPlan==null||hostPlan.Save!=plan.Save||hostPlan.Info.Map!=plan.Info.Map)scriptHint=null;
         hostPlan=plan.Checked();configuredRoot=ServerRoot;
-        worlds.RemoveAll(w=>w.Save==plan.Save&&w.Info.Map==plan.Info.Map);
+        worlds.RemoveAll(w=>EqualRoot(w.Save,plan.Save)&&w.Info.Map==plan.Info.Map);
         worlds.Insert(0,hostPlan);if(worlds.Count>60)worlds.RemoveAt(60);
         Save2();
     }
@@ -100,28 +100,63 @@ internal sealed partial class Launcher
             L.F($"Все серверы на ПК  {m.Servers}      ·      CPU  {Percent(m.ServerCpu)}      ·      ОЗУ  {SizeText(m.ServerRam)}");
         if(load!=null)livePaint(load);
     }
+    void StartedWorld(string root,ServerPlan plan)
+    {
+        var entry=new WorldStart(root,plan.Info.Map,plan.Save,DateTime.UtcNow);
+        settings=settings with{Started=(settings.Started??[]).Where(x=>x!=null&&
+            !(EqualRoot(x.Root,root)&&x.Map==entry.Map&&EqualRoot(x.Save,entry.Save))).Prepend(entry).Take(100).ToArray()};
+        KeepHost(plan);
+    }
+    string WorldActivity(string root,ServerPlan plan)
+    {
+        var stamp=(settings.Started??[]).FirstOrDefault(x=>x!=null&&EqualRoot(x.Root,root)&&
+            x.Map==plan.Info.Map&&EqualRoot(x.Save,plan.Save))?.Utc;
+        if(preview)stamp=DateTime.UtcNow.AddHours(-3);
+        if(stamp.HasValue)return L.S("Запуск в ARK Lite · ")+stamp.Value.ToLocalTime().ToString("g");
+        try{
+            var ticks=Recovery.Inspect(root,plan.Save).LastUtc;
+            if(ticks>0)return L.S("Сохранено · ")+new DateTime(ticks,DateTimeKind.Utc).ToLocalTime().ToString("g");
+        }catch(Exception e)when(e is IOException or UnauthorizedAccessException or InvalidDataException or Win32Exception){}
+        return L.S("Пока нет запусков");
+    }
     void ServerProfiles(int step=0)
     {
         if(ServerRoot is not {} root){NeedGame();return;}
         var bats=preview?new[]{"Start_TheIsland.bat","Extinction_Server.bat"}:
             LocalProfile.Scripts(root);
         var c=Dialog(L.S("Миры и батники"),866,684);
-        c.Para(L.S("Выбери сохранённый профиль или прочитай параметры запуска из BAT. Файл будет открыт как текст. Команды сценария не выполняются."),30,74,799,62);
+        c.Para(L.S("Выбери мир для следующего запуска. Из BAT читаются только параметры сервера, команды не выполняются."),30,71,799,58,15);
         int n=0;
-        foreach(int index in Enumerable.Range(0,worlds.Count+bats.Length).Skip(step*7).Take(7)){
-            bool local=index<worlds.Count;var plan=local?worlds[index]:null;
-            string? file=local?null:bats[index-worlds.Count];
-            string title=local?plan!.Info.Name+"   ·   "+plan.Info.World.Label+"   ·   "+plan.Save:System.IO.Path.GetFileName(file!);
-            var b=c.Hit(title,30,157+n*52,804,48,()=>{
-                if(local)HostEdit(plan!);else if(!preview)PreviewBat(file!);
-            },n++%2==0?Card:"Transparent");
-            b.ToolTip=title;var row=b.Face();
-            row.Icon(local?"save":"console",12,13,21,local?Mint:Muted);
-            row.T(title,47,13,592,15,Text,600);
-            row.T(local?L.S("Профиль"):"BAT",651,14,100,14,local?Mint:Sub,600,TextAlignment.Right);
-            row.Icon("next",766,15,18,Muted);
+        foreach(int index in Enumerable.Range(0,worlds.Count+bats.Length).Skip(step*4).Take(4)){
+            int y=137+n++*98;
+            if(index>=worlds.Count){
+                string file=bats[index-worlds.Count];
+                string name=Path.GetFileName(file);
+                var bat=c.Hit(name,30,y,804,88,()=>{if(!preview)PreviewBat(file);},Card,Line).Face();
+                bat.Icon("console",41,29,30,Muted);bat.T(name,126,16,599,16,Text,600).ToolTip=name;
+                bat.T(L.S("Импорт параметров"),126,48,565,14,Sub);
+                bat.Icon("next",758,35,18,Mint);continue;
+            }
+            var plan=worlds[index];
+            bool chosen=hostPlan!=null&&EqualRoot(plan.Save,hostPlan.Save)&&plan.Info.Map==hostPlan.Info.Map;
+            var row=c.Sheet(30,y,804,88);
+            row.Scene(Worlds.Index(plan.Info.World.Depot),9,9,103,70,9);
+            string title=plan.Info.Name+"   ·   "+plan.Info.World.Label;
+            row.T(title,126,10,394,17,Text,650).ToolTip=title;
+            row.T(plan.Save,126,35,394,14,Mint).ToolTip=plan.Save;
+            row.T(WorldActivity(root,plan),126,56,394,13,Sub);
+            row.Tool(L.S("Изменить"),"settings",528,22,47,45,()=>HostEdit(plan));
+            row.Tool(L.S("Сохранения и копии"),"save",583,22,47,45,()=>{
+                backupClient=false;pickedWorld=plan.Save;Backups();
+            });
+            row.Action(chosen?L.S("Выбран"):L.S("Выбрать"),641,22,148,45,()=>{
+                if(!preview&&LocalServer.Find(root)!=null){
+                    Info(L.S("Сервер запущен"),L.S("Перед сменой мира останови сервер."));return;
+                }
+                KeepHost(plan);Draw();
+            },chosen?"check":"",!chosen).IsEnabled=!chosen;
         }
-        c.Pager(step,worlds.Count+bats.Length,7,664,526,s=>ServerProfiles(s));
+        c.Pager(step,worlds.Count+bats.Length,4,664,532,s=>ServerProfiles(s));
         c.Action(L.S("Выбрать BAT"),30,601,207,51,()=>{
             if(preview)return;
             var d=new OpenFileDialog{Title=L.S("Импорт параметров"),Filter=L.S("Пакетные файлы|*.bat;*.cmd"),CheckFileExists=true};

@@ -9,6 +9,12 @@ internal static partial class Program {
         try {
             var root = Path.GetFullPath("trial");
             Directory.CreateDirectory(root);
+            if(args.FirstOrDefault()=="package24"){CheckPackageFile(root,args[1],args[2],args[3]);return 0;}
+            if(args.FirstOrDefault()=="feed24"){
+                var item=GitHubFiles.Latest(CancellationToken.None).GetAwaiter().GetResult()??throw new InvalidDataException("No matching GitHub package");
+                Console.WriteLine($"{item.Number.Tag} {item.Zip.Hash} {item.Zip.Size}");return 0;
+            }
+            if(args.FirstOrDefault()=="suite24"){Check24(root);return 0;}
             if(args.FirstOrDefault()=="suite23"){PlanChecks23(root).GetAwaiter().GetResult();return 0;}
             if(args.FirstOrDefault()=="speed23"){Speed23(root,args).GetAwaiter().GetResult();return 0;}
             if(args.FirstOrDefault()=="modmeta"){
@@ -33,6 +39,14 @@ internal static partial class Program {
             if(args.FirstOrDefault()=="handshake"){CheckHandshake().GetAwaiter().GetResult();return 0;}
             if(args.FirstOrDefault()=="preview"){Preview();return 0;}
             if(args.FirstOrDefault()=="scenario"){Scenario(root,args.ElementAtOrDefault(1)).GetAwaiter().GetResult();return 0;}
+            if(args.FirstOrDefault()=="disk24"){
+                using var job=new Job(_=>{});
+                var report=SpaceReport.Read(Path.GetFullPath(args[1]),job);
+                Console.WriteLine($"{report} Saved {report.Saved} ({report.Percent:F2}%)");
+                foreach(var row in report.Groups)Console.WriteLine(row);
+                Assert(report.Groups.Sum(g=>g.Bytes)==report.OnDisk && report.Groups.Sum(g=>g.Files)==report.Files,"Category totals");
+                return 0;
+            }
             if(args.FirstOrDefault()=="analyze") {
                 var app=SteamFiles.Libraries(SteamFiles.Root()).Select(Installed.Read).First(i=>i?.Complete==true)!;
                 using var job=new Job(_=>{});

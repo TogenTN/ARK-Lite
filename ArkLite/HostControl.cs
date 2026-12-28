@@ -89,10 +89,11 @@ internal static class ConsoleRcon
             return false;
         }finally{Marshal.FreeHGlobal(mem);}
     }
-    internal static string Allowed(string command,bool stopping=false)
+    internal static string Allowed(string command,bool stopping=false,bool panel=false)
     {
         string message=command.Trim();
         if(message.Length is 0 or >320||message.Any(c=>char.IsControl(c)||c is ';' or '|' or '&' or '\u0060'))throw new InvalidDataException(L.S("Недопустимая команда."));
+        if(panel&&ServerMenu.Permitted(message))return message;
         string[] permitted=["ListPlayers","SaveWorld","GetGameLog","GetChat"];
         if((stopping&&message=="DoExit")||permitted.Contains(message,StringComparer.OrdinalIgnoreCase)||
             message.StartsWith("Broadcast ",StringComparison.OrdinalIgnoreCase)||message.StartsWith("ServerChat ",StringComparison.OrdinalIgnoreCase))return message;
@@ -130,9 +131,9 @@ internal static class ConsoleRcon
                 .Where(l=>!Regex.IsMatch(l,"(?i)password|token|authorization|secret|key=")).Take(120).Select(l=>Verified.Visible(l,300)));
         }catch(EndOfStreamException)when(command=="DoExit"){return "";}
     }
-    internal static async Task<string> Send(LocalServer server,int port,string password,string command,CancellationToken token,bool closing=false)
+    internal static async Task<string> Send(LocalServer server,int port,string password,string command,CancellationToken token,bool closing=false,bool panel=false)
     {
-        var clean=Allowed(command,closing);
+        var clean=Allowed(command,closing,panel);
         using var process=server.Open();
         if(!OwnsPort(port,process.Id))throw new IOException(L.S("Этот локальный сервер не слушает указанный порт RCON. Проверь настройки или дождись запуска."));
         using var socket=new TcpClient(AddressFamily.InterNetwork);

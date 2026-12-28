@@ -113,7 +113,8 @@ internal static partial class Program
             foreach(var pair in hashes){
                 using var file=File.OpenRead(pair.Key);Assert(SHA256.HashData(file).SequenceEqual(pair.Value),"restored");
             }
-            Assert(SpaceReport.Read(lib.Game,job)==beforeSpace,"restored folder size");
+            var restoredSpace=SpaceReport.Read(lib.Game,job);
+            Assert(restoredSpace with {Groups=beforeSpace.Groups}==beforeSpace && restoredSpace.Groups.SequenceEqual(beforeSpace.Groups),"restored folder size");
             bool mismatch=false;
             try{await Maintenance.ChangeAsync(all with{Files=[small with{Length=small.Length+1}]},PackMode.Fast,false,job,normal);}
             catch(IOException){mismatch=true;}

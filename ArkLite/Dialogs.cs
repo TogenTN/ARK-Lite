@@ -8,11 +8,11 @@ internal sealed partial class Launcher
 {
     void Dismiss()
     {
-        paintFriendDialog=friendCountdown=null;escape=null;modal.Children.Clear();modal.Visibility=Visibility.Collapsed;view.IsEnabled=true;
+        EndShortcut();updateOpen=false;paintFriendDialog=friendCountdown=null;escape=null;modal.Children.Clear();modal.Visibility=Visibility.Collapsed;view.IsEnabled=true;
     }
     Canvas Dialog(string title,double width,double height,Action? close=null,bool locked=false)
     {
-        paintFriendDialog=friendCountdown=null;modal.Children.Clear();view.IsEnabled=false;modal.Visibility=Visibility.Visible;
+        EndShortcut();updateOpen=false;paintFriendDialog=friendCountdown=null;modal.Children.Clear();view.IsEnabled=false;modal.Visibility=Visibility.Visible;
         modal.Background=B("#BD03080E");
         var c=modal.Panel(Math.Round((W-width)/2),Math.Round((H-height)/2),width,height);
         DragSurface(c);

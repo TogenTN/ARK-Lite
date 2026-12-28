@@ -1,8 +1,8 @@
 namespace ArkLite;
 
-internal enum ProgressUnit { Bytes, Files, Scan }
+internal enum ProgressUnit { Bytes, Files, Scan, Seconds }
 internal record Meter(string Title,string Detail,long Done=0,long Total=0,long Saved=0,int Files=0,
-    ProgressUnit Unit=ProgressUnit.Bytes,long? Network=null,double? Speed=null,double? SecondsLeft=null,long Prior=0)
+    ProgressUnit Unit=ProgressUnit.Bytes,long? Network=null,double? Speed=null,double? SecondsLeft=null,long Prior=0,long SampleRam=0)
 {
     internal double Ratio=>Total<=0?0:Math.Clamp((double)Done/Total,0,1);
     internal string SpeedLabel=>Speed is not >0?"—":Unit==ProgressUnit.Files?L.F($"{Speed:0.#} файлов/с"):
@@ -49,6 +49,7 @@ internal sealed class Job : IDisposable
     TaskCompletionSource? paused;
     internal Job(Action<Meter> callback){sink=callback;}
     internal CancellationToken Token=>stop.Token;
+    internal double ActiveSeconds { get { lock(gate) return running.Elapsed.TotalSeconds; } }
     internal bool IsPaused{get{lock(gate)return paused!=null;}}
     internal bool Due=>Environment.TickCount64>=Volatile.Read(ref nextReport);
     internal void Pause(bool state)

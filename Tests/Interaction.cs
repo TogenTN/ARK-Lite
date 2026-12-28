@@ -167,6 +167,22 @@ internal static partial class Program
         ui.Example(69);Click("Самые крупные");
         Assert(Has("Таких файлов не осталось")&&!Children<Button>(ui.Page).Any(x=>(string)x.Tag=="Запустить экспресс"&&x.IsEnabled),"empty pass blocked");
         Click("Больше файлов");Assert(Has("440")&&Children<Button>(ui.Page).Any(x=>(string)x.Tag=="Запустить экспресс"&&x.IsEnabled),"smaller alternative");
+        ui.Example(66);var target=Field("Освободить ещё, ГБ");
+        target.Text="ошибка";Assert(Has("Введи объём")&&!Children<Button>(ui.Page).Any(b=>(string)b.Tag=="Запустить экспресс"&&b.IsEnabled),"block invalid goal");
+        target.Text="100";Assert(Has("Уменьши цель"),"unreachable goal");
+        target.Text="1,25";Assert(Has("Остановлюсь после файла"),"goal valid");
+        ui.Example(70);Click("Папки карт");Assert(Has("Lost Island")&&Has("Genesis 2"),"actual map breakdown");
+        ui.Example(72);Click("Я готов");Assert(Has("Выйти из лобби"),"opt into lobby");Click("Выйти из лобби");
+        Assert(Has("Я готов")&&Has("Не хватает модов — 1"),"opt out while viewing status");
+        ui.Example(73);Click("Моды Steam");Assert(Has("Установлено 2 из 3")&&Has("1609138312"),"only missing mods");
+        Click("Обновить");Click("Назад");Click("Выбрать набор");Assert(Has("Готовлюсь"),"missing mods before accepting");
+        ui.Example(75);Assert(Has("Начать дождь")&&Has("12:00")&&Has("Отключить игрока"),"local server admin panel");
+        Click("Консоль и игроки");Click("Управление миром");Assert(Has("Обновить игроков"),"return to panel");
+        ui.Example(76);Click("Сохранения и копии");Assert(Has("Восстановить"),"world recovery shortcut");
+        ui.Example(77);Click("Карточка PNG");Assert(Has("Сохранить PNG"),"share without uploading");
+        Click("Назад");Click("Замер до");Click("Продолжить");Click("Замер FPS");Click("Подготовить тест");
+        Assert(Has("Начать отсчёт")&&Has("Ctrl + Shift + F8"),"timing controls");
+        ui.Example(84);Click("Обновления ARK Lite");Click("Проверять при запуске");Click("Назад");Assert(Has("Настройки лаунчера"),"update controls");
         Console.WriteLine("PASS "+checks+" launcher UI assertions.");
         app.Shutdown();
     }

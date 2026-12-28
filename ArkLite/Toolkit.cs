@@ -31,6 +31,7 @@ internal sealed partial class Launcher
         WorkspaceHero(L.S("СИСТЕМА"),L.S("Инструменты"),L.S("Настройки компьютера, ресурсы игры и сохранения."));
         var c=view;
         c.T(L.S("Нагрузка на компьютер"),36,213,420,21,Text,650);
+        c.Action(L.S("Тест в игре"),664,206,241,46,BenchmarkHome,"fast",false,true,Mint);
         c.Action(L.S("Подробнее"),915,206,166,46,MetricsWindow,"pulse",false,true,Mint);
         var cols=new[]{L.S("Процессор"),L.S("Видеокарта · 3D"),L.S("Оперативная память")};
         var colors=new[]{Mint,"#82C6FF","#FFC184"};
@@ -60,7 +61,7 @@ internal sealed partial class Launcher
         c.Tile(L.S("Моды Steam"),L.S("Размер, версия и зависимости в Мастерской"),"package",568,402,516,108,()=>ModsPage(),colors[1]);
         c.Tile(L.S("Сохранения"),L.S("Копии миров, персонажей и племён"),"save",36,526,516,108,()=>Backups(),colors[1]);
         c.Tile(L.S("Очистка диска"),L.S("Старые журналы, лишние карты и моды"),"broom",568,526,516,108,AnalyzeDust,Gold);
-        c.Tile(L.S("Сжатие ARK"),L.S("Четыре режима обработки и проверка ресурсов"),"max",36,650,516,108,()=>Go(Deck.Game,installed!=null),Gold);
+        c.Tile(L.S("Анализ диска"),L.S("Игра, карты, моды и сохранения"),"disk",36,650,516,108,DiskTool,Gold);
         c.Tile("Steam Lite",L.S("Проверить и сжать ресурсы других игр"),"grid",568,650,516,108,()=>GameList(),Mint);
     }
     void MetricsWindow()
@@ -105,7 +106,9 @@ internal sealed partial class Launcher
             btn.T(i==fitting?L.S("Рекомендован"):L.S("Масштаб ")+profile.Scale+"%",16,126,210,14,i==fitting?Mint:Muted,600);
         }
         var set=VideoPreset.All[selected];
-        c.T(L.F($"Тени  {set.Shadow}/3      Текстуры  {set.Texture}/3      Эффекты  {set.Effects}/3      Дальность  {set.Distance}/3"),31,355,770,16,Text,600);
+        int active=preview?1:GameRoot==null?-1:VideoPreset.Active(GameRoot);
+        c.T(active>=0?L.S("Сейчас · ")+VideoPreset.All[active].Title:L.S("Сейчас · свои настройки"),31,336,750,14,Sub);
+        c.T(L.F($"Тени  {set.Shadow}/3      Текстуры  {set.Texture}/3      Эффекты  {set.Effects}/3      Дальность  {set.Distance}/3"),31,364,770,16,Text,600);
         c.Para(L.S("Изменятся 10 параметров качества в GameUserSettings.ini клиента. Лаунчер сохранит копию рядом. Для применения закрой ARK. Настройки сервера останутся прежними."),31,401,760,87,15,Sub);
         void SetVideo(VideoPreset? v){
             if(preview)return;
@@ -115,6 +118,7 @@ internal sealed partial class Launcher
             Info(L.S("Параметры сохранены"),v==null?L.S("Возвращены прежние параметры графики. Другие настройки сохранены."):L.S("Применён профиль «")+v.Title+L.S("». Проверь результат при следующем запуске ARK."));
         }
         c.Action(L.S("Вернуть графику"),30,520,238,51,()=>SetVideo(null),"restore");
+        c.Action(L.S("Тест в игре"),274,520,209,51,BenchmarkHome,"fast",false,true,Mint);
         c.Action(L.S("Применить профиль"),494,520,306,51,()=>SetVideo(set),"check",true);
     }
     void NeedGame()=>Info(L.S("Сначала установи ARK"),L.S("Для этого раздела нужна установленная ARK: Survival Evolved в библиотеке Steam."),()=>Go(Deck.Game,false),L.S("Перейти к установке"));

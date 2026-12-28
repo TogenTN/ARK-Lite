@@ -90,6 +90,7 @@ internal sealed partial class Launcher
     {
         if(!contacts.Book.Enabled&&contacts.Book.List.Length==0){ManageFriends();return;}
         var c=Dialog(L.S("Друзья"),787,678);
+        c.Action(L.S("Лобби"),437,19,222,42,()=>Lobby(),"people",false,true,Mint);
         c.Tool(L.S("Настройки друзей"),"settings",671,19,46,42,()=>SocialSettings());
         var panel=c.Panel(26,78,735,571);
         void Paint(){

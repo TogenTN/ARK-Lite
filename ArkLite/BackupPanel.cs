@@ -59,6 +59,9 @@ internal sealed partial class Launcher
     {
         string where=BackupFolder(root);
         var names=available.Select(x=>x.Name).Concat(existing.Select(x=>x.Folder)).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+        if(step==0&&pickedWorld!=null&&hostPlan!=null&&worlds.Any(x=>EqualRoot(x.Save,pickedWorld))&&!backupClient
+            &&!names.Contains(pickedWorld,StringComparer.OrdinalIgnoreCase))names=names.Prepend(pickedWorld).ToArray();
+        if(pickedWorld!=null)pickedWorld=names.FirstOrDefault(x=>EqualRoot(x,pickedWorld));
         if(pickedWorld==null||!names.Contains(pickedWorld)){
             pickedWorld=(hostPlan!=null&&names.Contains(hostPlan.Save)?hostPlan.Save:names.FirstOrDefault());
         }
@@ -91,7 +94,7 @@ internal sealed partial class Launcher
         toggle.Toggle(16,20,on);toggle.T(L.S("Автокопии при изменениях"),72,7,583,16,Text,600);
         toggle.T(L.S("Раз в 30 минут, пока открыт лаунчер. Только для выбранной папки."),72,33,714,13,Sub);
         c.T(L.S("Архивы  ·  ")+selected,31,307,603,18,Text,650);
-        var archives=existing.Where(x=>x.Folder==selected).ToArray();
+        var archives=existing.Where(x=>EqualRoot(x.Folder,selected)).ToArray();
         c.Pager(step,archives.Length,4,681,297,s=>BackupRows(root,available,existing,s));
         int i=0;
         foreach(var archive in archives.Skip(step*4).Take(4)){

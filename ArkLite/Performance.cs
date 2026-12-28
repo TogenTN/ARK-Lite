@@ -145,6 +145,25 @@ internal sealed record VideoPreset(string Title,string Detail,int Scale,int Dist
         int[] values=[Scale,Distance,AA,Shadow,Post,Texture,Effects,Sky,Ground,Light];
         return names.Select((s,i)=>new IniEdit("ScalabilityGroups","sg."+s+"Quality",values[i].ToString())).ToArray();
     }
+    internal static string Fingerprint(string root)
+    {
+        var file=GameSettings.UserFile(root,false);
+        if(!File.Exists(file))return "";
+        var doc=new IniDoc(file);
+        string[] screen=["ResolutionSizeX","ResolutionSizeY","FullscreenMode","bUseVSync","FrameRateLimit"];
+        var values=All[0].Values().Select(e=>doc.Get(e.Section,e.Key)??"-")
+            .Concat(screen.Select(k=>doc.Get("/Script/ShooterGame.ShooterGameUserSettings",k)??"-"));
+        return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(string.Join("|",values))));
+    }
+    internal static int Active(string root)
+    {
+        var cfg=GameSettings.UserFile(root,false);
+        if(!File.Exists(cfg))return -1;
+        var doc=new IniDoc(cfg);
+        return Array.FindIndex(All,p=>p.Values().All(e=>
+            decimal.TryParse(doc.Get(e.Section,e.Key),NumberStyles.Float,CultureInfo.InvariantCulture,out decimal value)&&
+            decimal.Parse(e.Value!,CultureInfo.InvariantCulture)==value));
+    }
     internal static string? LastBackup(string root)
     {
         string cfg=GameSettings.UserFile(root,false),folder=Path.GetDirectoryName(cfg)!;

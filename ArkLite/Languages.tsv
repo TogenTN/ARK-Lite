@@ -1165,3 +1165,164 @@ XPRESS4K. Отложу ~ мелких файлов (~). Позже их можн
 Для установки через Steam и запуска самой игры войди в свой аккаунт в клиенте Steam.	Для встановлення через Steam і запуску самої гри увійди в обліковий запис у клієнті Steam.	Sign in to your usual Steam account in the Steam client to install or play ARK.	Inicia sesión en tu cuenta en el cliente de Steam para instalar ARK o jugar.	通过 Steam 安装或运行 ARK 时，请在 Steam 客户端登录自己的账号。
 Через Steam Guard	Через Steam Guard	With Steam Guard	Con Steam Guard	通过 Steam 令牌
 QR-код нужен для экспериментальной загрузки игры и DLC по частям и для встроенного каталога серверов. Пароль в ARK Lite вводить не нужно.	QR-код потрібен для експериментального завантаження гри та DLC частинами й для вбудованого каталогу серверів. Пароль в ARK Lite вводити не потрібно.	The experimental staged game and DLC download and the built-in server directory use a QR code. ARK Lite never asks for your Steam password.	La descarga experimental por partes del juego y los DLC y el catálogo de servidores usan un código QR. ARK Lite no pide tu contraseña de Steam.	试验性游戏与 DLC 分批下载及内置服务器目录需要扫码。ARK Lite 不会要求输入 Steam 密码。
+Лобби	Лобі	Lobby	Sala	大厅
+Управление миром	Керування світом	World controls	Control del mundo	世界管理
+Запуск в ARK Lite ·	Запуск в ARK Lite ·	Last launch in ARK Lite ·	Último inicio en ARK Lite ·	上次通过 ARK Lite 启动 ·
+Сохранено ·	Збережено ·	Last saved ·	Guardado ·	上次保存 ·
+Пока нет запусков	Ще не запускали	No launches yet	Sin inicios registrados	尚未启动
+Выбери мир для следующего запуска. Из BAT читаются только параметры сервера, команды не выполняются.	Вибери світ для наступного запуску. З BAT читаються лише параметри сервера. Команди не виконуються.	Choose a world for the next start. ARK Lite reads server options from BAT files without running their commands.	Elige el mundo para el próximo inicio. ARK Lite lee los ajustes del archivo BAT sin ejecutar sus comandos.	选择下次启动的世界。只读取 BAT 文件中的服务器参数，不执行任何命令。
+Выбран	Вибрано	Selected	Elegido	已选择
+Выбрать	Вибрати	Select	Elegir	选择
+Сервер запущен	Сервер запущено	Server running	Servidor activo	服务器运行中
+Перед сменой мира останови сервер.	Зупини сервер перед зміною світу.	Stop the server before switching worlds.	Detén el servidor antes de cambiar de mundo.	请先停止服务器再切换世界。
+Синхронизировать	Синхронізувати	Sync mods	Sincronizar	同步模组
+Цель сжатия	Мета стиснення	Space target	Objetivo de espacio	压缩目标
+Цель достигнута	Мети досягнуто	Target reached	Objetivo alcanzado	已达目标
+Подходящие файлы закончились	Придатних файлів більше немає	No eligible files left	No quedan archivos aptos	没有更多可压缩的文件
+Освобождено ~ из ~.	Звільнено ~ із ~.	Freed ~ of ~.	Se liberaron ~ de ~.	已释放 ~，目标 ~。
+Готовые файлы останутся сжатыми.	Готові файли залишаться стисненими.	Completed files will stay compressed.	Los archivos procesados seguirán comprimidos.	已处理的文件将保持压缩状态。
+Примерное время	Приблизний час	Estimated time	Tiempo estimado	预计耗时
+Освободить ещё, ГБ	Звільнити ще, ГБ	Extra space to free, GB	Espacio a liberar, GB	希望再释放的空间（GB）
+По прошлому замеру	За минулим виміром	Based on your last run	Según la última prueba	根据上次的测量
+Можно освободить около ~	Можна звільнити близько ~	About ~ could be freed	Podrías liberar unos ~	预计可释放约 ~
+Оставь пустым, чтобы обработать все выбранные файлы.	Залиш порожнім, щоб обробити всі вибрані файли.	Leave blank to process all selected files.	Déjalo vacío para procesar todos los archivos elegidos.	留空即可处理全部已选文件。
+Введи объём от 0,001 ГБ.	Введи обсяг від 0,001 ГБ.	Enter at least 0.001 GB.	Introduce al menos 0,001 GB.	请输入至少 0.001 GB。
+Уменьши цель или выбери больше файлов.	Зменш мету або вибери більше файлів.	Lower the target or select more files.	Reduce el objetivo o elige más archivos.	请降低目标或选择更多文件。
+Уже освобождено ~. Осталось ~.	Уже звільнено ~. Залишилося ~.	Already freed ~. Remaining ~.	Ya se liberaron ~. Quedan ~.	已释放 ~，还需释放 ~。
+Места может не хватить. Остановлюсь, когда закончатся файлы.	Мети можна не досягти. Зупинюсь, коли закінчаться файли.	The target may be too high. Processing stops at the last file.	Puede que falte espacio. El proceso acaba con el último archivo.	可能无法达到目标。处理完最后一个文件后会停止。
+Остановлюсь после файла, который закроет цель.	Зупинюсь після файлу, з яким досягну мети.	Stops after the file that reaches your target.	Se detendrá al terminar el archivo que alcance el objetivo.	达到目标后，处理完当前文件就会停止。
+~ / ~ с	~ / ~ с	~ / ~ s	~ / ~ s	~ / ~ 秒
+Доступно обновление	Є оновлення	Update available	Actualización disponible	有可用更新
+Обновления ARK Lite	Оновлення ARK Lite	ARK Lite updates	Actualizaciones de ARK Lite	ARK Lite 更新
+Тест в игре	Тест у грі	In-game test	Prueba en el juego	游戏内测试
+Анализ диска	Аналіз диска	Disk usage	Uso del disco	磁盘分析
+Игра, карты, моды и сохранения	Гра, карти, моди й збереження	Game, maps, mods and saves	Juego, mapas, mods y partidas	游戏、地图、模组和存档
+Сейчас ·	Зараз ·	Current ·	Actual ·	当前 ·
+Сейчас · свои настройки	Зараз · власні налаштування	Current · Custom settings	Actual · Ajustes propios	当前 · 自定义设置
+Загрузка карты	Завантаження карти	Map load time	Carga del mapa	地图载入时间
+Средний FPS	Середній FPS	Average FPS	FPS medios	平均帧率
+Пик памяти ARK	Пік пам’яті ARK	Peak ARK memory	Memoria máxima de ARK	ARK 内存峰值
+~ с	~ с	~ s	~ s	~ 秒
+Сделай два замера	Зроби два виміри	Run both tests	Haz las dos pruebas	请完成两次测量
+Пример данных	Приклад даних	Sample data	Datos de ejemplo	示例数据
+До	До	Before	Antes	压缩前
+После	Після	After	Después	压缩后
+Время отмечено вручную · замер в игре 30 с	Час позначено вручну · вимір у грі 30 с	Manual load timing · 30 s in game	Tiempo marcado a mano · 30 s en el juego	手动标记载入时间 · 游戏内测试 30 秒
+Условия различаются или не проверены.	Умови різні або не перевірені.	Conditions differ or could not be verified.	Las condiciones difieren o no se han verificado.	测试条件不同或未验证。
+Без замера FPS	Без виміру FPS	FPS unavailable	Sin datos de FPS	未测量帧率
+Сравни одну карту в одинаковых условиях. Первый замер сделай до сжатия, второй после. Лаунчер не меняет файлы игры во время теста.	Порівняй одну карту в однакових умовах до стиснення й після нього. Під час тесту лаунчер не змінює файлів гри.	Test the same map under the same conditions before and after compression. The test leaves your game files unchanged.	Prueba el mismo mapa en las mismas condiciones antes y después de comprimir. La prueba no modifica los archivos del juego.	请在相同条件下，分别于压缩前后测试同一张地图。测试期间启动器不会修改游戏文件。
+PresentMon не получил достаточно кадров. Остальные данные сохранены.	PresentMon не отримав достатньо кадрів. Решту даних збережено.	PresentMon captured too few frames. Other results were saved.	PresentMon captó pocos fotogramas. Los demás datos se guardaron.	PresentMon 采集的帧数不足。其他结果已保存。
+Повторить замер?	Повторити вимір?	Repeat this test?	¿Repetir la prueba?	重新测量？
+Успешный тест заменит прежний результат в этом столбце.	Успішний тест замінить попередній результат у цьому стовпці.	A successful test will replace the previous result in this column.	Una prueba completa sustituirá el resultado de esta columna.	完成测试后，将替换此列中的上次结果。
+Замер до	Вимір до	Test before	Medir antes	压缩前测量
+Замер после	Вимір після	Test after	Medir después	压缩后测量
+Карточка PNG	Картка PNG	PNG card	Tarjeta PNG	PNG 结果卡片
+Результаты хранятся на этом ПК. Отправка только вручную.	Результати зберігаються на цьому ПК. Надсилай лише за бажанням.	Results stay on this PC unless you share them yourself.	Los resultados se guardan en este PC. Tú decides si los compartes.	结果只保存在此电脑上，由你决定是否分享。
+Сохранить PNG	Зберегти PNG	Save PNG	Guardar PNG	保存 PNG
+Карточка сохранена	Картку збережено	Card saved	Tarjeta guardada	卡片已保存
+Открыть папку	Відкрити папку	Open folder	Abrir carpeta	打开文件夹
+Открой главное меню ARK и вернись сюда.	Відкрий головне меню ARK і повернися сюди.	Open the ARK main menu and come back here.	Abre el menú principal de ARK y vuelve aquí.	请打开 ARK 主菜单，然后回到这里。
+Замер FPS	Вимір FPS	Measure FPS	Medir FPS	测量帧率
+Загрузить PresentMon?	Завантажити PresentMon?	Download PresentMon?	¿Descargar PresentMon?	下载 PresentMon？
+Официальная утилита Intel с GitHub, около 1 МБ. SHA-256 проверяется до запуска. Установка драйверов не требуется.	Офіційна утиліта Intel з GitHub, близько 1 МБ. Перевірка SHA-256 перед запуском. Драйвери встановлювати не потрібно.	Official Intel tool from GitHub, about 1 MB. ARK Lite checks SHA-256 before launch. No driver installation needed.	Herramienta oficial de Intel en GitHub, de 1 MB aprox. Se verifica su SHA-256 antes de abrirla. No requiere controladores adicionales.	从 GitHub 下载 Intel 官方工具，约 1 MB。启动前将验证 SHA-256，无需安装驱动程序。
+Загрузить и включить	Завантажити й увімкнути	Download and enable	Descargar y activar	下载并启用
+Только процесс ARK. Если нет доступа к кадрам, FPS не появится.	Лише процес ARK. Якщо немає доступу до кадрів, FPS не з’явиться.	ARK only. FPS stays blank if frame data is unavailable.	Solo ARK. Sin acceso a los fotogramas no se mostrarán los FPS.	仅测量 ARK 进程。无法获取帧数据时不显示帧率。
+По желанию · отдельная загрузка с GitHub, около 1 МБ.	За бажанням · окреме завантаження з GitHub, близько 1 МБ.	Optional · separate download from GitHub, about 1 MB.	Opcional · descarga de GitHub de 1 MB aprox.	可选 · 从 GitHub 单独下载，约 1 MB。
+Сначала измерю папку игры. Затем вернись в ARK и дважды нажми Ctrl + Shift + F8. Один раз в начале загрузки карты и ещё раз, когда сможешь двигаться.	Спочатку виміряю папку гри. Потім повернися в ARK. Натисни Ctrl + Shift + F8 на початку завантаження карти та ще раз, коли зможеш рухатися.	First ARK Lite measures your game folder. Return to ARK and press Ctrl + Shift + F8 when map loading starts. Press it again when you can move.	Primero se mide la carpeta del juego. Vuelve a ARK y pulsa Ctrl + Mayús + F8 al empezar la carga del mapa. Repite cuando puedas moverte.	先测量游戏文件夹大小。返回 ARK，在地图开始载入时按 Ctrl + Shift + F8，能移动后再按一次。
+Ещё 30 секунд оставайся в той же сцене. Запишу пик памяти игры. При повторе используй те же настройки и моды.	Залишайся в цій сцені ще 30 секунд для виміру піка пам’яті гри. Для повтору використай ті самі налаштування та моди.	Stay in the same scene for 30 more seconds to measure peak memory. Use the same settings and mods next time.	Quédate 30 segundos más en la misma escena para medir el pico de memoria. Repite con los mismos ajustes y mods.	在同一场景再停留 30 秒，以记录游戏内存峰值。再次测试时请使用相同设置和模组。
+Подготовить тест	Підготувати тест	Prepare test	Preparar prueba	准备测试
+Открой ARK	Відкрий ARK	Open ARK	Abre ARK	打开 ARK
+Часть файлов недоступна. Проверь папку игры перед замером.	Деякі файли недоступні. Перевір папку гри перед виміром.	Some files are inaccessible. Check the game folder before testing.	No se puede acceder a algunos archivos. Revisa la carpeta del juego antes de medir.	有些文件无法访问。请在测量前检查游戏文件夹。
+Тест остановлен	Тест зупинено	Test stopped	Prueba detenida	测试已停止
+ARK закрылась до конца замера.	ARK закрилася до кінця виміру.	ARK closed before the test finished.	ARK se cerró antes de terminar la prueba.	ARK 在测试结束前已关闭。
+Проведи замер заново.	Виконай вимір знову.	Run the test again.	Repite la prueba.	请重新测量。
+Когда сможешь двигаться, отметь конец загрузки и оставайся в игре ещё 30 секунд.	Коли зможеш рухатись, познач кінець завантаження і залишайся в грі ще 30 секунд.	Mark the end of loading when you can move. Stay in the game for another 30 seconds.	Cuando puedas moverte, marca el fin de la carga y sigue en el juego otros 30 segundos.	可以移动时标记载入完成，并在游戏内再停留 30 秒。
+В начале загрузки карты нажми Ctrl + Shift + F8. Повтори, когда сможешь двигаться. Или используй кнопки здесь.	На початку завантаження карти натисни Ctrl + Shift + F8. Повтори, коли зможеш рухатись. Або скористайся кнопками тут.	Press Ctrl + Shift + F8 when loading begins. Press again when you can move. You can also use the buttons here.	Pulsa Ctrl + Mayús + F8 al empezar la carga y repite cuando puedas moverte. También puedes usar los botones de aquí.	在地图开始载入时按 Ctrl + Shift + F8，可移动时再按一次。也可使用这里的按钮。
+Сочетание занято. Отметь начало и конец загрузки кнопками в лаунчере.	Сполучення зайняте. Познач початок і кінець завантаження кнопками в лаунчері.	Shortcut in use. Mark the start and end of loading with the launcher buttons.	El atajo está ocupado. Marca el inicio y el fin con los botones del lanzador.	快捷键已被占用。请用启动器中的按钮标记载入开始和结束。
+Карта открылась	Карта відкрилася	Map loaded	Mapa cargado	地图加载完毕
+Начать отсчёт	Почати відлік	Start timer	Iniciar cronómetro	开始计时
+До минуты	До хвилини	Under a minute	Menos de un minuto	不到一分钟
+~–~ мин	~–~ хв	~–~ min	~–~ min	~–~ 分钟
+~–~ ч	~–~ год	~–~ h	~–~ h	~–~ 小时
+Папки карт	Папки карт	Map folders	Carpetas de mapas	地图文件夹
+По расположению файлов. Общие ресурсы учтены в основной игре. Размеры могут отличаться от размера DLC в Steam.	За розміщенням файлів. Спільні ресурси враховані в основній грі. Розміри можуть відрізнятися від DLC у Steam.	Grouped by file location. Shared assets count toward the base game. These sizes may differ from Steam DLC sizes.	Por ubicación. Los recursos compartidos cuentan como juego base. El tamaño puede diferir del DLC de Steam.	按文件位置分组。共享资源计入基础游戏。此处大小可能与 Steam 显示的 DLC 大小不同。
+Другие карты	Інші карти	Other maps	Otros mapas	其他地图
+Основная игра и общее	Основна гра і спільні файли	Base game and shared files	Juego base y archivos comunes	基础游戏和共享文件
+Найден другой файл PresentMon. Проверь папку тестов.	Знайдено інший файл PresentMon. Перевір папку тестів.	Another PresentMon file was found. Check the test folder.	Se encontró otro archivo de PresentMon. Revisa la carpeta de pruebas.	发现其他 PresentMon 文件，请检查测试文件夹。
+Замер в игре	Вимір у грі	In-game measurement	Medición en el juego	游戏内测量
+Оставайся в игре 30 секунд.	Залишайся в грі 30 секунд.	Stay in the game for 30 seconds.	Sigue en el juego 30 segundos.	请在游戏内停留 30 秒。
+Проверка файла не пройдена. Загрузка отменена.	Файл не пройшов перевірку. Завантаження скасовано.	File verification failed. Download canceled.	Verificación fallida. Descarga cancelada.	文件验证失败，下载已取消。
+Неизвестный адрес загрузки.	Невідома адреса завантаження.	Unknown download address.	Dirección de descarga desconocida.	未知下载地址。
+Загрузка с GitHub	Завантаження з GitHub	Downloading from GitHub	Descargando de GitHub	从 GitHub 下载
+Нет ответа от GitHub. Проверь сеть и повтори попытку.	Немає відповіді від GitHub. Перевір мережу і повтори спробу.	GitHub did not respond. Check your connection and try again.	GitHub no responde. Comprueba la conexión y vuelve a intentarlo.	GitHub 无响应，请检查网络后重试。
+Попроси полное приглашение с модами.	Попроси повне запрошення з модами.	Ask for a full invitation with mods.	Pide una invitación completa con mods.	请索取包含模组的完整邀请。
+Лобби друзей	Лобі друзів	Friends lobby	Sala de amigos	好友大厅
+Модов — ~	Модів — ~	Mods · ~	Mods · ~	模组数 ~
+Всё готово	Усе готово	All set	Todo listo	准备就绪
+Мой профиль	Мій профіль	My profile	Mi perfil	我的配置
+Выйти из лобби	Вийти з лобі	Leave lobby	Salir de la sala	退出大厅
+Я готов	Я готовий	I'm ready	Estoy listo	我准备好了
+Готовлюсь	Готуюся	Getting ready	Preparándome	正在准备
+Вступая, ты делишься со своими друзьями готовностью, версией игры, картой и списком до 20 модов до выхода из лобби или закрытия приложения.	До виходу з лобі або закриття лаунчера друзі бачитимуть твою готовність, версію гри, карту і список до 20 модів.	When you join, friends see your readiness, game version, map and a list of up to 20 mods until you leave the lobby or close the launcher.	Al entrar, tus amigos verán tu estado, versión del juego, mapa y lista de hasta 20 mods hasta que salgas de la sala o cierres la aplicación.	加入后，好友可看到你的准备状态、游戏版本、地图和最多 20 个模组的列表，直至你退出大厅或关闭启动器。
+Друзья видят выбранный набор и твою готовность. Чтобы сменить набор или подтвердить готовность заново, выйди и вступи снова.	Друзі бачать вибраний набір і твою готовність. Щоб змінити набір або знову підтвердити готовність, вийди й зайди ще раз.	Friends see your selected setup and readiness. To switch setups or confirm you're ready again, leave and rejoin.	Tus amigos ven tu selección y si estás listo. Para cambiarla o confirmar que estás listo de nuevo, sal y vuelve a entrar.	好友能看到你选择的配置和准备状态。要切换配置或重新确认准备就绪，请退出后再加入。
+В лобби — ~	У лобі — ~	Friends in lobby · ~	Amigos en la sala · ~	大厅中的好友 ~
+В сети пока никого нет. Добавь друга по коду в одной сети Radmin VPN.	У мережі ще нікого немає. Додай друга за кодом у тій самій мережі Radmin VPN.	No one is online yet. Add a friend by code on the same Radmin VPN network.	No hay nadie en línea. Añade a un amigo por código en la misma red de Radmin VPN.	暂无好友在线。请在同一 Radmin VPN 网络中通过代码添加好友。
+Готов	Готовий	Ready	Listo	已就绪
+Готовится	Готується	Getting ready	Preparándose	准备中
+Вне лобби	Поза лобі	Outside lobby	Fuera de la sala	未加入大厅
+Нужно приглашение	Потрібне запрошення	Invitation needed	Se necesita invitación	需要邀请
+Другая карта	Інша карта	Different map	Otro mapa	地图不同
+Другой набор или порядок модов	Інші моди або порядок	Different mods or order	Mods u orden distintos	模组或顺序不同
+Наборы совпадают	Набори збігаються	Setups match	Misma selección	配置相符
+Сравнить	Порівняти	Compare	Comparar	对比
+Синхронизировать моды	Синхронізувати моди	Sync mods	Sincronizar mods	同步模组
+Нужна установка ARK	Потрібна встановлена ARK	Install ARK first	Instala ARK primero	请先安装 ARK
+Другая версия игры	Інша версія гри	Different game version	Otra versión del juego	游戏版本不同
+Нет карты	Немає карти	Map missing	Falta el mapa	缺少地图
+Не хватает модов — ~	Бракує модів — ~	Missing mods · ~	Mods pendientes · ~	缺少 ~ 个模组
+В профиле ~ модов. Для набора больше 20 попроси у друга приглашение ARK Lite.	У профілі ~ модів. Для набору понад 20 попроси у друга запрошення ARK Lite.	This profile has ~ mods. For more than 20, ask your friend for an ARK Lite invitation.	El perfil tiene ~ mods. Para más de 20, pide a tu amigo una invitación de ARK Lite.	此配置包含 ~ 个模组。超过 20 个时，请向好友索取 ARK Lite 邀请。
+Сравнить с другом	Порівняти з другом	Compare with a friend	Comparar con un amigo	与好友对比
+Порядок модов	Порядок модів	Mod order	Orden de mods	模组顺序
+Выбор набора действует только в лобби. Профили сервера и подписки Steam останутся без изменений.	Вибір набору діє лише в лобі. Серверні профілі й підписки Steam залишаються без змін.	Your choice applies only in the lobby. Server profiles and Steam subscriptions stay unchanged.	La selección solo se usa en la sala. Se conservan los perfiles del servidor y las suscripciones de Steam.	所选配置仅在大厅中有效。服务器配置和 Steam 订阅不会更改。
+Выбрать набор	Вибрати набір	Use this setup	Usar esta selección	选择此配置
+Синхронизация модов	Синхронізація модів	Sync mods	Sincronización de mods	模组同步
+Установлено ~ из ~	Встановлено ~ із ~	Installed ~ of ~	Instalados ~ de ~	已安装 ~ / ~
+Все моды установлены	Усі моди встановлено	All mods installed	Todos los mods instalados	所有模组均已安装
+Файлы найдены в ARK. Дождись обновлений Steam. Порядок модов при входе задаёт сервер.	Файли знайдено в ARK. Дочекайся оновлень Steam. Порядок модів при вході задає сервер.	Files found in ARK. Let Steam finish updating. The server sets the load order when you join.	Archivos encontrados en ARK. Espera a que Steam termine de actualizar. El servidor marca el orden al entrar.	已在 ARK 中找到文件。请等待 Steam 更新完成。加入游戏时模组顺序由服务器决定。
+Открой каждый недостающий мод и нажми «Подписаться» в Steam. Дождись загрузки, запусти ARK для установки и обнови список.	Відкрий кожен відсутній мод і натисни «Підписатися» в Steam. Дочекайся завантаження, відкрий ARK для встановлення й онови список.	Open each missing mod and select Subscribe in Steam. Wait for downloads, launch ARK to install the mods and refresh the list.	Abre cada mod pendiente y pulsa Suscribirse en Steam. Espera a que se descarguen, abre ARK para instalarlos y actualiza la lista.	打开每个缺失的模组，在 Steam 中点击「订阅」。下载完成后启动 ARK 以安装模组，然后刷新列表。
+Лишние моды и подписки сохранятся.	Інші моди й підписки збережуться.	Other mods and subscriptions stay intact.	Se conservarán los demás mods y suscripciones.	其他模组和订阅保持不变。
+Скопировать список	Скопіювати список	Copy list	Copiar lista	复制列表
+Список игроков изменился. Обнови его и повтори.	Список гравців змінився. Онови його і повтори.	The player list changed. Refresh and try again.	La lista ha cambiado. Actualiza y repite.	玩家列表已更改，请刷新后再试。
+В сети — ~	У мережі — ~	Online · ~	En línea · ~	在线人数 ~
+Отключить игрока?	Від’єднати гравця?	Disconnect this player?	¿Desconectar al jugador?	断开此玩家的连接？
+Игрок сможет подключиться снова.	Гравець зможе приєднатися знову.	The player can rejoin.	El jugador podrá volver a entrar.	该玩家可以重新加入。
+Отключить	Від’єднати	Disconnect	Desconectar	断开连接
+Обновить игроков	Оновити гравців	Refresh players	Actualizar jugadores	刷新玩家列表
+Обнови список игроков	Онови список гравців	Refresh the player list	Actualiza los jugadores	请刷新玩家列表
+Отключить игрока	Від’єднати гравця	Disconnect player	Desconectar jugador	断开玩家连接
+Время в игре	Час у грі	In-game time	Hora del juego	游戏内时间
+Песчаная буря	Піщана буря	Start sandstorm	Tormenta de arena	开始沙尘暴
+Начать дождь	Почати дощ	Start rain	Iniciar lluvia	开始下雨
+Остановить бурю	Зупинити бурю	Stop sandstorm	Detener tormenta	停止沙尘暴
+Остановить дождь	Зупинити дощ	Stop rain	Detener lluvia	停止下雨
+На этой карте нет быстрых команд погоды.	Для цієї карти немає швидких команд погоди.	No weather shortcuts for this map.	No hay accesos al clima en este mapa.	此地图没有快捷天气指令。
+Нужен включённый RCON на этом ПК. После каждой команды пароль очищается. Проверь результат в игре.	Увімкни RCON на цьому ПК. Після кожної команди пароль очищається. Перевір результат у грі.	Enable RCON on this PC. The password is cleared after each command. Check the result in game.	Activa RCON en este PC. La contraseña se borra tras cada comando. Comprueba el resultado en el juego.	请在此电脑上启用 RCON。每次执行指令后都会清空密码。请在游戏中确认效果。
+Неверное содержимое архива ARK Lite. Установка отменена.	Неправильний вміст архіву ARK Lite. Встановлення скасовано.	Invalid ARK Lite package contents. Installation canceled.	Contenido de ARK Lite no válido. Instalación cancelada.	ARK Lite 压缩包内容无效，已取消安装。
+Такая версия уже есть в выбранной папке. Выбери другую папку.	Ця версія вже є у вибраній папці. Вибери іншу папку.	This folder already contains that version. Choose another folder.	La carpeta ya contiene esa versión. Elige otra.	所选文件夹中已有此版本。请选择其他文件夹。
+Проверка обновления	Перевірка оновлення	Verifying update	Verificando actualización	正在验证更新
+Проверять при запуске	Перевіряти під час запуску	Check at startup	Comprobar al iniciar	启动时检查
+Запрос списка релизов GitHub, включая бета-версии.	Запит списку випусків GitHub, включно з бета-версіями.	Checks the list of GitHub releases, including betas.	Consulta las versiones de GitHub, incluidas las betas.	获取 GitHub 发布列表，包括测试版。
+Проверяю GitHub…	Перевіряю GitHub…	Checking GitHub…	Consultando GitHub…	正在检查 GitHub…
+Проверка недоступна. Повтори позже.	Перевірка недоступна. Спробуй пізніше.	Could not check for updates. Try again later.	No se pudo comprobar. Inténtalo más tarde.	暂时无法检查，请稍后重试。
+Доступна версия	Доступна версія	Available version	Versión disponible	可用版本
+У тебя актуальная версия	У тебе актуальна версія	You're up to date	Ya tienes la última versión	已是最新版本
+Проверка ещё не выполнялась	Ще не перевірено	No checks yet	Sin comprobar	尚未检查
+После подтверждения лаунчер сверит SHA-256 с GitHub и распакует файлы в новую папку. Предыдущая версия останется на месте. Запуск вручную.	Після підтвердження лаунчер звірить SHA-256 з GitHub і розпакує файли в нову папку. Попередня версія залишиться на місці. Запуск вручну.	After confirmation, the launcher compares SHA-256 with GitHub and extracts the files to a new folder. Your current version stays in place. Start the new one manually.	Al confirmar, el lanzador verificará el SHA-256 con GitHub y extraerá los archivos en otra carpeta. Se mantiene la versión anterior. Abre la nueva manualmente.	确认后，启动器会核对 GitHub 提供的 SHA-256，并将文件解压到新文件夹。旧版本将保留。请手动启动新版本。
+Проверить	Перевірити	Check now	Comprobar	检查
+Установить рядом	Встановити поруч	Install side by side	Instalar por separado	安装到新文件夹
+Выбери папку для новой версии	Вибери папку для нової версії	Choose a folder for the new version	Elige una carpeta para la nueva versión	选择新版本安装文件夹
+Выбери папку вне игры и сервера.	Вибери папку поза грою та сервером.	Choose a folder outside the game and server directories.	Elige una carpeta fuera del juego y del servidor.	请在游戏和服务器目录之外选择文件夹。
+Установить обновление?	Встановити оновлення?	Install update?	¿Instalar la actualización?	安装更新？
+Источник — GitHub, TogenTN/ARK-Lite. Бета без цифровой подписи.	Джерело — GitHub, TogenTN/ARK-Lite. Бета без цифрового підпису.	From TogenTN/ARK-Lite on GitHub. This beta is unsigned.	Desde TogenTN/ARK-Lite en GitHub. Esta beta no tiene firma digital.	来源为 GitHub 上的 TogenTN/ARK-Lite。此测试版没有数字签名。
+Новая версия готова	Нова версія готова	New version ready	Nueva versión lista	新版本已就绪
+Закрой текущий лаунчер и открой ArkLite.exe в новой папке.	Закрий поточний лаунчер і відкрий ArkLite.exe в новій папці.	Close this launcher and open ArkLite.exe in the new folder.	Cierra este lanzador y abre ArkLite.exe en la nueva carpeta.	关闭当前启动器，然后在新文件夹中打开 ArkLite.exe。

@@ -95,7 +95,7 @@ internal sealed partial class Launcher : Window
     }
     void OnClosing(object? sender,CancelEventArgs e)
     {
-        if(current==null){watch.Stop();return;}
+        if(current==null){EndShortcut();watch.Stop();return;}
         e.Cancel=true;
         if(exitAfter)return;
         if(MessageBox.Show(this,L.S("Завершить текущий файл и закрыть лаунчер? Уже готовые файлы сохранятся."),"ARK Lite",

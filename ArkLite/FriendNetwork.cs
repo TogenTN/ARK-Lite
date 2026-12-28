@@ -42,10 +42,12 @@ internal sealed record SharedMap(string Map,int Game,int Query)
 {
     internal bool Allowed=>Worlds.Find(Map)!=null&&Game is >0 and <=65534&&Query is >0 and <=65535&&Query!=Game&&Query!=Game+1;
 }
-internal sealed record FriendStatus(Mood Mode,SharedMap? World=null)
+internal sealed record FriendStatus(Mood Mode,SharedMap? World=null,
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] LobbyStatus? Lobby=null)
 {
     internal static readonly FriendStatus Default=new(Mood.Here);
-    internal bool Allowed=>Mode==Mood.Hosting?World?.Allowed==true:World==null&&Mode is Mood.Here or Mood.Playing;
+    internal bool Allowed=>(Lobby==null||Lobby.Allowed)&&
+        (Mode==Mood.Hosting?World?.Allowed==true:World==null&&Mode is Mood.Here or Mood.Playing);
 }
 internal sealed record FriendFrame(Guid Id,string? Nick=null,byte[]? Secret=null,FriendStatus? Status=null)
 {

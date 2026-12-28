@@ -45,7 +45,10 @@ try {
             [void][IO.Directory]::CreateDirectory($fixtureRoot)
         }
         Push-Location -LiteralPath $fixtureRoot
-        try { Invoke-Checked $test @('suite23') } finally { Pop-Location }
+        try {
+            Invoke-Checked $test @('suite23')
+            Invoke-Checked $test @('suite24')
+        } finally { Pop-Location }
         foreach ($suite in @('ui','lang')) { Invoke-Checked $test @($suite) }
         if ((Get-Item -LiteralPath 'locale-issues.txt').Length -gt 0) {
             Get-Content 'locale-issues.txt' -TotalCount 15

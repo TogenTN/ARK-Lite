@@ -3,7 +3,7 @@ namespace ArkLite;
 
 internal sealed record IncomingFriend(IPAddress Address,string Nick,byte[] Key,Guid Id);
 internal sealed record OutgoingFriend(FriendCode Code,byte[] Key,Guid Id,long Until);
-internal sealed record ContactView(string Host,string Nick,Mood Mood,long SeenUtc,SharedMap? World);
+internal sealed record ContactView(string Host,string Nick,Mood Mood,long SeenUtc,SharedMap? World,LobbyStatus? Lobby=null);
 internal enum SocialNote { None, Pending, Delivered, Added, Declined, Expired, Cancelled, Removed }
 internal sealed class ContactService:IDisposable
 {
@@ -155,7 +155,7 @@ internal sealed class ContactService:IDisposable
             pulses.TryGetValue(p.Host,out var pulse);
             var online=Connected&&pulse!=null&&pulse.Recent>=0&&now-pulse.Recent<Silence;
             return new ContactView(p.Host,p.Nick,online?pulse!.Activity.Mode:Mood.Away,
-                Math.Max(p.SeenUtc,pulse?.LastSeen??0),online?pulse!.Activity.World:null);
+                Math.Max(p.SeenUtc,pulse?.LastSeen??0),online?pulse!.Activity.World:null,online?pulse!.Activity.Lobby:null);
         }).OrderByDescending(p=>p.Mood!=Mood.Away).ThenBy(p=>p.Nick,StringComparer.CurrentCultureIgnoreCase).ToArray();
     }
     void Send(IPAddress who,FriendAction action,FriendFrame frame,byte[] key)
@@ -172,7 +172,7 @@ internal sealed class ContactService:IDisposable
     void Ask(Contact person)
     {
         var state=Get(person.Host);state.Expected=Guid.NewGuid();state.Next=Now+ProbeDelay;
-        Send(IPAddress.Parse(person.Host),FriendAction.Question,new(state.Expected,Book.Nick,Status:Published),person.Key);
+        Send(IPAddress.Parse(person.Host),FriendAction.Question,new(state.Expected,Book.Nick,Status:Published with{Lobby=null}),person.Key);
     }
     void Expire()
     {
@@ -238,7 +238,11 @@ internal sealed class ContactService:IDisposable
         if(kind==FriendAction.Question){
             if(pulse.Replied>=0&&now-pulse.Replied<500)return;
             pulse.Replied=now;pulse.TheirChallenge=packet.Id;
-            Send(from,FriendAction.Answer,new(packet.Id,Book.Nick,Status:Published),person.Key);
+            // 2.3 rejects unknown JSON members. It accepts only the plain reply.
+            // New peers accept the first response for their outstanding challenge.
+            var advertised=Published;
+            Send(from,FriendAction.Answer,new(packet.Id,Book.Nick,Status:advertised),person.Key);
+            if(advertised.Lobby!=null)Send(from,FriendAction.Answer,new(packet.Id,Book.Nick,Status:advertised with{Lobby=null}),person.Key);
             if(pulse.Recent<0&&pulse.Expected==Guid.Empty)pulse.Next=0;
         }else if(kind==FriendAction.Answer&&packet.Id==pulse.Expected&&now<=pulse.Next){
             pulse.Expected=Guid.Empty;pulse.Proof=packet.Id;

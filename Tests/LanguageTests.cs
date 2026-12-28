@@ -47,7 +47,7 @@ internal static partial class Program
                     if(measure.DesiredSize.Width>t.Width+1||measure.DesiredSize.Height>t.Height+2)
                         issues.Add($"clip {lang.Id} {i} {measure.DesiredSize.Width:0}x{measure.DesiredSize.Height:0} / {t.Width:0}x{t.Height:0} {t.Text.Replace('\n',' ').Trim()[..Math.Min(90,t.Text.Trim().Length)]}");
                 }
-                if(i is 0 or 34 or 35 or 27 or 37 or 42 or 36 or 52 or 53 or 54 or 57 or 61 or 66 or 67 or 70 or 71||i==33&&lang.Id=="uk"||i==14&&lang.Id=="en"||i==15&&lang.Id=="es")
+                if(i>=72||i is 0 or 34 or 35 or 27 or 37 or 42 or 36 or 52 or 53 or 54 or 57 or 61 or 66 or 67 or 70 or 71||i==33&&lang.Id=="uk"||i==14&&lang.Id=="en"||i==15&&lang.Id=="es")
                     Snap(ui.Page,(int)Ui.W,(int)Ui.H,"view-"+lang.Id+i+".png");
                 screens++;
             }

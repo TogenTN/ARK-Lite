@@ -14,9 +14,13 @@ pwsh -NoProfile -File .\scripts\build.ps1
 
 The script restores NuGet packages in locked mode and runs the compression, interaction and localization suites against temporary files and preview data. It then publishes a self-contained, single-file x64 Windows application, runs `ArkLite.exe --self-check` and packages the result in `artifacts/Windows-x64/`. On the disposable GitHub-hosted Windows Server machine only, the synthetic compression fixture runs on the OS volume because the separate checkout disk rejects Windows Overlay Filter requests. Local tests stay in the working tree. No filter or driver settings are changed. Intermediate output and test screenshots stay under `artifacts/work/`. A fresh run creates a separate work directory.
 
-The workflow uses the same script. It has read-only repository access, checks out the triggering revision, pins the actions to commits and does not publish releases. Open a successful [main build](https://github.com/TogenTN/ARK-Lite/actions/workflows/build.yml?query=branch%3Amain+event%3Apush) and check that the commit matches the revision you want. Sign in to GitHub to download the **ARK-Lite-Windows-x64** artifact. The retention period is 30 days. Use a build from the project’s main branch, since a pull request can contain changes that have not been reviewed.
+The Windows job has read-only repository access, checks out the triggering revision and uses actions pinned to commits. It runs the same build script. The separate `beta_24` job runs only for a push to this repository’s `main` with the exact release message `Release ARK Lite 2.4 Beta 1`. It has read access to Actions and write access to releases. It checks the archive digest, revision and executable hash before publishing that exact artifact under `v2.4.0-beta.1`. This job does not check out or execute the application. Pull requests and normal builds cannot run the release job.
+
+Open a successful [main build](https://github.com/TogenTN/ARK-Lite/actions/workflows/build.yml?query=branch%3Amain+event%3Apush) and check that the commit matches the revision you want. Sign in to GitHub to download the **ARK-Lite-Windows-x64** artifact. The retention period is 30 days. Use a build from the project’s main branch, since a pull request can contain changes that have not been reviewed.
 
 ## Check your download
+
+[2.4 Beta 1](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.4.0-beta.1) is a public download. Verify the ZIP against the release's `SHA256SUMS.txt`, then verify the contents with the file inside the ZIP. A checksum identifies a particular file. It cannot tell you whether software is safe to run.
 
 In the extracted artifact folder, compare the following result with the **ArkLite.exe** hash in the workflow summary and `SHA256SUMS.txt`.
 
@@ -28,6 +32,8 @@ The checksum applies to that executable. The GitHub download archive has a separ
 
 ## Inspect the code
 
+- [Release feed and download checks](ArkLite/GitHubFiles.cs), [package verification](ArkLite/UpdatePackage.cs), [in-game measurements](ArkLite/FrameMonitor.cs), [lobby](ArkLite/Lobby.cs) and [mod synchronization](ArkLite/ModSync.cs).
+
 - [File selection](ArkLite/PathRules.cs), [compression and restore](ArkLite/Maintenance.cs), [Windows file operations](ArkLite/Storage.cs).
 - [Read-only space report and Steam explanations](ArkLite/SpaceReport.cs), [home screen](ArkLite/Simple.cs).
 - [Optional QR session](ArkLite/SteamSession.cs), [staged install](ArkLite/Operations.cs), [server directory](ArkLite/FriendsPanel.cs), [local server](ArkLite/HostOperations.cs).
@@ -35,8 +41,15 @@ The checksum applies to that executable. The GitHub download archive has a separ
 
 The application uses the unmodified SteamKit2 NuGet package. [SteamKit source](third-party/SteamKit-source.zip) is a separate archive of the [upstream revision](https://github.com/SteamRE/SteamKit/tree/49387aec55c24104946af7a7b160148358e538b4) for redistribution. To relink with a modified compatible version, build SteamKit2 separately, replace its package reference in `ArkLite/ArkLite.csproj` with a reference to that project or your local package, and review the NuGet lock file changes after `dotnet restore Tests/Tests.csproj --force-evaluate`. Then rerun the build script. See [Notices.txt](ArkLite/Notices.txt) for the third-party terms.
 
+### Optional FPS capture
+
+The build and ZIP have no PresentMon dependency. A user can request the official [Intel PresentMon 2.6.1 x64 console](https://github.com/GameTechDev/PresentMon/releases/tag/v2.6.1) separately. ARK Lite checks its pinned SHA-256 before running it, passes the selected game process ID and a 30-second duration and reads the output locally. It does not install a service or request elevation. If Windows denies access, the FPS reading stays empty. [Console options](https://github.com/GameTechDev/PresentMon/blob/v2.6.1/README-ConsoleApplication.md).
+
 ## Сборка на русском
 
 На Windows x64 установи PowerShell 7 и версию .NET SDK из `global.json`. Распакуй исходники в отдельную папку на NTFS. Из неё запусти `pwsh -NoProfile -File .\scripts\build.ps1`. Игра и аккаунт Steam для сборки не нужны. Тесты работают на временных файлах, игру и локальный сервер на время проверки лучше закрыть.
 
 Готовая программа, исходники, инструкции и контрольные суммы появятся в `artifacts/Windows-x64/`. В GitHub Actions выбери успешный запуск для ветки `main`. Внизу страницы скачай архив из **Artifacts** и сверь SHA-256 файла `ArkLite.exe` с результатом сборки. Для скачивания артефакта нужен вход в GitHub. Сборки из запросов на слияние могут содержать непроверенные изменения.
+
+
+Архив [2.4 Beta 1](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.4.0-beta.1) можно скачать без входа. Сверь его с контрольной суммой на странице релиза. Файл SHA256SUMS.txt внутри архива проверяет содержимое. Задача сборки Windows имеет доступ на чтение. Отдельная задача публикации этой беты проверяет архив и номер коммита. Для сборки и запуска лаунчера PresentMon не нужен. Его можно отдельно загрузить в разделе «Тест в игре».

@@ -149,6 +149,11 @@ internal static partial class Program
             left.Issue();Rejected(()=>right.Request(left.Code!),"avoid duplicate request");left.Revoke();
             right.Activity=new(Mood.Playing);clock.Step(11000);Exchange();
             Assert(left.Views()[0].Mood==Mood.Playing,"game running");
+            var lobby=new LobbyStatus(true,"TheIsland","preaquatica","358.25",123,"731604991,1404697612",2);
+            right.Activity=new(Mood.Playing,null,lobby);clock.Step(11000);Exchange();
+            Assert(left.Views()[0].Lobby==lobby&&left.Views()[0].World==null,"opt-in lobby does not include server ports");
+            right.Activity=FriendStatus.Default;clock.Step(11000);Exchange();
+            Assert(left.Views()[0].Lobby==null,"lobby cleared");
             var map=new SharedMap("TheIsland",7779,27016);
             right.Activity=new(Mood.Hosting,map);clock.Step(11000);Exchange();
             Assert(left.Views()[0].World==null&&left.Views()[0].Mood==Mood.Here,"server sharing off");
@@ -193,7 +198,7 @@ internal static partial class Program
         Assert(s.LocalPort==t.LocalPort&&s.LocalPort>0,"local IPv4 sockets");
         left.Attach(s);right.Attach(t);
         left.Activity=new(Mood.Playing);
-        right.Activity=new(Mood.Hosting,new("TheIsland",7779,27016));
+        right.Activity=new(Mood.Hosting,new("TheIsland",7779,27016),new(true,"TheIsland","preaquatica","358.25",123,"731604991",1));
         left.Issue();right.Request(left.Code!);
         void Wait(Func<bool> done,string name){
             var sw=Stopwatch.StartNew();
@@ -204,6 +209,7 @@ internal static partial class Program
         Assert(left.Views().Length==0&&right.Views().Length==0,"no presence before approval");
         left.Respond(true);
         Wait(()=>left.Views().FirstOrDefault()?.World?.Game==7779&&right.Views().FirstOrDefault()?.Mood==Mood.Playing,"live reciprocal presence and map");
+        Assert(left.Views()[0].Lobby is {Ready:true,Mods:"731604991"},"live lobby received");
         right.Disconnect();
         Wait(()=>left.Views().First().Mood==Mood.Away,"live offline");
     }

@@ -13,6 +13,7 @@ internal sealed record Scan(Installed Install,List<Candidate> Files,int Inaccess
     internal long Deferred {get;init;}
     internal int DeferredCount {get;init;}
     internal int Cluster {get;init;}=4096;
+    internal DriveClass Drive {get;init;}
     internal long SavedBy(Candidate f)=>Math.Max(0,Storage.Round(f.Length,Cluster)-f.Disk);
     internal long Saved=>OutsideSaved+Files.Sum(SavedBy);
     internal long Used=>Math.Max(0,Install.Raw-Saved);
@@ -21,7 +22,13 @@ internal sealed record Scan(Installed Install,List<Candidate> Files,int Inaccess
     internal long PackedBytes=>Files.Where(x=>x.Packed!=null).Sum(x=>x.Length);
     internal long ToPack=>Files.Where(x=>x.Packed==null).Sum(x=>x.Length);
 }
-internal record Outcome(int Changed,int Skipped,long Saved,long Size,string? Warning=null);
+internal record Outcome(int Changed,int Skipped,long Saved,long Size,string? Warning=null)
+{
+    internal long AttemptedBytes {get;init;}
+    internal int AttemptedCount {get;init;}
+    internal long? TargetBytes {get;init;}
+    internal long Credited {get;init;}
+}
 
 // The denominator includes existing WOF assets. Restarting after Stop verifies the
 // files on disk and does not infer a percentage from an unfinished journal entry.
@@ -41,7 +48,7 @@ internal readonly record struct CompressionScope(long Existing,long Total,int Be
 internal static class Maintenance
 {
     private const FileAttributes Excluded=FileAttributes.ReparsePoint|FileAttributes.Encrypted|FileAttributes.SparseFile|FileAttributes.Compressed|FileAttributes.ReadOnly|FileAttributes.Offline;
-    internal static Scan Analyze(Installed active,Job job)
+    internal static Scan Analyze(Installed active,Job job,bool quiet=false)
     {
         if(!active.Complete||!active.Branch.HasValue)throw new IOException(L.S("Сначала заверши установку поддерживаемой версии в Steam."));
         var lib=active.Lib;
@@ -56,6 +63,49 @@ internal static class Maintenance
         int count=0;
         var index=new DirectoryIndex();
         string prefix=lib.Game+Path.DirectorySeparatorChar;
+        DriveClass drive=PackPlan.Detect(lib.Game);
+        int workers=quiet||drive!=DriveClass.Solid ? 1 : Math.Clamp(Environment.ProcessorCount,1,6);
+        var batch=new List<(string Relative,DirectoryIndex.Item Entry)>(512);
+        // Normal, untracked files use directory metadata only. Bound the number of
+        // outstanding WOF queries on SSDs, while preserving scan order and the stable
+        // handle check for every file before it can be claimed or restored.
+        void Flush()
+        {
+            if(batch.Count==0)return;
+            var output=new (Candidate? File,PackMode? Tried)[batch.Count];
+            void Query(int i)
+            {
+                if((i&15)==0)job.WaitAsync().GetAwaiter().GetResult();
+                var (rel,entry)=batch[i];
+                string path=prefix+rel;
+                try{
+                    bool recorded=claims.TryGetValue(rel,out var claim);
+                    bool noted=notes.TryGetValue(rel,out var prior);
+                    long disk=Storage.Round(Storage.Allocated(path),cluster);
+                    PackMode? mode=disk<entry.Length||recorded||noted ? Storage.Mode(path) : null;
+                    Claim? owner=null;PackMode? tried=null;
+                    if(mode!=null && claim?.Mode==mode){
+                        using var stable=SingleFile.OpenStable(path,out var identity);
+                        if(identity.Stamp==claim.Id)owner=claim;
+                    }else if(mode==null && prior!=null){
+                        using var stable=SingleFile.OpenStable(path,out var identity);
+                        if(identity.Stamp==prior.Id && Storage.Mode(path)==null)tried=prior.Mode;
+                    }
+                    output[i]=(new(rel,entry.Length,disk,mode,owner),tried);
+                }catch(Exception e)when(e is IOException or UnauthorizedAccessException or Win32Exception){}
+            }
+            if(workers==1||batch.Count<16){
+                for(int i=0;i<batch.Count;i++)Query(i);
+            }else Parallel.For(0,batch.Count,new ParallelOptions{
+                MaxDegreeOfParallelism=workers,CancellationToken=job.Token},Query);
+            foreach(var (file,tried) in output){
+                if(file==null){missed++;continue;}
+                if(tried!=null)confirmed[file.Relative]=tried.Value;
+                list.Add(file);
+            }
+            batch.Clear();
+            if(job.Due)job.Report(new(L.S("Проверяю файлы"),L.F($"Проверено ресурсов  ·  {list.Count:N0}"),seen,active.Raw,Files:list.Count,Unit:ProgressUnit.Scan));
+        }
         foreach(string relativeRoot in new[]{@"ShooterGame\Content",@"ShooterGame\SeekFreeContent",@"Engine\Content"}){
             string folder=Path.Combine(lib.Game,relativeRoot);
             if(!Directory.Exists(folder))continue;
@@ -89,35 +139,21 @@ internal static class Maintenance
                     if(!PathRules.Eligible(rel,entry.Length))continue;
                     seen+=entry.Length;
                     if((entry.Attr&Excluded)!=0){missed++;continue;}
-                    try{
-                        // WOF-backed files can appear with zero allocation here. Always query those individually.
-                        bool recorded=claims.TryGetValue(rel,out var claim);
-                        long disk=entry.Disk;
-                        PackMode? mode=null;
-                        Claim? owner=null;
-                        if(recorded||entry.Disk!=Storage.Round(entry.Length,cluster)||entry.Tag!=0){
-                            string path=prefix+rel;
-                            disk=Storage.Round(Storage.Allocated(path),cluster);
-                            if(disk<entry.Length||recorded)mode=Storage.Mode(path);
-                            if(mode!=null && claim?.Mode==mode){
-                                using var stable=SingleFile.OpenStable(path,out var identity);
-                                if(identity.Stamp==claim.Id)owner=claim;
-                            }
-                        }
-                        if(mode==null&&notes.TryGetValue(rel,out var prior)){
-                            using var stable=SingleFile.OpenStable(prefix+rel,out var identity);
-                            if(identity.Stamp==prior.Id&&Storage.Mode(prefix+rel)==null)
-                                confirmed[rel]=prior.Mode;
-                        }
-                        list.Add(new(rel,entry.Length,disk,mode,owner));
-                    }catch(Exception e)when(e is IOException or UnauthorizedAccessException or Win32Exception){missed++;}
+                    if(entry.Disk!=Storage.Round(entry.Length,cluster)||entry.Tag!=0||claims.ContainsKey(rel)||notes.ContainsKey(rel)){
+                        batch.Add((rel,entry));
+                        if(batch.Count==512)Flush();
+                    }else{
+                        if(batch.Count>0)Flush();
+                        list.Add(new(rel,entry.Length,entry.Disk,null,null));
+                    }
                     if((list.Count&127)==0 && job.Due)job.Report(new(L.S("Проверяю файлы"),L.F($"Проверено ресурсов  ·  {list.Count:N0}"),seen,active.Raw,Files:list.Count,Unit:ProgressUnit.Scan));
                 }
             }
         }
-        return new(active,list,missed){NoSavings=confirmed,Cluster=cluster};
+        Flush();
+        return new(active,list,missed){NoSavings=confirmed,Cluster=cluster,Drive=drive};
     }
-    internal static async Task<Outcome> ChangeAsync(Scan scan,PackMode mode,bool restore,Job job,Safety policy)
+    internal static async Task<Outcome> ChangeAsync(Scan scan,PackMode mode,bool restore,Job job,Safety policy,SpaceGoal? goal=null)
     {
         job.Token.ThrowIfCancellationRequested();
         var active=scan.Install;
@@ -127,8 +163,13 @@ internal static class Maintenance
         if(!active.Branch.HasValue)throw new IOException(L.S("Эта ветка не поддерживается."));
         if(scan.IsExpress&&(restore||mode!=PackMode.Fast||!ExpressScope.Valid(scan.MinimumMiB)))
             throw new InvalidOperationException();
+        if(goal!=null && (restore || !goal.Valid || goal.Mode!=mode || goal.Floor!=scan.MinimumMiB))
+            throw new ArgumentException(nameof(goal));
+        long credit=goal?.Credit(scan)??0;
+        if(goal!=null && credit>=goal.Requested)
+            return new(0,0,0,scan.Used){TargetBytes=goal.Requested,Credited=credit};
         var list=scan.Files.Where(c=>restore?c.Owner!=null:!scan.Handled(c,mode)).ToArray();
-        if(list.Length==0)return new(0,0,0,scan.Used);
+        if(list.Length==0)return new(0,0,0,scan.Used){TargetBytes=goal?.Requested,Credited=credit};
         var scope=CompressionScope.Create(scan,restore,mode);
         int cluster=Storage.Cluster(lib.Game);
         var lanes=PackPlan.Select(policy,restore,lib.Game);
@@ -141,16 +182,19 @@ internal static class Maintenance
         policy.Check(lib.Game,(restore?scan.RestoreNeed:0)+Math.Max(largeHead,smallHead)+32L*1024*1024);
         job.Token.ThrowIfCancellationRequested();
         using var journal=new Journal(lib);
-        long total=list.Sum(x=>x.Length),done=0,saved=0;
+        long done=0,saved=0;
         int changed=0,skipped=0,processed=0;
         string? warning=null;
         string title=restore?L.S("Снимаю сжатие"):scan.IsExpress?L.F($"Экспресс · от {scan.MinimumMiB} МиБ"):L.S("Сжимаю файлы · ")+mode.Algo();
         long last=0;
         var checkGate=new object();
-        job.Report(scope.Update(title,L.S("Проверка места и файлов"),0,0,0),true);
+        Meter Progress(string detail,long bytes,long gained,int count) => goal==null
+            ? scope.Update(title,detail,bytes,gained,count) : goal.Progress(L.S("Цель сжатия"),detail,credit,gained,count);
+        job.Report(Progress(L.S("Проверка места и файлов"),0,0,0),true);
         async ValueTask Work(Candidate record,CancellationToken ct)
         {
             await job.WaitAsync(ct);
+            if(goal!=null && Interlocked.Read(ref saved)+credit>=goal.Requested)return;
             lock(checkGate){
                 if(Environment.TickCount64-last>1700){SteamFiles.EnsureQuiet(active);last=Environment.TickCount64;}
             }
@@ -168,11 +212,34 @@ internal static class Maintenance
             }
             int n=Interlocked.Increment(ref processed);
             long ready=Interlocked.Add(ref done,record.Length);
-            if(job.Due)job.Report(scope.Update(title,Path.GetFileName(record.Relative),ready,Interlocked.Read(ref saved),n));
+            if(job.Due)job.Report(Progress(Path.GetFileName(record.Relative),ready,Interlocked.Read(ref saved),n));
         }
-        if(large.Length!=0)await Parallel.ForEachAsync(large,new ParallelOptions{MaxDegreeOfParallelism=lanes.Large,CancellationToken=job.Token},Work);
-        if(small.Length!=0)await Parallel.ForEachAsync(small,new ParallelOptions{MaxDegreeOfParallelism=lanes.Small,CancellationToken=job.Token},Work);
-        job.Report(scope.Update(title,L.S("Готово"),total,saved,processed),true);
-        return new(changed,skipped+scan.Inaccessible,saved,scan.Used-saved,warning);
+        async Task RunBatch(Candidate[] files,int parallel)
+        {
+            if(files.Length==0)return;
+            if(goal==null){
+                await Parallel.ForEachAsync(files,new ParallelOptions{MaxDegreeOfParallelism=parallel,CancellationToken=job.Token},Work);
+                return;
+            }
+            // Near the target, finish one file at a time. Never cancel an in-flight file.
+            for(int i=0;i<files.Length;){
+                long left=goal.Requested-credit-saved;
+                if(left<=0)return;
+                int count=1;
+                long upper=files[i].Length;
+                while(count<parallel && i+count<files.Length && upper+files[i+count].Length<=left)
+                    upper+=files[i+count++].Length;
+                if(count==1)await Work(files[i],job.Token);
+                else await Parallel.ForEachAsync(files.AsMemory(i,count).ToArray(),
+                    new ParallelOptions{MaxDegreeOfParallelism=parallel,CancellationToken=job.Token},Work);
+                i+=count;
+            }
+        }
+        await RunBatch(large,lanes.Large);
+        await RunBatch(small,lanes.Small);
+        job.Report(Progress(L.S("Готово"),done,saved,processed),true);
+        return new(changed,skipped+scan.Inaccessible,saved,scan.Used-saved,warning){
+            AttemptedBytes=done,AttemptedCount=processed,TargetBytes=goal?.Requested,Credited=credit
+        };
     }
 }

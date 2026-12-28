@@ -33,7 +33,8 @@ internal sealed partial class Launcher
             try{contacts.Dispose();}catch(Exception e)when(BadContacts(e)){}
         };
     }
-    FriendStatus MyActivity()
+    FriendStatus MyActivity()=>Presence() with{Lobby=LiveLobby()};
+    FriendStatus Presence()
     {
         if(contacts.Book.ShareWorld&&mine!=null&&activeWorld is {} p){
             try{
@@ -92,7 +93,7 @@ internal sealed partial class Launcher
     void SaveSocial(string name,bool enabled,bool share)
     {
         if(friendStorageError)return;
-        if(!enabled){buddyTimer.Stop();boundFriendLink=null;}
+        if(!enabled){buddyTimer.Stop();boundFriendLink=null;lobbyShare=null;contacts.Activity=FriendStatus.Default;}
         try{contacts.Configure(name,enabled,share);}
         catch(Exception e)when(!enabled&&BadContacts(e)){
             RefreshContacts();

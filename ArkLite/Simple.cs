@@ -103,7 +103,10 @@ internal sealed partial class Launcher
         a.T(p.World.Label,27,148,478,31,Text,700);
         a.T(plan.Save,29,199,477,16,"#D6E7EE",500).ToolTip=scriptHint??plan.Save;
         a.Action(running?L.S("Войти в мир"):L.S("Запустить и играть"),24,278,494,55,()=>{if(running)EnterLocal(plan);else QuickStart();},"play",true,fs:18);
-        if(running)a.Action(L.S("Остановить сервер"),132,341,280,41,()=>ConfirmStart(false,true),"stop",false,true,Danger);
+        if(running){
+            a.Action(L.S("Управление миром"),24,341,244,41,()=>AdminPanel(),"settings",false,true,Mint);
+            a.Action(L.S("Остановить сервер"),274,341,244,41,()=>ConfirmStart(false,true),"stop",false,true,Danger);
+        }
         else a.Action(L.S("Сменить мир"),132,341,280,41,()=>ServerProfiles(),"maps",false,true,Sub);
         var b=view.Sheet(598,224,486,395);
         b.T(p.Name,26,22,432,23,Text,700).ToolTip=p.Name;

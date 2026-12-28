@@ -99,8 +99,8 @@ internal sealed partial class Launcher
                 var proc=LocalServer.Launch(root,plan);
                 using var p=proc.Open();
                 if(p.WaitForExit(1300))throw new IOException(L.S("Сервер завершился при старте. Проверь журнал игры."));
-                if(stamp!=null)return ()=>{mine=proc;activeWorld=plan.Info;settings=settings with{ApprovedStart=stamp};KeepHost(plan);Draw();EnterLocal(plan,proc);};
-                return ()=>{mine=proc;activeWorld=plan.Info;Draw();Info(L.S("Процесс запущен"),L.S("Дождись загрузки карты. Готовность к подключению можно проверить в разделе «Консоль и игроки»."));};
+                if(stamp!=null)return ()=>{mine=proc;activeWorld=plan.Info;settings=settings with{ApprovedStart=stamp};StartedWorld(root,plan);Draw();EnterLocal(plan,proc);};
+                return ()=>{mine=proc;activeWorld=plan.Info;StartedWorld(root,plan);Draw();Info(L.S("Процесс запущен"),L.S("Дождись загрузки карты. Готовность к подключению можно проверить в разделе «Консоль и игроки»."));};
             },false);
     }
     void ConsoleView(string? last=null)
@@ -136,6 +136,7 @@ internal sealed partial class Launcher
         c.Action(L.S("Сохранить мир"),685,344,203,45,()=>Run("SaveWorld"),"save");
         c.Para(L.S("Команды RCON доступны для выбранного сервера на этом ПК. Разрешены ListPlayers, SaveWorld, GetChat, GetGameLog, Broadcast и ServerChat. Доступ к сети не требуется для чтения журнала."),31,511,853,83,14,Sub);
         c.Action(L.S("Закрыть консоль"),31,620,238,53,Dismiss);
+        c.Action(L.S("Управление миром"),282,620,295,53,()=>AdminPanel(),"settings",false,true,Mint);
         c.Action(L.S("Отправить команду"),590,620,298,53,()=>Run(command.Text),"console",true);
     }
     static string FormatStatus(ServerView info)=>L.F($"{info.Name}  ·  {info.Map}  ·  {info.Ping} мс\nИгроков  {info.Online} / {info.Slots}    ·    Версия из ответа  {info.Version}\n")+

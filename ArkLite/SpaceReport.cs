@@ -7,6 +7,7 @@ namespace ArkLite;
 // Query file sizes only. A reparse point may lead outside the selected folder.
 internal sealed record SpaceReport(long Files, long Plain, long OnDisk, int Skipped)
 {
+    internal FolderGroup[] Groups {get;init;}=[];
     internal long Saved => Math.Max(0, Plain - OnDisk);
     internal double Percent => Plain > 0 ? 100d * Saved / Plain : 0;
 
@@ -14,6 +15,8 @@ internal sealed record SpaceReport(long Files, long Plain, long OnDisk, int Skip
     {
         PathRules.CheckNoLinks(root);
         int cluster = Storage.Cluster(root);
+        var breakdown=new DiskBreakdown();
+        int prefix=Path.TrimEndingDirectorySeparator(root).Length+1;
         long files = 0, plain = 0, disk = 0;
         int skipped = 0;
         var dirs = new Stack<DirectoryInfo>();
@@ -41,7 +44,9 @@ internal sealed record SpaceReport(long Files, long Plain, long OnDisk, int Skip
                     {
                         long bytes = Storage.Allocated(file.FullName);
                         plain += Storage.Round(file.Length, cluster);
-                        disk += Storage.Round(bytes, cluster);
+                        var actual=Storage.Round(bytes, cluster);
+                        disk += actual;
+                        breakdown.Add(file.FullName[prefix..],actual);
                         files++;
                     }
                     catch (Exception e) when (e is IOException or UnauthorizedAccessException or Win32Exception)
@@ -53,7 +58,7 @@ internal sealed record SpaceReport(long Files, long Plain, long OnDisk, int Skip
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { skipped++; }
         }
         job.Token.ThrowIfCancellationRequested();
-        return new(files, plain, disk, skipped);
+        return new(files, plain, disk, skipped){Groups=breakdown.Rows};
     }
 }
 
@@ -72,7 +77,7 @@ internal sealed partial class Launcher
 
     void ShowSpaceReport(SpaceReport result)
     {
-        var c = Dialog(L.S("Вся папка ARK"), 688, 457);
+        var c = Dialog(L.S("Вся папка ARK"), 688, 658);
         c.T(L.F($"Проверено файлов — {result.Files:N0}"), 31, 70, 620, 15, Sub);
         c.Box(30, 112, 628, 111, Card, 12, Line);
         c.T(L.S("Без сжатия · оценка"), 51, 128, 270, 15, Sub);
@@ -81,11 +86,12 @@ internal sealed partial class Launcher
         c.T(L.S("На диске"), 359, 128, 270, 15, Sub);
         c.T(Catalog.SimpleSize(result.OnDisk), 357, 154, 269, 26, Mint, 700);
         c.T(L.F($"Экономия {Catalog.SimpleSize(result.Saved)} · {result.Percent:0.#}%"), 31, 242, 625, 21, Mint, 650);
+        PaintDiskSections(c,result);
         if (result.Skipped == 0)
-            c.Para(L.S("Здесь учтена вся папка, включая моды и сохранения. На главном экране оценка по данным Steam. Файлы не изменялись."), 31, 291, 626, 73, 15);
+            c.Para(L.S("Здесь учтена вся папка, включая моды и сохранения. На главном экране оценка по данным Steam. Файлы не изменялись."), 31, 489, 626, 73, 15);
         else
-            c.Para(L.F($"Неполный замер. Пропущено файлов или папок — {result.Skipped:N0}. Файлы не изменялись."), 31, 291, 626, 73, 15, Gold);
-        c.Action(L.S("Готово"), 424, 377, 234, 51, Dismiss, "check", true);
+            c.Para(L.F($"Неполный замер. Пропущено файлов или папок — {result.Skipped:N0}. Файлы не изменялись."), 31, 489, 626, 73, 15, Gold);
+        c.Action(L.S("Готово"), 424, 577, 234, 51, Dismiss, "check", true);
     }
 
     void SteamNotice(bool host = false)

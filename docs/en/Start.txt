@@ -1,29 +1,55 @@
-ARK Lite 2.3.1   |   Windows 10/11 x64   |   Local NTFS drive
+ARK Lite 2.4 Beta 1  |  ARK: Survival Evolved on Steam
+Windows 10 or 11 x64  |  Local NTFS drive
 
-Extract all files outside your game folder, then open ArkLite.exe.
-Ctrl + L changes the language. F1 opens Help. This test build is unsigned.
+Extract the entire ZIP to a new folder outside ARK. Open ArkLite.exe.
+Ctrl + L changes language. F1 opens Help. This beta is unsigned.
 Keep Windows security enabled. The game and DLC are sold separately.
 
-Already have ARK: Survival Evolved?
-1. Close ARK and the local server. Wait for any Steam updates to finish.
-2. Under My game, select Measure folder to check the actual space on disk.
-   This also counts mods and saves. It does not compress or change anything.
-3. Choose Check and compress > Express > More files. Review the file count
-   and press Start Express. To finish a stopped job, use Resume compression.
-4. Measure the same folder again. Close ARK Lite and play through Steam.
+Free space on an existing installation
+1. Close ARK and the local server. Let Steam finish any updates.
+2. Choose My game > Measure folder. Select Maps for the breakdown.
+3. Choose Check and compress > Express > More files. To free a specific
+   amount, enter the extra GB you need. Leave it blank to process the
+   full selection. Check the estimate, then choose Start Express.
+4. After Stop, choose Resume compression with the same options. Already
+   compressed files are skipped. Measure again and play through Steam.
 
-Saves and settings are skipped during compression. Keep a separate copy of
-any important world. Keep steamapps\ArkLite-346110\compression-v1.tsv for
-All settings > Decompress. You will need space to expand the files again.
+Saves, settings and executables are skipped. Back up important worlds.
+Keep steamapps\ArkLite-346110\compression-v1.tsv for All settings >
+Decompress. Restoring the files requires enough free space to expand them.
 
-Steam and servers
-No Steam sign-in is needed for compression, folder measurement or starting
-a local server. In Server, select your map, rates and password. Host and play
-also opens the game, which uses your usual Steam client and account.
-Install a fresh copy via Steam. Select The Island and match your server's
-branch, maps and mods. Optional staged game and DLC downloads and the built-in
-server directory use a Steam Guard QR code. Never share your code or password.
+Steam and friends
+You can measure, compress and host a local server without signing in to
+Steam in ARK Lite. Use the usual Steam client to play or install ARK.
+The optional staged game and DLC download and Steam server browser use
+a Steam Guard QR code. Never share it. ARK Lite never asks for a password
+to your Steam account.
 
-The source is included in ArkLite-Source.zip. See BUILD.md to rebuild it.
-SHA256SUMS.txt lists this build's hashes. Share feedback without private logs.
+Under Server, check the world, rates and password before Host and play.
+ARK Lite backs up an existing world before launch. Switch worlds to find
+the saved profiles and their backups. World controls need local RCON.
+Keep external access to that port blocked.
+
+Join one Radmin VPN network (https://www.radmin-vpn.com/). Add friends
+privately by code under Together. In Friends > Lobby, compare the game,
+map and mods. Sync mods opens missing Workshop pages. Subscribe in Steam,
+wait for downloads, open ARK to install and refresh. For more than 20 mods
+send a full ARK Lite invitation. Two-PC play still needs testing.
+
+Compare performance
+Under Tools > In-game test, choose Test before or Test after. Open ARK
+to the main menu. Pick a map, optionally enable Intel PresentMon and
+prepare the test. Wait for the folder scan. In ARK press Ctrl + Shift + F8
+at the start of loading and again when you can move. Stay in the same scene
+for another 30 seconds. Only compare similar runs. A dash means no sample.
+Save a PNG card if you want to share. Nothing is uploaded automatically.
+
+Updates
+Settings > ARK Lite updates checks public GitHub releases, including betas.
+You can turn the startup check off. Confirm and choose a new location to
+install side by side. Close the old launcher before starting the new one.
+The older 2.3 launcher needs a manual download of 2.4.
+
+ArkLite-Source.zip includes source and BUILD.md. SHA256SUMS.txt covers
+the files inside this archive. The release page lists the ZIP checksum.
 https://github.com/TogenTN/ARK-Lite

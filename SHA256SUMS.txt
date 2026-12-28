@@ -1,2 +1,7 @@
+# ARK Lite 2.4 Beta 1
+# The ZIP and executable hashes are published with the tested GitHub Actions artifact.
+# https://github.com/TogenTN/ARK-Lite/releases/download/v2.4.0-beta.1/SHA256SUMS.txt
+#
+# Historical ARK Lite 2.3 Beta 1 checksums only
 B34D2C9799AF51F2BEF8140F75D7802AA8C990BA668FED2CE82C583D7B064261  ARK-Lite-2.3-Windows-x64.zip
 681598C2B3E08CC4F56F701B46BA1E37242C0E4361E8E4B6BF4A774EF80950D7  ArkLite.exe

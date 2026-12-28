@@ -41,7 +41,8 @@ internal sealed partial class Launcher
         var target=Wanted;var ids=target.Concat(modList.Select(m=>m.Id)).Distinct().ToArray();
         lastModPage=step;
         var c=Dialog(L.S("Моды Steam"),946,698);
-        c.T((useFriendMods?L.S("Набор друга"):L.S("Серверный профиль"))+"  ·  "+target.Length+L.S(" модов    /    На диске ")+SizeText(modList.Sum(m=>m.Total)),30,74,700,15,Sub);
+        if(target.Length>0)c.Action(L.S("Синхронизировать"),528,61,222,42,()=>SyncMods(target,()=>{if(!modsRead&&!preview)ReadMods();else ModRows(step);}),"download",false,true,Mint);
+        c.T((useFriendMods?L.S("Набор друга"):L.S("Серверный профиль"))+"  ·  "+target.Length+L.S(" модов    /    На диске ")+SizeText(modList.Sum(m=>m.Total)),30,74,target.Length>0?483:700,15,Sub);
         c.Action(L.S("Обновить"),764,61,150,42,ReadMods,"refresh",false,true,Mint);
         var report=ModCheck.Compare(target,modList,descriptions);
         string status=target.Length==0?L.S("Моды в профиле не указаны. Можно добавить ID из Мастерской."):

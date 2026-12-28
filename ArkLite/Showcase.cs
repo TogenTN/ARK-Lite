@@ -1,17 +1,41 @@
 namespace ArkLite;
 internal sealed partial class Launcher
 {
-    internal const int ExampleCount=72;
+    internal const int ExampleCount=85;
+    static BenchPair DemoComparison {
+        get{
+            var item=new BenchSample("TheIsland","preaquatica",19239750,"358.25",new string('A',64),new string('B',64),
+                DateTime.UtcNow.AddHours(-2),75.6,9050000000,154200000000,61.4,true);
+            return new(item,item with{When=DateTime.UtcNow,LoadSeconds=74.2,PeakRam=9170000000,Disk=89200000000,Fps=60.8});
+        }
+    }
     // The preview reproduces the anonymized example in TESTS.md. Production always scans the selected folder.
-    static SpaceReport ExampleSpace => new(130040, 468374859776, 241997144064, 0);
+    static SpaceReport ExampleSpace => new(130040, 468374859776, 241997144064, 0){
+        Groups=[new(Area.Maps,"Lost Island",35746521088,7598),
+            new(Area.Maps,"Genesis 2",32696291328,14437),
+            new(Area.Base,"",30075244544,46787),
+            new(Area.Maps,"Crystal Isles",23637151744,3928),
+            new(Area.Maps,"Genesis 1",21404917760,23068),
+            new(Area.Maps,"Fjordur",18364497920,5316),
+            new(Area.Maps,"Extinction",16828305408,9149),
+            new(Area.Maps,"Aberration",13316993024,7952),
+            new(Area.Maps,"Ragnarok",12347932672,2414),
+            new(Area.Maps,"Valguero",10926813184,2148),
+            new(Area.Maps,"The Island",9024241664,310),
+            new(Area.Maps,"Scorched Earth",8819720192,5115),
+            new(Area.Maps,"The Center",5668052992,1438),
+            new(Area.Saves,"",2718998528,374),
+            new(Area.Maps,"",421462016,6)]
+    };
     ulong[] previewMods=[];
     bool previewServer;
     void ResetExample2()
     {
+        lobbyShare=null;declaredReady=false;newest=null;feedError=feedChecked=checkingFeed=false;
         contacts.Dispose();contacts=new(ContactBook.Empty,_=>{});demoPeople=null;seeFavorites=false;
         paintFriends=paintFriendDialog=friendCountdown=null;
         friendNetworkError=friendStorageError=contactSavedError=false;paintedRevision=-1;
-        interruptedFloor=0;demoNoVpn=false;scriptHint=null;addressDraft="";folded=false;summaryNotice=null;operation=Operation.Other;packTarget=null;page=Deck.Game;settings=new();Ui.Accent=0;customRoot=null;
+        interruptedFloor=0;savedGoal=null;readingSpeed=null;demoNoVpn=false;scriptHint=null;addressDraft="";folded=false;summaryNotice=null;operation=Operation.Other;packTarget=null;page=Deck.Game;settings=new();Ui.Accent=0;customRoot=null;
         hostPlan=null;configuredRoot=null;worlds.Clear();friends.Clear();directory.Clear();pinged.Clear();friend=null;
         pickedWorld=null;previewServer=false;modList=[];descriptions.Clear();useFriendMods=false;modsRead=false;
         machine=null;load=null;history.Clear();other.Clear();
@@ -60,7 +84,7 @@ internal sealed partial class Launcher
             if(screen==39){demoNoVpn=true;friends.Clear();friend=null;}
             if(screen==41)scriptHint="ARK_TheIsland.bat";
         }
-        if(screen is >=52 and <=64){
+        if(screen is >=52 and <=64 or 72 or 73 or 74){
             page=Deck.Friends;
             if(screen!=56){
                 contacts.Configure("Nova",true,false);
@@ -93,8 +117,28 @@ internal sealed partial class Launcher
             if(screen==68){Group(15,96L<<20,PackMode.Fast);interruptedFloor=8;packTarget=Target(installed!);}
             scan=new(installed!,example,0);
         }
+        if(screen is >=72 and <=74&&demoPeople!=null){
+            demoPeople[1]=demoPeople[1] with{Lobby=LobbyStatus.Share(p with{Mods=[731604991,1404697612,1609138312]},installed!,true)};
+            demoPeople[0]=demoPeople[0] with{Lobby=LobbyStatus.Share(p,installed!,false)};
+        }
+        if(screen is >=75 and <=76){page=Deck.Host;previewServer=screen==75;}
+        if(screen is >=77 and <=82)page=Deck.Tools;
+        if(screen==83){var v=new ReleaseNumber(2,4,0,2);newest=new(v,new(LiteRelease.Address(v),86000000,new string('0',64)));}
         Draw();
         switch(screen){
+            case 72:Lobby();break;
+            case 73:LobbyCompare(demoPeople![1],p);break;
+            case 74:SyncMods([731604991,1404697612,1609138312,895711211],()=>Lobby());break;
+            case 75:AdminPanel();break;
+            case 76:ServerProfiles();break;
+            case 77:BenchmarkHome();break;
+            case 78:BenchmarkSetup(installed!,false,Worlds.All[0],true);break;
+            case 79:ArmBenchmark(installed!,Worlds.All[0],false,true,null,0);break;
+            case 80:ExportBenchmark(installed!,DemoComparison);break;
+            case 81:DiskMapRows(ExampleSpace,0);break;
+            case 82:ShowVideo(1);break;
+            case 83:Updates();break;
+            case 84:Options();break;
             case 70:MeasureFolder(installed!);break;
             case 71:SteamSignInHelp();break;
             case 65:case 68:ConfirmMaintenance(false);break;

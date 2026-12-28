@@ -91,16 +91,20 @@ internal sealed partial class Launcher
             glow.Visibility=pulse?Visibility.Visible:Visibility.Collapsed;
             glow.BeginAnimation(Canvas.LeftProperty,pulse?new DoubleAnimation(-140,624,TimeSpan.FromSeconds(1.8)){RepeatBehavior=RepeatBehavior.Forever}:null);
         }
-        workAmount!.Text=unknown?"":m.Unit==ProgressUnit.Files ? L.F($"{m.Done:N0} из {m.Total:N0} файлов"):$"{Catalog.Space(m.Done)}   /   {Catalog.Space(m.Total)}";
+        workAmount!.Text=unknown?"":m.Unit==ProgressUnit.Seconds?L.F($"{m.Done} / {m.Total} с"):m.Unit==ProgressUnit.Files ? L.F($"{m.Done:N0} из {m.Total:N0} файлов"):$"{Catalog.Space(m.Done)}   /   {Catalog.Space(m.Total)}";
         workFraction!.Text=unknown?"":$"{m.Ratio*100:0.0}%";
         workCaption!.Text=m.Network.HasValue?L.S("Сеть Steam"):m.Unit is ProgressUnit.Files or ProgressUnit.Scan?L.S("Проверка"):L.S("Обработка");
-        workSpeed!.Text=paused?L.S("Пауза"):m.SpeedLabel;
+        workSpeed!.Text=paused?L.S("Пауза"):m.Unit==ProgressUnit.Seconds?"—":m.SpeedLabel;
         workTime!.Text=paused?"—":m.Remaining;
         bool showCount=m.Saved==0&&(m.Files>0||m.Unit==ProgressUnit.Files);
         workNote!.Text=showCount?L.S("Файлов"):m.Saved<0?L.S("Возвращено"):waitingSteam?m.Network.HasValue?L.S("Загружено"):L.S("Записано"):L.S("Освобождено");
         workSaved!.Text=showCount?(m.Unit==ProgressUnit.Files?m.Done:m.Files).ToString("N0"):
             m.Saved!=0?Catalog.Space(Math.Abs(m.Saved)):waitingSteam&&!unknown?Catalog.Space(m.Done):"—";
-        if(m.Unit==ProgressUnit.Scan&&workHint!=null)workHint.Text=L.S("Сверяю, что уже сжато на диске. Готовые файлы пропущу.");
+        if(m.Unit==ProgressUnit.Seconds){
+            workCaption.Text=L.S("Тест в игре");workSpeed.Text="ARK";
+            workNote.Text=L.S("Пик памяти ARK");workSaved.Text=Catalog.SimpleSize(m.SampleRam);
+        }
+        if(m.Unit==ProgressUnit.Scan&&workHint!=null)workHint.Text=auxiliary?"":L.S("Сверяю, что уже сжато на диске. Готовые файлы пропущу.");
         else if(CanFold&&workHint!=null)workHint.Text=m.Prior>0?
             L.F($"До запуска уже обработано {Catalog.Space(m.Prior)}. Это учтено в общем прогрессе."):
             L.S("«В фон» откроет меню. «Пауза» сохранит текущий этап.");

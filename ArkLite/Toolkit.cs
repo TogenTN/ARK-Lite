@@ -59,7 +59,7 @@ internal sealed partial class Launcher
         };
         if(load!=null)livePaint(load);
         c.Tile(L.S("Графика и FPS"),L.S("Профиль по возможностям ПК и возврат настроек"),"monitor",36,402,516,108,Graphics);
-        c.Tile(L.S("Моды Steam"),L.S("Размер, версия и зависимости в Мастерской"),"package",568,402,516,108,()=>ModsPage(),colors[1]);
+        c.Tile(L.S("Моды Steam"),L.S("Поиск, наборы и порядок загрузки модов"),"package",568,402,516,108,()=>ModsPage(),colors[1]);
         c.Tile(L.S("Сохранения"),L.S("Копии миров, персонажей и племён"),"save",36,526,516,108,()=>Backups(),colors[1]);
         c.Tile(L.S("Очистка диска"),L.S("Старые журналы, лишние карты и моды"),"broom",568,526,516,108,AnalyzeDust,Gold);
         c.Tile(L.S("Анализ диска"),L.S("Игра, карты, моды и сохранения"),"disk",36,650,516,108,DiskTool,Gold);
@@ -128,7 +128,7 @@ internal sealed partial class Launcher
         var root=GameRoot;
         if(root==null){NeedGame();return;}
         if(preview){DustPage([new("ShooterGame-2025.log",18874402,0),new("UE4-crash.dmp",180229539,0)],0);return;}
-        Feature(job=>{dust=Cleanup.Find(root);modList=Workshop.Scan(libraries,root,job);},()=>DustPage(dust,0));
+        Feature(job=>{dust=Cleanup.Find(root);modList=Workshop.Scan(libraries,root,job);modsRead=false;},()=>DustPage(dust,0));
     }
     Dust[] dust=[];
     void DustPage(Dust[] list,int step)

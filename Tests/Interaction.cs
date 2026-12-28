@@ -27,6 +27,15 @@ internal static partial class Program
             Layout();
             return Children<TextBlock>(ui.Page).Any(t=>t.Text.Contains(part));
         }
+        ui.Example(34);
+        Click("ARK Ascended");Assert(Has("Обработка 319,3")&&Has("Открыть в Steam"),"ASA separate network and work");
+        Click("Место для обновлений");Click("Lost Colony");Assert(Has("298")&&Has("38,3"),"ASA map estimate");
+        Click("Подобрать карты");Assert(Has("не хватает"),"ASA free space target");Click("Показать карты");Click("Как отключить в Steam");Assert(Has("галочки"),"ASA manual change");
+        Click("Назад");Click("Сбросить");Click("Назад");Click("Сжатие и восстановление");Assert(Has("Большие пакеты"),"ASA file actions");
+        Click("Назад");Click("Новая установка");Assert(Has("Повторная загрузка заблокирована"),"ASA duplicate guard");
+        ui.Example(111);Click("Ragnarok");Assert(Has("242,2"),"ASA base and selected map");
+        Click("Скачивать и сразу сжимать");Assert(Has("Продолжить с QR-кодом")&&Has("Выйди из клиента"),"ASA confirm before authentication");
+        Click("Назад");Assert(Has("242,2"),"ASA retains selected cards");
         ui.Example(0);
         Assert(Has("55,1")&&Has("41,4")&&!Has("Снять сжатие"),"initial size");
         Click("Щадящий режим");Click("Настройки");Assert(Has("Вкл."),"quiet preset active");
@@ -41,14 +50,14 @@ internal static partial class Program
         Click("Основная");Click("Выбрать карты");Click("Aquatica");Click("Применить");
         Assert(Has("The Island  +  Ragnarok  +  Aquatica"),"available current map");
         Click("Pre-Aquatica");Assert(!Has("  +  Aquatica"),"remove unsupported map");
-        Click("По частям");Assert(Has("QR-коду"),"staged text");
-        Click("Загрузить по частям");Assert(Has("Выйди из клиента"),"QR prompt");
+        Click("Сразу сжимать");Assert(Has("QR-коду"),"staged text");
+        Click("Скачивать и сразу сжимать");Assert(Has("Выйди из клиента"),"QR prompt");
         Click("Закрыть");Click("Через Steam");Click("Установить через Steam");Assert(Has("Отметь дополнения"),"steam route");
         Click("Закрыть");Click("Справка");Click("О программе и лицензии");Click("Лицензии");
         Assert(Children<TextBox>(ui.Page).Any(x=>x.Text.Contains("GNU LESSER GENERAL PUBLIC LICENSE")),"licence in app");
         ui.Example(2);Assert(Has("Играть")&&Has("Проверить файлы"),"existing installation");
         Click("Карты и версия");Assert(Has("Настроить в Steam"),"existing game mode");
-        Click("По частям");Click("Загрузить по частям");Assert(Has("Игра уже найдена"),"guard installed");
+        Click("Сразу сжимать");Click("Скачивать и сразу сжимать");Assert(Has("Игра уже найдена"),"guard installed");
         ui.Example(6);Assert(Has("23,5 МиБ/с")&&Has("13 мин")&&Has("36,3 ГиБ"),"ETA, network and savings");
         ui.Example(9);Assert(Has("143,5")&&Has("10 DLC"),"large library");
         ui.Example(10);Assert(Has("Последнее измерение"),"last measurement");
@@ -79,7 +88,10 @@ internal static partial class Program
         ui.Example(28);Click("Перезапуск");Assert(Has("Перезапустить сервер?"),"restart confirmation");Click("Отмена");Click("Остановить");Assert(Has("Остановить сервер?"),"stop confirmation");Click("Отмена");
         Click("Инструменты");Click("Подробнее");Assert(Has("Мониторинг"),"live metrics");Click("Закрыть");
         Click("Графика и FPS");Click("Больше FPS");Assert(Has("75%"),"low preset");Click("Качество");Click("Закрыть");
-        Click("Моды Steam");Click("Моды сервера");Field("Список модов").Text="5, 4, 1";Click("Сохранить набор");Assert(Has("3 модов")&&Has("Workshop 5"),"edit workshop order");Click("Закрыть");
+        Click("Моды Steam");Click("Моды сервера");Click("Добавить по ссылке");Field("Список модов").Text="5, 4, 1";Click("Без сети");Click("Заменить набор");
+        Assert(Has("В наборе  3")&&Has("Workshop 5"),"edit workshop order");
+        Click("Ниже · 5");Click("Отменить действие");Click("Применить");Assert(Has("Применить набор?"),"mod changes require preview");
+        Click("Применить к серверу");Click("Понятно");Click("Закрыть");
         Click("Сохранения");Click("Копии каждые 30 минут");Assert(Has("Включить автокопии?"),"auto confirmation");Click("Включить");Click("Копии каждые 30 минут");Assert(!Has("Включить автокопии?"),"disable autos");Click("Готово");
         Click("Очистка диска");Assert(Has("14 дней"),"cleanup preview");Click("Карты");Assert(Has("Установленные карты"),"map use");Click("Назад");
         Click("Steam Lite");Assert(Has("Пример игры"),"other games");Click("Закрыть список");
@@ -120,7 +132,7 @@ internal static partial class Program
         Field("Код друга, приглашение или адрес").Text=PlayAddress.Invite(Together.Create("192.0.2.9") with {Name="Demo",GamePort=7799,QueryPort=27019});
         Click("Подключиться");Assert(Has("192.0.2.9:27019")&&Has("open 192.0.2.9:7799"),"both ports visible");Click("Подключиться");Click("Избранное");Assert(Has("Demo"),"remember after join");
         Click("Моя игра");Click("Все параметры");Assert(Has("Снять сжатие"),"maintenance retained");
-        ui.Example(37);Assert(Has("вход в Steam не нужен") && !Has("ГиБ") && !Has("МиБ"),"simple installation");Click("По частям");Assert(Has("Экспериментальная загрузка") && Has("Загрузить по частям"),"simple install staged");Click("Все параметры");Assert(Has("Щадящий режим"),"advanced install retained");
+        ui.Example(37);Assert(Has("вход в Steam не нужен") && !Has("ГиБ") && !Has("МиБ"),"simple installation");Click("Сразу сжимать");Assert(Has("Каждый готовый файл") && Has("Скачивать и сразу сжимать"),"simple install staged");Click("Все параметры");Assert(Has("Щадящий режим"),"advanced install retained");
         ui.Example(42);Assert(Has("51,4%")||Has("51.4%"),"cumulative progress");
         Click("В фон");Click("Сервер");Click("Рейты");Click("Отмена");Click("Вместе");Click("Показать прогресс");
         Assert(Has("До запуска уже обработано")&&Has("Остановить сжатие"),"return to active job");

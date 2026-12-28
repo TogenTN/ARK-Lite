@@ -1,44 +1,68 @@
-# ARK Lite for ARK: Survival Evolved
+# ARK Lite
 
-**English** · [Русский](README.ru.md)　[![Windows build](https://github.com/TogenTN/ARK-Lite/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/TogenTN/ARK-Lite/actions/workflows/build.yml)
+**English** · [Русский](README.ru.md) · [Скачать для Windows][download]
 
-**Compress ARK: Survival Evolved on Steam, check your disk space and host a local dedicated server for friends.** ARK Lite is an independent Windows launcher. After compression, close it and play from Steam as usual.
+A free Windows launcher for **ARK: Survival Evolved** and **ARK: Survival Ascended** on Steam. Save disk space, manage Evolved mods and play with friends.
 
-[**Download ARK Lite 2.5 Beta 1 for Windows x64**][download] · [Release notes][release] · [Checksums][sums] · [Source](ArkLite/) · [Build instructions](BUILD.md)
+[![Download ARK Lite 2.6 Beta 1 for Windows 10 or 11, 64-bit, ZIP](docs/en/download.svg)][download]
 
-Windows 10 or 11 x64 · Local NTFS drive · Steam license for Survival Evolved
+**2.6 Beta 1** · [Download ZIP from Releases][download] · No GitHub account required
 
-> **No Steam sign-in is required to compress an installed game, measure its folder or start a local server.** To play or install through Steam, sign in as usual in the Steam client. ARK Lite uses a Steam Guard QR code for the experimental staged download of the game and DLC, and for the optional built-in Steam server directory. ARK Lite never asks for your Steam password. [See the sign-in guide](docs/en/steam.png).
+1. **Download** the ZIP above. It contains the launcher. You need the game on Steam.
+2. **Extract** it. Right-click `ARK-Lite-2.6-Windows-x64.zip` → **Extract All**. Pick a new folder outside the game.
+3. **Open** that folder and double-click **`ArkLite.exe`**. If Windows hides extensions, look for **ArkLite**. Keep all seven files together.
 
-![ARK Lite 2.5 for Windows showing the game, local server, friends and compression controls](docs/en/home.png)
+**Can't find the app?** If you see folders called `ArkLite` and `Tests`, you have the source files. [Get the Windows app][download] or [open the short guide](DOWNLOAD.md).
 
-## New in 2.5 Beta 1
+Press **Ctrl + L** for English, Русский, Українська, Español or 简体中文. Already using 2.5? Choose **Settings → ARK Lite updates → Check now → Update and restart**.
 
-- **Resume** brings back the last server or world. For single-player, it shows which map to select in ARK. **Play** starts ARK normally. Click the name below Resume to remove the shortcut.
-- **Before launch**, the launcher warns about low memory, low disk space or missing known mods. If the checks pass, you go straight to launch.
-- **Tools → Diagnostics** explains a possible cause of a crash and suggests a next step. Recent crashes also get a small prompt on the home screen. Logs stay on the PC. [Example](docs/en/diagnostics.png).
-- **History** compares full folder scans. Server rates now have four presets, scheduled backups have limits and launcher updates support rollback.
+> Windows 10/11 x64 · Local NTFS drive · Unsigned beta. Keep Windows security enabled. Back up important worlds before making changes. No Steam sign-in inside ARK Lite is needed to compress an installed game or run a local server.
 
-## How much space can you save?
+![ARK Lite home screen with Steam mods below Play and ARK Ascended in the top right](docs/en/home.png)
 
-On one large installation the **ARK folder used 242.0 GB on disk**. We estimate the same files would use 468.4 GB uncompressed. That saved **226.4 GB (48.3%)**. The launcher’s Steam-based figure rounds to 49%. Your result depends on the maps, mods and compression mode.
+## What do you want to do?
 
-We expect similar FPS in a loaded, GPU-limited scene. Map loading can take more or less time depending on your drive and CPU. We have no paired gameplay measurements yet. [See the exact numbers, method and FPS notes](TESTS.md).
+| Goal | Where to start |
+| --- | --- |
+| Save space in **Evolved** | Close the game and server. Let Steam finish updating. Choose **My game → Check and compress → Express → More files**. |
+| Set up **Evolved mods** | Choose **Steam mods → Workshop**. Search by name, paste a link or import a collection. Set the load order, save a set and review changes before applying. Subscribe in Steam. |
+| Check **Ascended** | Choose **ARK Ascended** at the top right, then **Compress and restore**. After an update, click **Refresh** to see replaced files. |
+| Make room for an **Ascended update** | Choose **Space for updates → Suggest maps**. Enter how many GB you need. Review the estimate and decide which DLC to disable in Steam. |
+| Install a game | Choose **Via Steam** for a standard Evolved install, or **Compress as you go** for the experimental download. For Ascended, start with **ARK Ascended**. The Island is included. |
 
-❤️ **Enjoying ARK Lite?** [Leave a comment](https://github.com/TogenTN/ARK-Lite/issues/1) and tell me what helped. Even a quick “thanks” means a lot to me and keeps me motivated to improve the launcher.
+[English quick start](docs/en/Start.txt) · [Русская инструкция](docs/ru/Start.txt) · [Release notes][release]
 
-## Compress an existing Steam installation
+<details>
+<summary><strong>What changed in 2.6?</strong></summary>
 
-1. Extract the ZIP outside your ARK folder. Open `ArkLite.exe` and press **Ctrl + L** to switch between English, Русский, Українська, Español and 简体中文.
-2. Close ARK and the server. Let Steam finish any updates. Choose **My game → Measure folder**. Select **Maps** to see which maps take up the most space.
-3. Choose **Check and compress → Express → More files**. To free another 20 GB, enter `20` in **Extra space to free, GB**. Leave it blank to process all selected files. Check the estimate and choose **Start Express**.
-4. Measure the same folder again, then launch ARK in Steam. [Share your result][results] if you like.
+### Evolved mod manager
 
-Saves, settings and executables are excluded from compression. Keep a separate backup if `ShooterGame\Saved` holds your only copy of a world. To undo compression, keep `steamapps\ArkLite-346110\compression-v1.tsv` and make room for the expanded files. Choose **All settings → Decompress**. Steam updates can replace compressed files.
+Switch between **Single-player** and **Server mods**. Import Workshop links or IDs, look for missing dependencies and give each set a name. Use the arrows to change load order. You confirm subscriptions in Steam. Open ARK once to finish installing mods and refresh the list.
 
-**Installing for the first time?** Choose **Via Steam** and select the branch and maps you own. The experimental QR installation still needs a full end-to-end test. The download includes no game files or DLC. ARK: Survival Ascended is unsupported.
+![Evolved mod manager with an example load order](docs/en/mods.png)
 
-[English quick start](docs/en/Start.txt) · [Русская инструкция](docs/ru/Start.txt)
+### Ascended disk tools
+
+The launcher compares two versions in Steam's local cache when possible. It shows how much data changed and which optional maps account for it. Removing a map requires a new download if you want it back. Back up worlds and check map dependencies first.
+
+![Example of the Ascended storage and update panel](docs/en/ascended.png)
+
+### Download and compress as you go
+
+For a fresh installation, ARK Lite can download from Steam and compress verified files as they finish. Large Ascended packages can skip empty regions on NTFS. You can stop and resume the same build with the same settings. Steam still controls future update space. Compressing a game installed by the Steam client starts after the client finishes.
+
+The experimental download and optional Steam server directory use a Steam Guard QR code. Only scan the code you requested and check the device name. The launcher never asks for your Steam password. The download pipeline was tested with local Steam blocks. A complete signed-in installation still needs a real-world test.
+
+</details>
+
+## How much space can I save?
+
+- **Evolved** — one installation used 242.0 GB on disk. Estimated savings were 226.4 GB (48.3%). Map selection and mods matter.
+- **Ascended** — four test files used 8.56 GB instead of 8.97 GB. This small sample cannot predict whole-game savings. Steam may replace compressed files during updates.
+
+[Measurements, test limits and FPS notes](TESTS.md) · [Share your result][results]
+
+## Evolved guides
 
 <details>
 <summary><strong>Choose a compression mode and resume later</strong></summary>
@@ -103,30 +127,33 @@ The two-client test ran on one PC. A real connection between two PCs through Rad
 
 </details>
 
-## Updates and build verification
+## Updates and verification
 
-**Moving to 2.5.** Extract the entire ZIP to a separate folder outside ARK. From 2.4 use **Settings → ARK Lite updates → Check now → Install side by side**. Close the older launcher and open the new `ArkLite.exe`. Keep your current ARK installation and compression.
+In **2.5**, open **Settings → ARK Lite updates → Check now → Update and restart**. In **2.4**, select **Install side by side**. When updating manually, extract all the files to a new folder and close the old launcher before opening the new one. Your games stay installed.
 
-**From 2.5 onward**, choose **Update and restart**. ARK Lite checks the GitHub archive digest, package files and version, then runs a self-check. It saves the current seven files for **Roll back** and keeps the same shortcut. If files were changed or the folder is read-only, use **Install side by side**.
+<details>
+<summary><strong>Check the ZIP or build it yourself</strong></summary>
 
-Open **F1 → About and licenses** for `v2.5.0-beta.1`. The header shows **2.5 β1**. Turn off startup checks in Settings if you prefer. Existing 2.4 preferences stay in a separate file for rollback.
-
-Browse the [C# launcher](ArkLite/), [tests](Tests/), [third-party notices](ArkLite/Notices.txt) and [GitHub Actions workflow](.github/workflows/build.yml). A push to `main` runs tests and builds a self-contained `ArkLite.exe` on a GitHub-hosted Windows runner. [Follow the steps to build locally](BUILD.md).
-
-This beta is unsigned. Keep Windows security enabled. Compare the following SHA-256 with the ZIP checksum from the same release. The file inside the archive covers the extracted files.
+Open **F1 → About and licenses** to see `v2.6.0-beta.1`. Compare the SHA-256 of the downloaded ZIP with the first line of [SHA256SUMS.txt][sums] on the release page. From PowerShell in the download folder, run
 
 ```powershell
-Get-FileHash -LiteralPath '.\ARK-Lite-2.5-Windows-x64.zip' -Algorithm SHA256
+Get-FileHash -LiteralPath '.\ARK-Lite-2.6-Windows-x64.zip' -Algorithm SHA256
 ```
 
+The checksum inside the ZIP covers the other six files. The Windows release is built from the public code on GitHub Actions. [Launcher source](ArkLite/) · [Tests](Tests/) · [Build steps](BUILD.md) · [Workflow](.github/workflows/build.yml) · [Notices](ArkLite/Notices.txt)
+
+</details>
+
 ## Help test the beta
+
+**Did ARK Lite help?** [Leave a comment](https://github.com/TogenTN/ARK-Lite/issues/1). Even a quick thank-you helps me keep improving it.
 
 [Report a bug][bug] or [share a compression result][results]. Include your drive type, compression mode, elapsed time, size on disk before and after, and whether the game launched from Steam. Please remove personal paths, IP addresses, QR codes, passwords and invite codes. Keep full logs and configuration files private.
 
 ARK Lite is an independent project. It is not affiliated with Valve, Studio Wildcard or the SteamKit developers.
 
-[download]: https://github.com/TogenTN/ARK-Lite/releases/download/v2.5.0-beta.1/ARK-Lite-2.5-Windows-x64.zip
-[release]: https://github.com/TogenTN/ARK-Lite/releases/tag/v2.5.0-beta.1
-[sums]: https://github.com/TogenTN/ARK-Lite/releases/download/v2.5.0-beta.1/SHA256SUMS.txt
-[bug]: https://github.com/TogenTN/ARK-Lite/issues/new?title=%5B2.5%5D%20Bug%20%E2%80%94%20&body=%23%23%23%20What%20happened%3F%0A%0A%23%23%23%20What%20did%20you%20expect%3F%0A%0A%23%23%23%20Steps%20to%20reproduce%0A1.%20%0A%0A%23%23%23%20Setup%0AWindows%20version%2C%20drive%20type%2C%20ARK%20branch%2C%20launcher%20version%20and%20compression%20mode%0A%0A%23%23%23%20Error%20message%0ARemove%20names%2C%20paths%2C%20IP%20addresses%2C%20QR%20codes%2C%20passwords%2C%20tokens%20and%20invite%20codes.%20Do%20not%20attach%20complete%20logs%20or%20config%20files.
-[results]: https://github.com/TogenTN/ARK-Lite/issues/new?title=%5B2.5%5D%20Compression%20results%20%E2%80%94%20&body=%23%23%23%20Setup%0A-%20Windows%20and%20drive%20type%20%28HDD%2C%20SATA%20SSD%20or%20NVMe%29%0A-%20ARK%20branch%2C%20maps%20and%20mods%0A-%20Compression%20mode%20and%20threshold%0A-%20Was%20any%20content%20already%20compressed%3F%0A%0A%23%23%23%20Result%0A-%20Size%20on%20disk%20before%20and%20after%2C%20with%20units%0A-%20Elapsed%20time%2C%20excluding%20pauses%0A-%20Did%20ARK%20start%20from%20Steam%20with%20ARK%20Lite%20closed%3F%0A-%20Did%20the%20same%20save%20load%3F%20Did%20a%20Steam%20update%20change%20anything%3F%0A%0APlease%20omit%20names%2C%20paths%2C%20network%20details%2C%20QR%20codes%2C%20passwords%20and%20raw%20logs.
+[download]: https://github.com/TogenTN/ARK-Lite/releases
+[release]: https://github.com/TogenTN/ARK-Lite/releases
+[sums]: https://github.com/TogenTN/ARK-Lite/releases
+[bug]: https://github.com/TogenTN/ARK-Lite/issues/new?title=%5B2.6%5D%20Bug%20%E2%80%94%20&body=%23%23%23%20What%20happened%3F%0A%0A%23%23%23%20What%20did%20you%20expect%3F%0A%0A%23%23%23%20Steps%20to%20reproduce%0A1.%20%0A%0A%23%23%23%20Setup%0AWindows%20version%2C%20drive%20type%2C%20ARK%20branch%2C%20launcher%20version%20and%20compression%20mode%0A%0A%23%23%23%20Error%20message%0ARemove%20names%2C%20paths%2C%20IP%20addresses%2C%20QR%20codes%2C%20passwords%2C%20tokens%20and%20invite%20codes.%20Do%20not%20attach%20complete%20logs%20or%20config%20files.
+[results]: https://github.com/TogenTN/ARK-Lite/issues/new?title=%5B2.6%5D%20Compression%20results%20%E2%80%94%20&body=%23%23%23%20Setup%0A-%20Windows%20and%20drive%20type%20%28HDD%2C%20SATA%20SSD%20or%20NVMe%29%0A-%20ARK%20branch%2C%20maps%20and%20mods%0A-%20Compression%20mode%20and%20threshold%0A-%20Was%20any%20content%20already%20compressed%3F%0A%0A%23%23%23%20Result%0A-%20Size%20on%20disk%20before%20and%20after%2C%20with%20units%0A-%20Elapsed%20time%2C%20excluding%20pauses%0A-%20Did%20ARK%20start%20from%20Steam%20with%20ARK%20Lite%20closed%3F%0A-%20Did%20the%20same%20save%20load%3F%20Did%20a%20Steam%20update%20change%20anything%3F%0A%0APlease%20omit%20names%2C%20paths%2C%20network%20details%2C%20QR%20codes%2C%20passwords%20and%20raw%20logs.

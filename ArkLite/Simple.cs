@@ -41,6 +41,7 @@ internal sealed partial class Launcher
         view.Dot(40,338,9,Mint);
         view.T(branchLabel,61,329,UnreadCrash?320:624,16,Sub,600).ToolTip=game.BranchId;
         if(UnreadCrash)view.Action(L.S("Почему вылетела игра?"),388,317,386,45,Diagnostics,"info",false,true,Gold);
+        if(!UnreadCrash)view.Action(L.S("Моды Steam"),649,314,190,52,()=>ModsPage(),"package",false,true,Sub);
         view.Action(L.S("Карты и версия"),850,314,233,52,()=>Go(Deck.Game,false,true),"maps",false,true,Sub);
         InviteCard(36,0,L.S("Мой сервер"),L.S("Открыть мир для друзей"),"rack",Deck.Host);
         InviteCard(571,6,L.S("К другу"),L.S("По приглашению или адресу"),"people",Deck.Friends);
@@ -92,9 +93,9 @@ internal sealed partial class Launcher
         b.T(L.S("Прогноз после сжатия"),26,21,460,15,Sub);
         b.T("≈ "+Catalog.SimpleSize(cfg.Estimate),23,47,276,34,Text,700);
         b.Action(mode.Label(),302,43,190,50,Details,"max",false,true,Mint);
-        Switch(b,25,118,467,L.S("Через Steam"),L.S("По частям"),staged,x=>{staged=x;Draw();});
-        b.Para(staged?L.S("Экспериментальная загрузка игры и DLC. Подтверди вход по QR-коду в Steam Guard."):L.S("Steam установит игру целиком. Затем ARK Lite сожмёт её файлы."),27,181,460,68,15,Sub);
-        b.Action(client==null?L.S("Установить Steam"):staged?ResumeAvailable?L.S("Продолжить загрузку"):L.S("Загрузить по частям"):L.S("Установить через Steam"),25,251,467,56,StartChoice,staged?"qr":"download",true,fs:17);
+        Switch(b,25,118,467,L.S("Через Steam"),L.S("Сразу сжимать"),staged,x=>{staged=x;Draw();});
+        b.Para(staged?L.S("Каждый готовый файл проверяется и по возможности сжимается. Вход по QR-коду Steam Guard."):L.S("Steam установит игру целиком. Затем ARK Lite сожмёт её файлы."),27,181,460,68,15,Sub);
+        b.Action(client==null?L.S("Установить Steam"):staged?ResumeAvailable?L.S("Продолжить загрузку"):L.S("Скачивать и сразу сжимать"):L.S("Установить через Steam"),25,251,467,56,StartChoice,staged?"qr":"download",true,fs:17);
         b.T((library?.Short??"—")+"    ·    "+Catalog.SimpleSize(FreeSelected)+" "+L.S("свободно"),23,319,471,14,Sub,500,TextAlignment.Center);
         SteamNotice();
     }

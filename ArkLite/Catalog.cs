@@ -3,13 +3,14 @@ namespace ArkLite;
 internal enum Branch { PreAquatica, Public }
 
 internal sealed record Pack(uint Depot,uint Dlc,string Title,long LegacySize,long LegacyDownload,
-    double PublicGiB,double PublicDownloadGiB,double Fast,double Balanced,double Max,bool Paid=false)
+    double PublicGiB,double PublicDownloadGiB,double Fast,double Balanced,double Max,bool Paid=false,bool Ascended=false)
 {
     internal long Size(Branch b)=>b==Branch.PreAquatica?LegacySize:(long)(PublicGiB*Storage.GiB);
     internal long Download(Branch b)=>b==Branch.PreAquatica?LegacyDownload:(long)(PublicDownloadGiB*Storage.GiB);
     internal bool Supports(Branch b)=>b==Branch.Public||LegacySize>0;
     internal long Estimate(Branch branch,PackMode mode,long? exactSize=null)
     {
+        if(Ascended)return exactSize??Size(branch);
         double gib=mode switch{PackMode.Fast=>Fast,PackMode.Max=>Max,PackMode.Smart=>SmartPack.Estimate(Depot,Fast,Balanced,Max),_=>Balanced};
         double ratio=gib*Storage.GiB/Math.Max(1L,LegacySize);
         long raw=exactSize??Size(branch);
@@ -57,15 +58,16 @@ internal static class Catalog
     internal static string GiB(long n)=> (n/(double)Storage.GiB).ToString("0.#",L.Culture)+L.S(" ГиБ");
     internal static string Space(long n) => n< (1L<<30) && n>0 ? L.F($"{n/1048576d:0.#} МиБ"):GiB(n);
 }
-internal record Selection(Branch Branch,PackMode Mode,uint[] Depots)
+internal record Selection(Branch Branch,PackMode Mode,uint[] Depots,bool Ascended=false)
 {
-    internal Pack[] Items=>Catalog.Packs.Where(p=>Depots.Contains(p.Depot)&&p.Supports(Branch)).ToArray();
+    internal uint App=>Ascended?AsaInstall.Id:Catalog.App;
+    internal Pack[] Items=>(Ascended?AsaCatalog.Packs:Catalog.Packs).Where(p=>Depots.Contains(p.Depot)&&p.Supports(Branch)).ToArray();
     internal long Estimate=>Items.Sum(p=>p.Estimate(Branch,Mode));
     internal long Raw=>Items.Sum(p=>p.Size(Branch));
     internal long Download=>Items.Sum(p=>p.Download(Branch));
     internal void Validate()
     {
-        if(!Enum.IsDefined(Branch) || !Catalog.Modes.Contains(Mode) || !Depots.Contains(Catalog.Base)||Depots.Length!=Items.Length)
+        if(!Enum.IsDefined(Branch) || !Catalog.Modes.Contains(Mode) || Depots==null||!Depots.Contains(Ascended?AsaInstall.Base:Catalog.Base)||Depots.Length!=Items.Length||Ascended&&(Branch!=Branch.Public||Mode!=PackMode.Fast))
             throw new InvalidDataException(L.S("Проверь версию, карты и режим."));
     }
 }

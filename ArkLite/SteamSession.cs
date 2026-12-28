@@ -7,7 +7,7 @@ using Cdn=SteamKit2.CDN;
 namespace ArkLite;
 
 internal record Published(Pack Pack,ulong Gid,long Size,long Network,string Branch);
-internal record ReleaseInfo(uint Build,Published[] Depots);
+internal record ReleaseInfo(uint Build,Published[] Depots,uint App=Catalog.App);
 internal record Entitlement(Published Source,DepotManifest Manifest);
 
 /// <summary>Short-lived client that talks directly to Steam. No passwords, cookies, cached credentials or token files.</summary>
@@ -28,6 +28,7 @@ internal sealed partial class SteamSession : IAsyncDisposable
     Cdn.Server[] servers=[];
     int nextServer;
     bool authenticated;
+    uint transferApp;
     internal ulong Owner {get;private set;}
     internal int ServerCount=>servers.Length;
     internal static SteamClient NewClient(bool webSocket)
@@ -150,13 +151,31 @@ internal sealed partial class SteamSession : IAsyncDisposable
     {
         sel.Validate();
         if(lifetime.IsCancellationRequested)throw Expired();
-        var t=await apps.PICSGetAccessTokens(Catalog.App,null).ToTask().WaitAsync(TimeSpan.FromSeconds(30),token);
-        t.AppTokens.TryGetValue(Catalog.App,out ulong appToken);
-        var set=await apps.PICSGetProductInfo(new SteamApps.PICSRequest(Catalog.App,appToken),null).ToTask()
+        var root=await ProductAsync(sel.App,token);
+        if(sel.Ascended){
+            // Ascended map depots live under separate DLC products, each with its own public manifest.
+            foreach(var map in sel.Items.Where(p=>p.Dlc!=0)){
+                var product=await ProductAsync(map.Dlc,token);
+                var node=product["depots"][map.Depot.ToString(CultureInfo.InvariantCulture)];
+                if(node["dlcappid"].AsUnsignedInteger()!=map.Dlc)
+                    throw new IOException(L.F($"Изменился состав дополнения {map.Title}. Воспользуйся установкой через Steam."));
+                root["depots"].Children.RemoveAll(p=>p.Name==node.Name);
+                root["depots"].Children.Add(node);
+            }
+        }
+        return ParseRelease(sel,root);
+    }
+    internal async Task<KeyValue> ProductAsync(uint id,CancellationToken token)
+    {
+        if(id!=Catalog.App&&id!=AsaInstall.Id&&!AsaCatalog.Packs.Any(d=>d.Dlc!=0&&d.Dlc==id))
+            throw new InvalidDataException(L.S("Состав пакетов Steam изменился."));
+        var t=await apps.PICSGetAccessTokens(id,null).ToTask().WaitAsync(TimeSpan.FromSeconds(30),token);
+        t.AppTokens.TryGetValue(id,out ulong appToken);
+        var set=await apps.PICSGetProductInfo(new SteamApps.PICSRequest(id,appToken),null).ToTask()
             .WaitAsync(TimeSpan.FromSeconds(45),token);
-        var data=set.Results?.SelectMany(s=>s.Apps.Values).FirstOrDefault(p=>p.ID==Catalog.App);
+        var data=set.Results?.SelectMany(s=>s.Apps.Values).FirstOrDefault(p=>p.ID==id);
         if(data==null)throw new IOException(L.S("Steam не вернул данные ARK. Проверь доступ к игре."));
-        return ParseRelease(sel,data.KeyValues);
+        return data.KeyValues;
     }
     internal static ReleaseInfo ParseRelease(Selection sel,KeyValue root)
     {
@@ -175,16 +194,21 @@ internal sealed partial class SteamSession : IAsyncDisposable
                 throw new IOException(L.F($"Изменился состав дополнения {pack.Title}. Воспользуйся установкой через Steam."));
             result.Add(new(pack,gid,branchInfo["size"].AsLong(),branchInfo["download"].AsLong(),branch));
         }
-        return new(build,result.ToArray());
+        return new(build,result.ToArray(),sel.App);
     }
+    uint DeliveryApp(uint depot)=>transferApp==AsaInstall.Id&&depot!=AsaInstall.Base?depot:transferApp;
     internal async Task<Entitlement[]> PrepareAsync(ReleaseInfo release,Action<string> progress,CancellationToken token)
     {
         if(!authenticated||Owner==0)throw new InvalidOperationException(L.S("Требуется вход в Steam."));
+        if(transferApp!=0||release.App is not (Catalog.App or AsaInstall.Id)||release.Depots.Length==0||
+            release.Depots.Any(d=>!(release.App==AsaInstall.Id?AsaCatalog.Packs:Catalog.Packs).Contains(d.Pack)))
+            throw new InvalidDataException(L.S("Состав пакетов Steam изменился."));
+        transferApp=release.App;
         foreach(var d in release.Depots) {
             progress(L.S("Проверяю доступ · ")+d.Pack.Title);
-            var reply=await apps.GetDepotDecryptionKey(d.Pack.Depot,Catalog.App).ToTask().WaitAsync(TimeSpan.FromSeconds(40),token);
+            var reply=await apps.GetDepotDecryptionKey(d.Pack.Depot,DeliveryApp(d.Pack.Depot)).ToTask().WaitAsync(TimeSpan.FromSeconds(40),token);
             if(reply.Result!=EResult.OK||reply.DepotID!=d.Pack.Depot||reply.DepotKey is not {Length:>0})
-                throw new IOException(d.Pack.Dlc==0 ? L.S("Steam не подтвердил доступ к ARK: Survival Evolved. Проверь лицензию на этом аккаунте.") :
+                throw new IOException(d.Pack.Dlc==0 ? transferApp==AsaInstall.Id?L.S("Steam не подтвердил лицензию на Ascended."):L.S("Steam не подтвердил доступ к ARK: Survival Evolved. Проверь лицензию на этом аккаунте.") :
                     L.F($"Steam не дал доступ к {d.Pack.Title}. Добавь DLC в библиотеку или убери карту из списка."));
             access.Add(d.Pack.Depot,reply.DepotKey);
         }
@@ -192,7 +216,7 @@ internal sealed partial class SteamSession : IAsyncDisposable
         foreach(var d in release.Depots) {
             progress(L.S("Получаю список файлов · ")+d.Pack.Title);
             uint depot=d.Pack.Depot;
-            ulong code=await content.GetManifestRequestCode(depot,Catalog.App,d.Gid,d.Branch).WaitAsync(TimeSpan.FromSeconds(35),token);
+            ulong code=await content.GetManifestRequestCode(depot,DeliveryApp(depot),d.Gid,d.Branch).WaitAsync(TimeSpan.FromSeconds(35),token);
             if(code==0)throw new IOException(L.F($"Steam не разрешил загрузку {d.Pack.Title} для этой версии."));
             var manifest=await FetchAsync(depot,(s,k)=>cdn.DownloadManifestAsync(depot,d.Gid,code,s,access[depot],null,k),token);
             if(manifest.DepotID!=depot||manifest.ManifestGID!=d.Gid||manifest.FilenamesEncrypted||manifest.Files is not {Count:>0})
@@ -218,7 +242,7 @@ internal sealed partial class SteamSession : IAsyncDisposable
                 try{return await read(server,auth);}
                 catch(SteamKitWebRequestException ex) when(ex.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
                 {
-                    var fresh=await content.GetCDNAuthToken(Catalog.App,id,server.Host!).WaitAsync(TimeSpan.FromSeconds(30),token);
+                    var fresh=await content.GetCDNAuthToken(DeliveryApp(id),id,server.Host!).WaitAsync(TimeSpan.FromSeconds(30),token);
                     if(fresh.Result==EResult.OK) {
                         serviceTokens[key]=fresh;
                         return await read(server,fresh.Token);

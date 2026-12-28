@@ -1,9 +1,68 @@
-ARK Lite 2.5 Beta 1  |  ARK: Survival Evolved on Steam
-Windows 10 or 11 x64  |  Local NTFS drive
+ARK Lite 2.6 Beta 1  |  Evolved + Ascended
+Windows 10 or 11 x64  |  Steam  |  Local NTFS drive
 
-Extract the entire ZIP to a new folder outside ARK. Open ArkLite.exe.
-Ctrl + L changes language. F1 opens Help. This beta is unsigned.
-Keep Windows security enabled. The game and DLC are sold separately.
+FIRST LAUNCH
+1. Right-click ARK-Lite-2.6-Windows-x64.zip and choose Extract All.
+2. Pick a new folder outside the game. Keep all seven files together.
+3. Open that folder and double-click ArkLite.exe. Windows may show
+   just ArkLite when file extensions are hidden. Ctrl + L changes language.
+
+Already installed ARK? Close the game and wait for Steam updates.
+For Evolved, choose My game > Check and compress. For Ascended, click
+ARK Ascended at the top right, then Compress and restore.
+You can do this without signing in to Steam in ARK Lite.
+
+This is an unsigned beta. Keep Windows security enabled and back up
+important worlds first. You need the game separately on Steam.
+If you only see source folders, get the Windows ZIP directly here
+https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip
+
+Download and compress as you go
+• For a new Evolved installation, select Compress as you go, then
+  Download and compress as you go. For Ascended, select ARK Ascended
+  on the home screen. The Island is included. Pick only the maps you need.
+• Check the Steam library and free space before you confirm. When several
+  drives are available, the launcher prefers a drive other than C.
+• Exit the desktop Steam client from its menu. Approve your own QR code
+  in Steam Guard on your phone. Steam checks access to the game and DLC.
+• ARK Lite verifies Steam blocks and completed files. Eligible files
+  are compressed as they finish. Large Ascended packages can skip empty
+  regions during download. Other files stay in their original form.
+• You can pause or stop. Resume with the same library, branch, maps and
+  mode. Valid blocks are checked again and reused. If Steam updates the
+  build during a transfer, the launcher will not mix versions.
+• When complete, open Steam with the same account, check the selected DLC
+  and allow Steam to verify files. Verification and game updates can need
+  more space. This experimental mode still needs a full test with a QR
+  sign-in and a clean game installation.
+• If Steam has already installed the game, use the existing copy.
+  With the standard Steam install, compression starts after installation.
+
+Evolved mods
+Open My game > Steam mods or Tools > Steam mods. Choose single player or
+your server. Search the Workshop, paste mod and collection links, reorder
+mods with the arrows and save named sets. Confirm subscriptions in Steam.
+After the download, run ARK to install the mods, close the game and refresh
+the list. Review your changes and apply them. Check the server directory
+separately if it uses a different copy of the game. Back up your world
+before removing any mods it depends on.
+
+Installed Ascended
+ARK Ascended > Space for updates shows how much room optional maps use.
+It compares two versions from the local Steam cache when available.
+Choose Suggest maps and enter how many more GB you need. You control any
+changes under Properties > DLC in Steam. Re-enabling a map requires a new
+download. Avoid loading a world without its required map or mods.
+
+Close the game and server and let Steam downloads finish before opening
+Compress and restore. Quick compression works on verified packages up to
+5 GiB. Use Large packages to scan bigger sparse .ucas files for empty
+regions. This can take hours. Buttons show how much data will be checked.
+Actual savings depend on the data. Steam may replace files when updating.
+After an update, reopen this screen and choose Refresh. Keep the folder
+steamapps\ArkLite-2399830 to restore files processed by the launcher.
+Steam decides the update space requirement. ARK Lite leaves existing
+Steam installation records, download queues and settings alone.
 
 Free space on an existing installation
 1. Close ARK and the local server. Let Steam finish any updates.
@@ -44,7 +103,7 @@ at the start of loading and again when you can move. Stay in the same scene
 for another 30 seconds. Only compare similar runs. A dash means no sample.
 Save a PNG card if you want to share. Nothing is uploaded automatically.
 
-New in 2.5
+More Evolved features from 2.5
 • Resume brings back a recent server, hosted world or local map. For
   single-player, select the indicated map in ARK's Host/Local menu.
   Play starts ARK normally. Click the name below Resume to hide it.
@@ -64,7 +123,7 @@ New in 2.5
   and the server before restoring.
 
 Updates
-Press F1 > About and licenses to see v2.5.0-beta.1. The header shows 2.5 β1.
+Press F1 > About and licenses to see v2.6.0-beta.1. The header shows 2.6 β1.
 Open Settings > ARK Lite updates. You can turn off startup checks for new
 GitHub releases. When a newer build appears, choose Update and restart.
 The launcher verifies the files, tests the new version and keeps the old
@@ -74,5 +133,5 @@ by side. Version 2.4 uses side-by-side installation. You can keep your
 existing ARK installation and compression.
 
 ArkLite-Source.zip includes source and BUILD.md. SHA256SUMS.txt covers
-the files inside this archive. The release page lists the ZIP checksum.
+the files inside this archive. The release page also lists the ZIP checksum.
 https://github.com/TogenTN/ARK-Lite

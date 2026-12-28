@@ -12,9 +12,10 @@ internal sealed record SyncList(ulong[] Needed,ulong[] Missing)
 
 internal sealed partial class Launcher
 {
-    void SyncMods(ulong[] requested,Action back,int pageNumber=0)
+    void SyncMods(ulong[] requested,Action back,int pageNumber=0,string? serverDirectory=null)
     {
-        var info=SyncList.Compare(requested,ReadyMods());
+        bool separate=serverDirectory!=null&&!EqualRoot(serverDirectory,GameRoot);
+        var info=SyncList.Compare(requested,separate&&!preview?Workshop.Ready(serverDirectory!):ReadyMods());
         var missing=info.Missing;
         int pageIndex=Math.Clamp(pageNumber,0,Math.Max(0,(missing.Length-1)/4));
         var c=Dialog(L.S("Синхронизация модов"),806,650,back);
@@ -23,7 +24,7 @@ internal sealed partial class Launcher
         void Refresh(){
             modsRead=false;
             if(lobbyShare!=null)contacts.Activity=contacts.Activity with{Lobby=LiveLobby()};
-            SyncMods(requested,back,pageIndex);
+            SyncMods(requested,back,pageIndex,serverDirectory);
         }
         c.Action(L.S("Обновить"),566,59,209,44,Refresh,"refresh",false,true,Mint);
         c.Box(31,115,744,8,Wash,4);
@@ -33,7 +34,7 @@ internal sealed partial class Launcher
             c.T(L.S("Все моды установлены"),45,290,716,24,Text,650,System.Windows.TextAlignment.Center);
             c.Para(L.S("Файлы найдены в ARK. Дождись обновлений Steam. Порядок модов при входе задаёт сервер."),105,352,592,111,16,Sub);
         }else{
-            c.Para(L.S("Открой каждый недостающий мод и нажми «Подписаться» в Steam. Дождись загрузки, запусти ARK для установки и обнови список."),31,147,744,69,15,Sub);
+            c.Para(separate?L.S("У сервера своя папка. Перенеси установленные моды вместе с файлами .mod в ShooterGame/Content/Mods сервера и обнови список."):L.S("Открой каждый недостающий мод и нажми «Подписаться» в Steam. Дождись загрузки, запусти ARK для установки и обнови список."),31,147,744,69,15,Sub);
             int n=0;
             foreach(ulong id in missing.Skip(pageIndex*4).Take(4)){
                 int y=223+n++*68;
@@ -45,7 +46,7 @@ internal sealed partial class Launcher
                     if(!preview)SteamFiles.Open(Workshop.Uri(id));
                 },"external");
             }
-            c.Pager(pageIndex,missing.Length,4,607,499,p=>SyncMods(requested,back,p));
+            c.Pager(pageIndex,missing.Length,4,607,499,p=>SyncMods(requested,back,p,serverDirectory));
             c.T(L.S("Лишние моды и подписки сохранятся."),32,509,557,14,Sub);
         }
         c.Action(L.S("Назад"),31,568,179,51,back,"back");
@@ -53,6 +54,7 @@ internal sealed partial class Launcher
         copyButton=c.Action(L.S("Скопировать список"),225,568,268,51,()=>{
             NotifyCopy(string.Join(",",info.Needed),copyButton!);
         },"share",false,true,Mint);
-        if(installed!=null&&missing.Length>0)c.Action(L.S("Запустить ARK"),507,568,268,51,LaunchGame,"play",true);
+        if(separate)c.Action(L.S("Папка сервера"),507,568,268,51,()=>Reveal(serverDirectory!),"folder",true);
+        else if(installed!=null&&missing.Length>0)c.Action(L.S("Запустить ARK"),507,568,268,51,LaunchGame,"play",true);
     }
 }

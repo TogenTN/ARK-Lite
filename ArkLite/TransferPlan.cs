@@ -11,8 +11,8 @@ internal sealed record TransferPlan(Selection Selection,uint Build,Published[] D
     internal static TransferPlan BuildPlan(Selection sel,ReleaseInfo release,Entitlement[] depots)
     {
         sel.Validate();
-        if(release.Build==0||depots.Length!=sel.Depots.Length||!release.Depots.SequenceEqual(depots.Select(d=>d.Source))
-            ||!sel.Items.Select(x=>x.Depot).SequenceEqual(depots.Select(x=>x.Source.Pack.Depot)))
+        if(release.App!=sel.App||release.Build==0||depots.Length!=sel.Depots.Length||!release.Depots.SequenceEqual(depots.Select(d=>d.Source))
+            ||!sel.Items.SequenceEqual(depots.Select(x=>x.Source.Pack)))
             throw new InvalidDataException(L.S("Состав пакетов Steam изменился."));
         var files=new Dictionary<string,Payload>(StringComparer.OrdinalIgnoreCase);
         var directories=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -48,12 +48,12 @@ internal sealed record TransferPlan(Selection Selection,uint Build,Published[] D
                 throw new InvalidDataException(L.S("Размер пакета не совпадает со списком Steam."));
             actual.Add(d.Source with{Size=size,Network=(long)m.TotalCompressedSize});
         }
-        if(!files.ContainsKey(Catalog.Exe)||!files.Values.Any(f=>f.Name.StartsWith(@"ShooterGame\Content\",StringComparison.OrdinalIgnoreCase)))
+        if(!files.ContainsKey(sel.Ascended?AsaCatalog.Exe:Catalog.Exe)||!files.Values.Any(f=>f.Name.StartsWith(@"ShooterGame\Content\",StringComparison.OrdinalIgnoreCase)))
             throw new InvalidDataException(L.S("В базовом наборе нет клиента ARK для Windows."));
         if(directories.Overlaps(files.Keys))throw new InvalidDataException(L.S("Совпадают имена папок и файлов."));
         return new(sel,release.Build,actual.ToArray(),files.Values.OrderByDescending(f=>f.Length).ToArray(),directories.ToArray());
     }
-    internal string Key => $"ARKLite1|{Selection.Branch.Id()}|{Selection.Mode.Algo()}|{Build}|"+
+    internal string Key => (Selection.Ascended?"ASA2399830|":"")+$"ARKLite1|{Selection.Branch.Id()}|{Selection.Mode.Algo()}|{Build}|"+
         string.Join(',',Depots.Select(d=>$"{d.Pack.Depot}:{d.Gid}"));
 }
 internal sealed record TransferRecord(string Key,string Branch,string Mode,uint[] Depots)
@@ -67,13 +67,14 @@ internal sealed record TransferRecord(string Key,string Branch,string Mode,uint[
     }
     internal static void Begin(Library lib,TransferPlan plan)
     {
+        if(lib.AppId!=plan.Selection.App)throw new InvalidDataException(L.S("Состав пакетов Steam изменился."));
         lib.ReadyForNew();
         var previous=Existing(lib);
         if(previous!=null){
             if(previous.Key!=plan.Key)
                 throw new IOException(L.S("В этой библиотеке начата другая загрузка. Выбери прежнюю ветку, карты и режим. Если Steam обновил сборку, выбери другую чистую библиотеку."));
         }else{
-            if(Directory.Exists(lib.Stage)||Directory.Exists(lib.Parts))
+            if(Directory.Exists(lib.Stage)||Directory.Exists(lib.Parts)||File.Exists(lib.Stage)||File.Exists(lib.Parts))
                 throw new IOException(L.S("Обнаружена незнакомая временная папка ARK Lite. Выбери другую библиотеку."));
             Directory.CreateDirectory(lib.Work);
             string fresh=Path.Combine(lib.Work,Guid.NewGuid().ToString("N")+".tmp");
@@ -102,8 +103,9 @@ internal static class Handover
         void End(){indent--;Row("}");}
         void Value(string name,object value)=>Row($"\"{name}\"\t\t\"{Convert.ToString(value,CultureInfo.InvariantCulture)}\"");
         Begin("AppState");
-        Value("appid",Catalog.App);Value("universe",1);Value("name","ARK: Survival Evolved");
-        Value("StateFlags",4); Value("installdir","ARK");Value("LastUpdated",DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+        bool asa=plan.Selection.Ascended;
+        Value("appid",plan.Selection.App);Value("universe",1);Value("name",asa?"ARK: Survival Ascended":"ARK: Survival Evolved");
+        Value("StateFlags",4); Value("installdir",asa?AsaInstall.Folder:"ARK");Value("LastUpdated",DateTimeOffset.UtcNow.ToUnixTimeSeconds());
         Value("LastPlayed",0);Value("SizeOnDisk",plan.Logical);Value("StagingSize",0);
         Value("buildid",plan.Build);Value("LastOwner",owner);Value("DownloadType",1);Value("UpdateResult",0);
         Value("BytesToDownload",plan.OnWire);Value("BytesDownloaded",plan.OnWire);
@@ -116,12 +118,13 @@ internal static class Handover
         }
         End();
         Begin("SharedDepots");
-        foreach(var id in new[]{"228983","228984","228985","228990"})Value(id,228980);
+        foreach(var id in asa?new[]{"228989","228990"}:new[]{"228983","228984","228985","228990"})Value(id,228980);
         End();
         foreach(var name in new[]{"UserConfig","MountedConfig"}){
-            Begin(name);Value("language","russian");
+            Begin(name);Value("language",asa?"english":"russian");
             if(plan.Selection.Branch==Branch.PreAquatica)Value("BetaKey","preaquatica");
-            var off=Catalog.Packs.Where(p=>p.Dlc!=0&&!plan.Selection.Depots.Contains(p.Depot)).Select(p=>p.Dlc).Append(508150u);
+            var off=(asa?AsaCatalog.Packs:Catalog.Packs).Where(p=>p.Dlc!=0&&!plan.Selection.Depots.Contains(p.Depot)).Select(p=>p.Dlc);
+            if(!asa)off=off.Append(508150u);
             Value("DisabledDLC",string.Join(",",off));End();
         }
         End();return sb.ToString();
@@ -130,7 +133,7 @@ internal static class Handover
     {
         ensureSteamClosed();
         lib.ReadyForNew();
-        if(TransferRecord.Existing(lib)?.Key!=plan.Key||receipts.Count!=plan.Files.Length)
+        if(lib.AppId!=plan.Selection.App||TransferRecord.Existing(lib)?.Key!=plan.Key||receipts.Count!=plan.Files.Length)
             throw new IOException(L.S("Установка пока не завершена."));
         PathRules.CheckNoLinks(lib.Stage);
         var dirs=new Stack<DirectoryInfo>();dirs.Push(new DirectoryInfo(lib.Stage));
@@ -153,6 +156,7 @@ internal static class Handover
         }
         if(count!=expected.Count)throw new IOException(L.S("Есть недостающие файлы. Возобнови установку."));
         job.Token.ThrowIfCancellationRequested();
+        if(plan.Selection.Ascended)AsaReceipt.Save(lib,plan);
         var temp=Path.Combine(lib.Work,Guid.NewGuid().ToString("N")+".acf.tmp");
         using(var writer=new StreamWriter(new FileStream(temp,FileMode.CreateNew,FileAccess.Write,FileShare.None),new UTF8Encoding(false)))
             writer.Write(Metadata(plan,owner));

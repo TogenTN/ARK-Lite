@@ -1403,3 +1403,173 @@ Steam откроет ARK. В меню локальной игры выбери �
 Играть через Steam	Грати через Steam	Play through Steam	Jugar desde Steam	通过 Steam 启动
 История	Історія	History	Historial	历史记录
 Здесь учтена вся папка ARK, включая моды и сохранения. Размер без сжатия рассчитан по файлам. Игра не изменена.	Ураховано всю папку ARK, зокрема моди й збереження. Розмір без стиснення розраховано за файлами. Гру не змінено.	This covers the entire ARK folder, including mods and saves. The uncompressed size is estimated from these files. The game is unchanged.	Incluye toda la carpeta de ARK, con mods y partidas. Los archivos permiten estimar el tamaño sin compresión. El juego no se ha modificado.	统计了整个 ARK 文件夹，包括模组和存档。未压缩大小根据文件估算。游戏文件未改变。
+Вставь ID или ссылку на мод из Мастерской Steam.	Встав ID або посилання на мод із Майстерні Steam.	Paste a mod ID or Steam Workshop link.	Pega un ID de mod o un enlace de Steam Workshop.	请粘贴模组 ID 或 Steam 创意工坊链接。
+Выбери обычный мод для ARK: Survival Evolved.	Вибери звичайний мод для ARK: Survival Evolved.	Select a mod for ARK: Survival Evolved.	Elige un mod para ARK: Survival Evolved.	请选择 ARK: Survival Evolved 的模组。
+Коллекция пуста или слишком велика. Добавь моды по отдельности.	Колекція порожня або завелика. Додай моди окремо.	This collection is empty or too large. Add the mods separately.	Colección vacía o demasiado grande. Añade los mods por separado.	合集为空或过大，请逐项添加。
+В коллекции есть другой тип материалов. Добавь моды по отдельности.	Колекція містить інші типи вмісту. Додай моди окремо.	The collection includes other types of items. Add the mods separately.	La colección contiene otros tipos de contenido. Añade los mods por separado.	合集中含有其他类型的内容，请逐项添加模组。
+Набор друга доступен только для просмотра.	Набір друга доступний лише для перегляду.	Your friend's list is read-only.	La lista de tu amigo es de solo lectura.	好友的模组列表为只读。
+Не удалось прочитать наборы модов.	Не вдалося прочитати набори модів.	Could not read saved mod sets.	No se pudieron leer las listas de mods.	无法读取已保存的模组组合。
+Можно сохранить до 40 наборов.	Можна зберегти до 40 наборів.	Save up to 40 sets.	Puedes guardar hasta 40 listas.	最多可保存 40 个组合。
+Сначала установи недостающие моды в ARK.	Спочатку встанови відсутні моди в ARK.	Install the missing mods in ARK first.	Primero instala los mods que faltan en ARK.	请先在 ARK 中安装缺少的模组。
+Не поддерживается	Не підтримується	Unsupported	No compatible	不支持
+Установлен частично	Встановлено частково	Incomplete install	Instalación parcial	安装不完整
+Отменить правки?	Скасувати зміни?	Discard changes?	¿Descartar cambios?	放弃更改？
+Изменения порядка и состава не применены. Сохранённые наборы останутся.	Зміни складу й порядку не застосовано. Збережені набори залишаться.	Your new list and order haven't been applied. Saved sets will stay intact.	No se han aplicado la lista ni el orden. Se conservarán las listas guardadas.	列表和顺序尚未应用。已保存的组合会保留。
+Отменить правки	Скасувати зміни	Discard changes	Descartar cambios	放弃更改
+Менеджер модов	Менеджер модів	Mod manager	Gestor de mods	模组管理器
+Одиночная игра	Одиночна гра	Single-player	Un jugador	单人游戏
+Мои наборы	Мої набори	My sets	Mis listas	我的组合
+Найти по названию или ID	Пошук за назвою або ID	Find by name or ID	Buscar por nombre o ID	搜索名称或 ID
+Все моды	Усі моди	All mods	Todos	全部模组
+В наборе	У наборі	In set	En la lista	已选
+Требуют внимания	Потребують уваги	Needs attention	Por revisar	需要处理
+Убрать из набора	Прибрати з набору	Remove from set	Quitar de la lista	从组合移除
+Добавить в набор	Додати до набору	Add to set	Añadir a la lista	加入组合
+Выше	Вище	Move up	Subir	上移
+Ниже	Нижче	Move down	Bajar	下移
+Добавь первый мод	Додай перший мод	Add your first mod	Añade tu primer mod	添加第一个模组
+Ничего не найдено	Нічого не знайдено	No matches	Sin resultados	无搜索结果
+Нет замечаний	Зауважень немає	No issues found	Sin avisos	未发现问题
+В наборе пока пусто	У наборі ще немає модів	Your set is empty	Lista vacía	组合为空
+Найди моды в Мастерской или вставь список друга.	Знайди моди в Майстерні або встав список друга.	Find mods in the Workshop or paste a friend's list.	Busca mods en el Workshop o pega la lista de un amigo.	前往创意工坊查找模组，或粘贴好友的列表。
+Можно изменить фильтр или поискать в Мастерской.	Зміни фільтр або пошукай у Майстерні.	Change the filter or search the Workshop.	Cambia el filtro o busca en el Workshop.	可以更换筛选条件或搜索创意工坊。
+Поиск в Мастерской	Пошук у Майстерні	Search Workshop	Buscar en Workshop	搜索创意工坊
+Отменить действие	Скасувати дію	Undo	Deshacer	撤销
+Есть изменения	Є зміни	Unsaved changes	Cambios pendientes	待应用
+Не хватает ~	Бракує ~	Missing ~	Faltan ~	缺少 ~
+Добавить по ссылке	Додати за посиланням	Add by link	Añadir por enlace	通过链接添加
+Установить недостающие	Встановити відсутні	Get missing mods	Instalar los que faltan	安装缺少的模组
+Отправь список другу. Порядок модов сохраняется, адрес и пароли сервера в список не попадают.	Надішли список другу. Порядок зберігається, адреса й паролі сервера залишаються приватними.	Send the list to a friend. It keeps the mod order and excludes the server address and passwords.	Comparte la lista. Conserva el orden y omite la dirección y las contraseñas del servidor.	可将列表发给好友。保留模组顺序，不包含服务器地址或密码。
+Сохрани порядок модов для разных миров. При загрузке набора можно сначала проверить изменения.	Збережи порядок для різних світів. Перед застосуванням можна переглянути зміни.	Save a load order for each world. Review changes before applying a set.	Guarda el orden de cada mundo. Revisa los cambios antes de aplicarlos.	可保存不同世界的模组顺序，应用前先预览更改。
+Нет сохранённых наборов	Немає збережених наборів	No saved sets	No hay listas guardadas	暂无保存的组合
+Собери список модов и дай ему название.	Збери список модів і дай йому назву.	Choose some mods and give your list a name.	Elige los mods y pon un nombre a la lista.	选择模组并为组合命名。
+Удалить набор	Видалити набір	Delete set	Eliminar lista	删除组合
+Удалить набор?	Видалити набір?	Delete set?	¿Eliminar lista?	删除组合？
+Файлы модов, подписки и применённый порядок сохранятся.	Файли модів, підписки та застосований порядок залишаться.	Your files, subscriptions and current load order will stay intact.	Tus archivos, suscripciones y el orden actual se conservarán.	模组文件、订阅和已应用的顺序将保留。
+Загрузить набор	Завантажити набір	Load set	Cargar lista	载入组合
+Название набора	Назва набору	Set name	Nombre de lista	组合名称
+Сохраняются только ID модов и порядок загрузки. Настройки мира не изменятся.	Зберігаються лише ID та порядок модів. Налаштування світу не зміняться.	Only mod IDs and load order are saved. World settings stay the same.	Solo se guardan los ID y el orden. La configuración del mundo se mantiene.	只保存模组 ID 和加载顺序，世界设置保持不变。
+Заменить набор?	Замінити набір?	Replace set?	¿Reemplazar lista?	替换组合？
+Предыдущий список с этим названием будет заменён.	Попередній список із цією назвою буде замінено.	This will overwrite the list with the same name.	Se reemplazará la lista con este nombre.	将覆盖同名组合。
+Заменить набор	Замінити набір	Replace set	Reemplazar lista	替换组合
+Подписка открывается в Steam. После загрузки запусти ARK и дождись установки модов.	Підпишись у Steam. Після завантаження запусти ARK і дочекайся встановлення модів.	Subscribe in Steam. Once the download finishes, start ARK and wait for the mods to install.	Suscríbete en Steam. Tras la descarga, abre ARK y espera a que se instalen los mods.	请在 Steam 中订阅。下载完成后，启动 ARK 并等待模组安装完成。
+Показать список	Показати список	Show list	Ver lista	显示列表
+Применить набор?	Застосувати набір?	Apply mod set?	¿Aplicar la lista?	应用模组组合？
+Было ~   →   Станет ~	Було ~   →   Стане ~	Before ~   →   After ~	Antes ~   →   Después ~	原有 ~   →   应用后 ~
+Изменится порядок	Зміниться порядок	Load order will change	Cambiará el orden	顺序将更改
+Включатся	Увімкнуться	Enable	Se activarán	将启用
+Отключатся	Вимкнуться	Disable	Se desactivarán	将停用
+Изменится порядок в настройках одиночной игры. Перед записью ARK Lite сделает копию файла настроек.	Зміниться порядок у налаштуваннях одиночної гри. Перед записом ARK Lite збереже копію файлу налаштувань.	ARK Lite will back up your settings file and update the mod order for single-player.	ARK Lite hará una copia de la configuración y cambiará el orden de mods para un jugador.	ARK Lite 将先备份设置文件，再更新单人游戏的模组顺序。
+Сохранится только профиль лаунчера. Настройки сервера изменятся при следующем управляемом запуске.	Збережеться лише профіль лаунчера. Сервер отримає зміни під час наступного запуску з лаунчера.	This saves the launcher profile. The server will use these settings the next time ARK Lite starts it with managed settings.	Se guardará el perfil del lanzador. El servidor recibirá los cambios en el próximo inicio gestionado.	只保存启动器配置。下次由 ARK Lite 管理启动时生效。
+Перед запуском сделай копию мира. Без модов их предметы и постройки могут исчезнуть.	Зроби копію світу перед запуском. Без модів їхні предмети та будівлі можуть зникнути.	Back up your world first. Disabling mods may remove their items and structures.	Copia tu mundo antes de jugar. Desactivar mods puede hacer que desaparezcan sus objetos y estructuras.	请先备份世界。停用模组可能会导致相关物品和建筑消失。
+Перед запуском установи моды в папку сервера.	Перед запуском встанови моди в папку сервера.	Install the mods in the server folder before starting it.	Instala los mods en la carpeta del servidor antes de iniciarlo.	启动前请将模组安装到服务器目录。
+Не включены зависимости из Steam: ~	Залежності Steam поза набором: ~	Steam dependencies outside the set: ~	Dependencias de Steam fuera de la lista: ~	未加入的 Steam 依赖项：~
+Дождись обновления модов в Steam.	Дочекайся оновлення модів у Steam.	Wait for Steam to update the mods.	Espera a que Steam actualice los mods.	等待 Steam 完成模组更新。
+Данные Steam доступны не для всех модов.	Steam має дані не для всіх модів.	Steam details are missing for some mods.	Steam no tiene datos de algunos mods.	部分模组无 Steam 数据。
+Проверки файлов не выявляют все конфликты между модами.	Перевірка файлів не виявляє всі конфлікти між модами.	File checks cannot detect every mod conflict.	La revisión de archivos no detecta todos los conflictos entre mods.	检查文件无法发现所有模组冲突。
+Применить к игре	Застосувати до гри	Apply to game	Aplicar al juego	应用到游戏
+Применить к серверу	Застосувати до сервера	Apply to server	Aplicar al servidor	应用到服务器
+Открой менеджер модов заново.	Відкрий менеджер модів знову.	Reopen the mod manager.	Abre de nuevo el gestor de mods.	请重新打开模组管理器。
+Моды применены	Моди застосовано	Mods applied	Mods aplicados	模组已应用
+Проверь порядок модов в меню ARK до загрузки мира.	Перед завантаженням світу перевір порядок модів у меню ARK.	Check the mod order in ARK before loading your world.	Revisa el orden de mods en ARK antes de cargar el mundo.	加载世界前，请在 ARK 菜单中确认模组顺序。
+Список модов сохранён. Дождись установки всех модов перед запуском сервера.	Список модів збережено. Перед запуском сервера дочекайся встановлення всіх модів.	List saved. Wait for all mods to install before starting the server.	Lista guardada. Espera a que se instalen todos los mods antes de iniciar el servidor.	列表已保存。请等模组全部安装完成后再启动服务器。
+Поиск, наборы и порядок загрузки модов	Пошук, набори та порядок завантаження модів	Search, mod sets and load order	Búsqueda, listas y orden de carga	模组搜索、组合和加载顺序
+Поиск в Steam без входа в аккаунт. Список подписок останется прежним.	Пошук у Steam без входу. Список підписок залишиться незмінним.	Searching Steam anonymously. Your subscriptions stay the same.	Búsqueda anónima en Steam. Tus suscripciones no cambiarán.	匿名搜索 Steam。不会更改订阅。
+Мастерская не ответила	Майстерня не відповіла	Workshop unavailable	Workshop no disponible	创意工坊未响应
+Проверь подключение или открой Мастерскую через Steam. Список модов сохранён.	Перевір з’єднання або відкрий Майстерню в Steam. Твій список залишився на місці.	Check your connection or open the Workshop in Steam. Your list is still here.	Comprueba la conexión o abre el Workshop en Steam. Tu lista sigue aquí.	请检查网络或在 Steam 中打开创意工坊。当前列表仍然保留。
+Мастерская Steam	Майстерня Steam	Steam Workshop	Steam Workshop	Steam 创意工坊
+Название мода	Назва мода	Mod name	Nombre del mod	模组名称
+Популярные	Популярні	Popular	Populares	热门
+Что добавить в игру?	Що додати до гри?	What would you like to add?	¿Qué quieres añadir?	想添加什么？
+Введи название или посмотри популярные моды.	Введи назву або переглянь популярні моди.	Enter a name or browse popular mods.	Escribe un nombre o mira los mods populares.	输入名称或浏览热门模组。
+Попробуй другое название или открой Мастерскую.	Спробуй іншу назву або відкрий Майстерню.	Try another name or open the Workshop.	Prueba otro nombre o abre el Workshop.	请尝试其他名称或打开创意工坊。
+Подписчиков ~	Підписників ~	Subscribers ~	Suscriptores ~	订阅人数 ~
+В набор	До набору	Add to set	Añadir	加入组合
+Открыть в Steam	Відкрити у Steam	Open in Steam	Abrir en Steam	在 Steam 中打开
+К моим модам	До моїх модів	My mods	Mis mods	我的模组
+Открыть Мастерскую	Відкрити Майстерню	Open Workshop	Abrir Workshop	打开创意工坊
+Добавить моды	Додати моди	Add mods	Añadir mods	添加模组
+Вставь ссылку на мод или коллекцию Steam. Подойдёт и список ID через запятую, пробел или с новой строки.	Встав посилання на мод або колекцію Steam. Можна ввести ID через кому, пробіл або з нового рядка.	Paste a Steam mod or collection link. You can also separate IDs with commas, spaces or line breaks.	Pega un enlace a un mod o colección de Steam, o varios ID separados por comas, espacios o saltos de línea.	请粘贴 Steam 模组或合集链接，也可用逗号、空格或换行分隔多个 ID。
+Сначала покажем состав. Ссылки проверяются по ID, подписки и файлы не меняются.	Спершу покажемо склад. Перевіряються лише ID, підписки й файли не змінюються.	Preview the list first. Only IDs are checked. Your subscriptions and files stay intact.	Verás una vista previa. Solo se consultan los ID. Tus archivos y suscripciones se mantienen.	先预览列表。仅检查 ID，文件和订阅保持不变。
+Без сети	Без мережі	Offline	Sin conexión	离线
+Для коллекций нужна проверка Steam. Без сети можно вставить только ID модов.	Для колекцій потрібна перевірка Steam. Без мережі можна ввести лише ID модів.	Collections require a Steam check. Offline mode accepts mod IDs only.	Las colecciones requieren una consulta a Steam. Sin conexión solo se admiten ID de mods.	合集需要 Steam 验证。离线时只能输入模组 ID。
+Проверить в Steam	Перевірити у Steam	Check on Steam	Consultar Steam	在 Steam 中检查
+Часть ссылок недоступна или относится к другой игре. Проверь список.	Деякі посилання недоступні або належать іншій грі. Перевір список.	Some items are unavailable or belong to another game. Check the list.	Algunos elementos no están disponibles o son de otro juego. Revisa la lista.	有些项目不可用或属于其他游戏，请检查列表。
+Состав набора	Склад набору	Set preview	Vista previa	组合预览
+Всего ~   ·   Новых ~   ·   Совпадает ~	Усього ~   ·   Нових ~   ·   Збігів ~	Total ~   ·   New ~   ·   Already in set ~	Total ~   ·   Nuevos ~   ·   En la lista ~	共 ~   ·   新增 ~   ·   已有 ~
+Изменения попадут в черновик.	Зміни потраплять до чернетки.	Changes will go into your draft.	Los cambios irán al borrador.	将更改添加到草稿。
+Добавить в конец	Додати в кінець	Append to set	Añadir al final	追加到末尾
+Кэш Steam	Кеш Steam	Steam cache	Caché de Steam	Steam 缓存
+Обновлён в Steam	Оновлено у Steam	Steam update	Actualización	Steam 更新日期
+Посмотреть зависимости	Переглянути залежності	View dependencies	Ver dependencias	查看依赖项
+Убрать из набора можно без удаления файлов и отмены подписки.	Мод можна прибрати з набору без видалення файлів і скасування підписки.	Removing a mod from the set keeps its files and Steam subscription.	Al quitar un mod de la lista se conservan sus archivos y la suscripción.	从组合移除模组会保留文件和订阅。
+Добавление в набор не оформляет подписку. Для загрузки открой мод в Steam.	Додавання не оформлює підписку. Щоб завантажити мод, відкрий його у Steam.	Adding a mod to the set won't subscribe you. Open it in Steam to download it.	Añadir a la lista no te suscribe. Abre el mod en Steam para descargarlo.	加入组合不会自动订阅。请在 Steam 中打开并下载模组。
+У сервера своя папка. Перенеси установленные моды вместе с файлами .mod в ShooterGame/Content/Mods сервера и обнови список.	Сервер має окрему папку. Перенеси моди та файли .mod до ShooterGame/Content/Mods сервера й онови список.	This server has a separate folder. Copy installed mods and their .mod files to its ShooterGame/Content/Mods folder and refresh.	El servidor tiene su propia carpeta. Copia los mods y sus archivos .mod a ShooterGame/Content/Mods del servidor y actualiza la lista.	服务器有独立目录。将模组和对应的 .mod 文件复制到服务器的 ShooterGame/Content/Mods 目录后刷新列表。
+Проверь установку Ascended в Steam.	Перевір установку Ascended у Steam.	Check the Ascended installation in Steam.	Comprueba la instalación de Ascended en Steam.	请在 Steam 中检查 Ascended 的安装。
+Сравниваю обновления Steam	Порівнюю оновлення Steam	Comparing Steam updates	Comparando actualizaciones de Steam	正在比较 Steam 更新
+Установлено	Встановлено	Installed	Instalado	已安装
+Размер по Steam	Розмір за даними Steam	Size reported by Steam	Tamaño según Steam	Steam 显示的大小
+Экономия ARK Lite	Економія ARK Lite	Saved by ARK Lite	Ahorro de ARK Lite	ARK Lite 节省的空间
+Последний сеанс обновления	Останній сеанс оновлення	Last update session	Última sesión de actualización	最近一次更新会话
+Загрузки Steam	Завантаження Steam	Steam downloads	Descargas de Steam	Steam 下载
+Загрузка ~   ·   Обработка ~	Завантаження ~   ·   Обробка ~	Download ~   ·   Process ~	Descarga ~   ·   Procesamiento ~	下载 ~   ·   处理 ~
+Steam собирает обновлённые пакеты рядом со старыми. Объём обработки может быть больше загрузки. Точный запас места определяет Steam.	Steam створює оновлені пакети поруч зі старими. Обсяг обробки може перевищувати завантаження. Потрібний запас місця визначає Steam.	Steam builds updated packages alongside the old ones. It can process more data than it downloads. Steam determines how much free space is required.	Steam crea los paquetes nuevos junto a los antiguos. Puede procesar más datos de los que descarga. Steam determina cuánto espacio libre hace falta.	Steam 会在旧包旁生成更新后的包。处理的数据量可能大于下载量。所需可用空间由 Steam 决定。
+Место для обновлений	Місце для оновлень	Space for updates	Espacio para actualizar	更新所需空间
+Проверить установленные карты	Перевірити встановлені мапи	Review installed maps	Ver mapas instalados	查看已安装的地图
+Дополнительные карты занимают ~	Додаткові мапи займають ~	Optional maps use ~	Los mapas opcionales ocupan ~	附加地图占用 ~
+Сжатие и восстановление	Стиснення й відновлення	Compress and restore	Comprimir y restaurar	压缩与还原
+После сжатия Steam заменил файлов — ~	Після стиснення Steam замінив файлів — ~	Files replaced since compression — ~	Archivos sustituidos tras la compresión — ~	压缩后 Steam 替换的文件数为 ~
+Проверить файлы после обновления	Перевірити файли після оновлення	Check files after an update	Revisar tras actualizar	更新后检查文件
+Новая установка	Нова установка	New installation	Nueva instalación	全新安装
+Дополнительные карты не найдены. Если места мало, открой хранилище Steam и перенеси другую игру на свободный диск.	Додаткових мап немає. Якщо бракує місця, відкрий сховище Steam та перемісти іншу гру на вільний диск.	No optional maps found. If space is low, open Steam Storage and move another game to a drive with more room.	No se han encontrado mapas opcionales. Si falta espacio, abre Almacenamiento en Steam y mueve otro juego a otro disco.	未找到附加地图。如果空间不足，请在 Steam 存储设置中将其他游戏移至有可用空间的磁盘。
+Отметь карты, которыми не пользуешься. Это только расчёт. Игра и сохранения останутся на месте.	Познач мапи, якими не користуєшся. Це лише розрахунок. Гра та збереження залишаться на місці.	Select maps you no longer use. This preview leaves the game and saves untouched.	Marca los mapas que no usas. La simulación conserva el juego y las partidas intactos.	勾选不用的地图。这里只做估算，不会修改游戏或存档。
+Можно освободить	Можна звільнити	Potential savings	Espacio recuperable	预计可释放
+Прошлая обработка	Минула обробка	Previously processed	Procesado la última vez	上次处理量
+Было бы без этих карт	Було б без цих мап	Without these maps	Sin estos mapas	不含这些地图
+В кэше Steam нет двух сопоставимых версий.	У кеші Steam немає двох зіставних версій.	The Steam cache has no matching pair of versions.	La caché de Steam no tiene dos versiones comparables.	Steam 缓存中没有可比较的两个版本。
+Сравнение двух версий из кэша Steam. Следующее обновление может отличаться.	Порівняння двох версій із кешу Steam. Наступне оновлення може відрізнятися.	Based on two builds in the Steam cache. The next update may differ.	Se comparan dos versiones de la caché de Steam. La próxima actualización puede ser diferente.	根据 Steam 缓存中的两个版本进行比较。下一次更新可能会不同。
+Подобрать на 50 ГБ	Підібрати на 50 ГБ	Find 50 GB	Buscar 50 GB	选择 50 GB
+Сбросить	Скинути	Reset	Restablecer	重置
+Как отключить в Steam	Як вимкнути у Steam	How to disable in Steam	Cómo desactivar en Steam	如何在 Steam 中停用
+Карты в Steam	Мапи у Steam	Maps in Steam	Mapas en Steam	Steam 地图
+Открой свойства Ascended в библиотеке Steam, выбери DLC и сними галочки с ненужных карт. Возврат карты потребует повторной загрузки.	Відкрий властивості Ascended у бібліотеці Steam, вибери DLC та зніми позначки з непотрібних мап. Щоб повернути мапу, доведеться завантажити її знову.	Open Ascended's Properties in your Steam library. Under DLC, untick unused maps. To bring a map back, download it again.	Abre las propiedades de Ascended en la biblioteca de Steam. En DLC, desmarca los mapas que no uses. Para recuperarlos tendrás que descargarlos de nuevo.	在 Steam 库中打开 Ascended 的属性，进入 DLC，取消勾选不用的地图。恢复地图时需要重新下载。
+Сохрани копию миров. После изменений дождись окончания загрузок и нажми «Обновить» в ARK Lite.	Зроби копію світів. Після змін дочекайся завершення завантажень і натисни «Оновити» в ARK Lite.	Back up your worlds. After making changes, wait for downloads to finish and select Refresh in ARK Lite.	Haz una copia de tus mundos. Tras los cambios, espera a que terminen las descargas y pulsa Actualizar en ARK Lite.	请备份世界。更改后等待下载完成，然后在 ARK Lite 中点击刷新。
+После обновления Steam может заменить сжатые файлы. Уже обработанные файлы пропускаются.	Під час оновлення Steam може замінити стиснуті файли. Вже оброблені файли пропускаються.	Steam can replace compressed files during an update. Files that are still compressed are skipped.	Steam puede reemplazar archivos comprimidos al actualizar. Se omiten los que siguen comprimidos.	Steam 更新可能会替换已压缩的文件。仍处于压缩状态的文件将跳过。
+Быстрое сжатие	Швидке стиснення	Quick compression	Compresión rápida	快速压缩
+Небольшие пакеты и индексы. Проверка до и после сжатия.	Невеликі пакети та індекси. Перевірка до та після стиснення.	Smaller packages and indexes. Verified before and after compression.	Paquetes pequeños e índices. Se verifican antes y después de comprimir.	压缩小型数据包和索引。压缩前后都会校验。
+Большие пакеты	Великі пакети	Large packages	Paquetes grandes	大型数据包
+Освободить место, занятое нулевыми блоками. Долгая проверка.	Звільнити місце, зайняте нульовими блоками. Тривала перевірка.	Free space used by zero-filled blocks. This scan takes time.	Libera el espacio de los bloques de ceros. El análisis tarda un tiempo.	释放全零块占用的空间。检查需要较长时间。
+Вернуть место файлам, обработанным ARK Lite.	Повернути місце файлам, які обробив ARK Lite.	Restore space to files processed by ARK Lite.	Devuelve el espacio a los archivos tratados por ARK Lite.	还原 ARK Lite 处理过的文件占用的空间。
+Списки файлов Steam недоступны. Проверь установку игры в Steam.	Списки файлів Steam недоступні. Перевір установку гри у Steam.	Steam file lists are unavailable. Check the installation in Steam.	No están disponibles las listas de archivos. Comprueba la instalación en Steam.	无法获取 Steam 文件列表。请在 Steam 中检查游戏安装。
+Рядом с кнопками показан объём обработки. При восстановлении указано, сколько места вернётся файлам.	Поруч із кнопками показано обсяг обробки. Для відновлення вказано, скільки місця знову займуть файли.	The buttons show how much data will be scanned. Restore shows the extra space the files will use.	Los botones indican el volumen que se analizará. Restaurar muestra el espacio adicional que ocuparán los archivos.	按钮上显示待处理的数据量。还原时显示文件将额外占用的空间。
+Проверить и сжать подходящие файлы объёмом ~? Во время работы нужен запас места под один файл.	Перевірити й стиснути придатні файли обсягом ~? Потрібен запас місця на один файл.	Check and compress ~ of eligible files? Allow space for one working file.	¿Comprobar y comprimir ~ de archivos aptos? Reserva espacio para un archivo temporal.	检查并压缩符合条件的 ~ 文件？请预留一个文件所需的临时空间。
+Проверить ~ и убрать только пустые блоки? Это может занять несколько часов. Полная копия не создаётся. После начала записи остановка дождётся проверки текущего файла.	Перевірити ~ та прибрати лише порожні блоки? Це може тривати кілька годин. Повної копії не буде. Після початку запису зупинка дочекається перевірки поточного файлу.	Scan ~ and reclaim only empty blocks? This can take hours. No full copy is made. Once writing starts, stopping waits for the current file to be verified.	¿Analizar ~ y liberar solo los bloques vacíos? Puede tardar horas. No se crea una copia completa. Al comenzar a escribir, la detención espera a que se verifique el archivo actual.	检查 ~ 并仅回收空块？可能需要数小时。不会创建完整副本。开始写入后，停止操作会等到当前文件校验完成。
+Снять сжатие ARK Lite? Файлам понадобится ещё примерно ~.	Скасувати стиснення ARK Lite? Файлам знадобиться ще приблизно ~.	Undo ARK Lite compression? The files will need about ~ more space.	¿Deshacer la compresión de ARK Lite? Los archivos necesitarán unos ~ más.	撤销 ARK Lite 压缩？文件将额外占用约 ~。
+Закрой игру и сервер. Дождись завершения загрузок Steam и не запускай игру до конца проверки.	Закрий гру та сервер. Дочекайся завершення завантажень Steam і не запускай гру до кінця перевірки.	Close the game and server. Wait for Steam downloads to finish and keep the game closed until verification ends.	Cierra el juego y el servidor. Espera a que terminen las descargas de Steam y no abras el juego hasta que finalice la verificación.	关闭游戏和服务器。请等待 Steam 下载完成，并在校验结束前保持游戏关闭。
+Восстановлено файлов — ~. Занято ещё ~.	Відновлено файлів — ~. Зайнято ще ~.	Files restored — ~. Extra space used — ~.	Archivos restaurados — ~. Espacio adicional usado — ~.	已还原 ~ 个文件。额外占用 ~。
+Обработано файлов — ~. Освобождено ~.	Оброблено файлів — ~. Звільнено ~.	Files processed — ~. Space reclaimed — ~.	Archivos procesados — ~. Espacio liberado — ~.	已处理 ~ 个文件。释放了 ~。
+The Island уже включён. Выбери дополнительные карты. Лаунчер проверит права на игру и DLC через Steam.	The Island уже включено. Вибери додаткові мапи. Лаунчер перевірить доступ до гри та DLC через Steam.	The Island is included. Choose any other maps you want. Steam will verify access to the game and DLC.	The Island ya está incluido. Elige mapas adicionales. Steam comprobará el acceso al juego y a los DLC.	已包含 The Island。请选择附加地图。Steam 会验证游戏和 DLC 的访问权限。
+Ориентир без сжатия	Орієнтир без стиснення	Estimated uncompressed size	Tamaño estimado sin comprimir	预计未压缩大小
+Выбери диск	Вибери диск	Choose a drive	Elegir disco	选择磁盘
+Добавь библиотеку Steam на другом диске. Для загрузки нужен локальный диск NTFS.	Додай бібліотеку Steam на іншому диску. Для завантаження потрібен локальний диск NTFS.	Add a Steam library on another drive. Use a local NTFS drive for this download.	Añade una biblioteca de Steam en otro disco. Se necesita un disco NTFS local para la descarga.	在其他磁盘上添加 Steam 库。下载需要本地 NTFS 磁盘。
+Ascended уже установлена. Повторная загрузка заблокирована. Для этой копии открой «Сжатие и восстановление».	Ascended уже встановлено. Повторне завантаження заблоковане. Для цієї копії відкрий «Стиснення й відновлення».	Ascended is already installed. Duplicate downloads are blocked. Open Compress and restore for this copy.	Ascended ya está instalado. Se bloqueó la descarga duplicada. Abre Comprimir y restaurar para esta copia.	已安装 Ascended。已阻止重复下载。请打开“压缩与还原”处理现有副本。
+Скачивание из Steam по QR-коду. Готовые файлы сжимаются сразу, в крупных пакетах пропускаются пустые участки. Можно остановить и продолжить.	Завантаження зі Steam за QR-кодом. Готові файли одразу стискаються, у великих пакетах пропускаються порожні ділянки. Можна зупинити та продовжити.	Sign in to Steam by QR code. Finished files are compressed as you go. Large packages skip empty regions. You can stop and resume.	Accede a Steam con un código QR. Los archivos se comprimen al completarse. Se omiten las zonas vacías de paquetes grandes. Puedes parar y reanudar.	通过二维码登录 Steam。文件下载完成后立即压缩，大型数据包会跳过空白区域。可停止并继续。
+Скачивать и сразу сжимать	Завантажувати й одразу стискати	Download and compress as you go	Descargar y comprimir al instante	边下载边压缩
+Скачивание со сжатием	Завантаження зі стисненням	Download with compression	Descarga con compresión	下载并压缩
+Места меньше размера игры без сжатия. Загрузка может остановиться. Освободи место и продолжи в той же библиотеке.	Вільного місця менше, ніж обсяг гри без стиснення. Завантаження може зупинитися. Звільни місце та продовж у тій самій бібліотеці.	Free space is below the uncompressed size. If the download stops, free up space and resume in the same library.	Hay menos espacio que el tamaño sin comprimir. Si se detiene la descarga, libera espacio y reanuda en la misma biblioteca.	可用空间小于未压缩大小。若下载停止，请释放空间并在同一个库中继续。
+Бета для новой установки. Экономия зависит от файлов. После проверки лаунчер добавит игру в библиотеку Steam.	Бета для нової установки. Економія залежить від файлів. Після перевірки лаунчер додасть гру до бібліотеки Steam.	Beta for new installations. Savings depend on the files. After verification, the launcher adds the game to your Steam library.	Beta para nuevas instalaciones. El ahorro depende de los archivos. El lanzador añadirá el juego a Steam tras verificarlo.	适用于全新安装的测试版。节省空间取决于文件。校验后，启动器会将游戏添加到 Steam 库。
+Сразу сжимать	Одразу стискати	Compress as you go	Comprimir al bajar	边下边压
+Каждый готовый файл проверяется и по возможности сжимается. Вход по QR-коду Steam Guard.	Кожен готовий файл перевіряється та за можливості стискається. Вхід за QR-кодом Steam Guard.	Each completed file is verified and compressed where possible. Sign in with a Steam Guard QR code.	Cada archivo se verifica y se comprime si es posible. Accede con el QR de Steam Guard.	每个文件下载完成后都会校验，并在可行时压缩。使用 Steam 令牌二维码登录。
+Сразу сжимать · бета	Одразу стискати · бета	Compress as you go · beta	Comprimir al bajar · beta	边下边压 · 测试版
+Лаунчер скачивает файлы из Steam и сжимает их по мере готовности. Прогноз — ~. После проверки новая установка появится в библиотеке Steam.	Лаунчер завантажує файли зі Steam та стискає їх у міру готовності. Прогноз — ~. Після перевірки нова установка з’явиться в бібліотеці Steam.	The launcher downloads files from Steam and compresses them as they finish. Estimated size — ~. After verification, the game appears in your Steam library.	El lanzador descarga desde Steam y comprime al completar los archivos. Tamaño estimado — ~. El juego aparecerá en la biblioteca tras la verificación.	启动器从 Steam 下载，文件完成后随即压缩。预计大小为 ~。校验后游戏将出现在 Steam 库中。
+Ascended занимает ~. Сэкономлено ~. Открой Steam на том же аккаунте и проверь выбранные DLC. На проверку и обновления может понадобиться ещё место.	Ascended займає ~. Економія — ~. Відкрий Steam на тому самому акаунті та перевір вибрані DLC. Для перевірки й оновлень може знадобитися більше місця.	Ascended uses ~. Space saved — ~. Open Steam with the same account and check the selected DLC. Verification and updates may require more space.	Ascended ocupa ~. Ahorro — ~. Abre Steam con la misma cuenta y revisa los DLC elegidos. Las verificaciones y actualizaciones pueden necesitar más espacio.	Ascended 占用 ~。已节省 ~。请用同一账号打开 Steam 并检查所选 DLC。校验和更新可能需要更多空间。
+Steam не подтвердил лицензию на Ascended.	Steam не підтвердив ліцензію на Ascended.	Steam could not verify the Ascended license.	Steam no pudo verificar la licencia de Ascended.	Steam 无法验证 Ascended 的许可。
+Независимая утилита для Windows 10 и 11 x64. Она не связана с Valve или Studio Wildcard. Игровые файлы в комплект не входят. Нужна лицензия Steam на выбранную игру и DLC.	Незалежна програма для Windows 10 і 11 x64. Не пов’язана з Valve або Studio Wildcard. Файлів гри немає в комплекті. Потрібна ліцензія Steam на вибрану гру та DLC.	Independent Windows 10/11 x64 utility. Unaffiliated with Valve or Studio Wildcard. Game files are not included. You need Steam licenses for your game and DLC.	Utilidad independiente para Windows 10 y 11 x64, sin relación con Valve ni Studio Wildcard. No incluye archivos del juego. Necesitas licencias de Steam para el juego y los DLC.	适用于 Windows 10 和 11 x64 的独立工具，与 Valve 或 Studio Wildcard 无关。不含游戏文件。需要所选游戏及 DLC 的 Steam 许可。
+Продолжи её в режиме «Сразу сжимать». Иначе Steam создаст ещё одну копию.	Продовж у режимі «Одразу стискати». Інакше Steam створить ще одну копію.	Resume with Compress as you go to avoid a duplicate install in Steam.	Reanuda en Comprimir al bajar para evitar que Steam cree otra copia.	请使用“边下边压”继续，否则 Steam 会创建另一份副本。
+Для обычной установки требуется примерно ~. Выбери другой диск, меньше карт или режим «Сразу сжимать».	Для звичайної установки потрібно близько ~. Вибери інший диск, менше мап або «Одразу стискати».	A standard install needs about ~. Choose a different drive, fewer maps or Compress as you go.	Una instalación normal requiere unos ~. Elige otro disco, menos mapas o Comprimir al bajar.	普通安装约需 ~。请选择其他磁盘、减少地图或使用“边下边压”。
+Подобрать карты	Підібрати мапи	Suggest maps	Sugerir mapas	推荐地图
+Сколько ГБ не хватает для обновления?	Скільки ГБ бракує для оновлення?	How many more GB does the update need?	¿Cuántos GB más necesita la actualización?	更新还差多少 GB？
+Показать карты	Показати мапи	Show maps	Ver mapas	显示地图
+Укажи целое число больше нуля.	Введи ціле число більше нуля.	Enter a whole number above zero.	Introduce un número entero mayor que cero.	请输入大于零的整数。
+Все дополнительные карты займут ~. Остальное место можно освободить через хранилище Steam.	Усі додаткові мапи займають ~. Решту можна звільнити через сховище Steam.	All optional maps use ~. Open Steam Storage to free up more space.	Todos los mapas opcionales ocupan ~. Usa Almacenamiento de Steam para liberar más espacio.	所有附加地图共占用 ~。可以在 Steam 存储设置中释放更多空间。
+Предлагаю карт — ~. Можно освободить ~. Ты сможешь изменить выбор.	Пропоную мап — ~. Можна звільнити ~. Вибір можна змінити.	Suggested maps — ~. They could free up ~. You can change the selection.	Mapas sugeridos — ~. Podrías liberar ~. Puedes cambiar la selección.	建议移除 ~ 张地图。可释放 ~。你可以修改选择。

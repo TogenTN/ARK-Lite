@@ -21,7 +21,7 @@ internal sealed partial class Launcher
         Operation.Restore or Operation.UnpackingOther=>L.S("Снятие сжатия"),
         Operation.PackingOther=>L.S("Сжатие файлов"),
         Operation.Watch=>L.S("Ожидание Steam"),
-        Operation.Staged=>L.S("Установка по частям"),
+        Operation.Staged=>L.S("Скачивание со сжатием"),
         Operation.Starting=>L.S("Запуск сервера"),
         _=>L.S("Ход операции")};
     string StopLabel=>operation switch{

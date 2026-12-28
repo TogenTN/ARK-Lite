@@ -8,12 +8,12 @@
     <PlatformTarget>x64</PlatformTarget>
     <AssemblyName>ArkLite</AssemblyName>
     <RootNamespace>ArkLite</RootNamespace>
-    <Version>2.5.0-beta.1</Version>
+    <Version>2.6.0-beta.1</Version>
     <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
     <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
     <Product>ARK Lite</Product>
     <Title>ARK Lite</Title>
-    <Description>Установка и сжатие ARK: Survival Evolved для Steam</Description>
+    <Description>ARK Lite for Steam • Survival Evolved and Survival Ascended</Description>
     <DebugType>none</DebugType>
     <ApplicationIcon>Assets\ARKLite.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>

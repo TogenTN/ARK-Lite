@@ -155,10 +155,10 @@ internal sealed partial class Launcher
         var cfg=Choice;cfg.Validate();var target=library;
         Refresh();
         if(installed==null){
-            if(ResumeAvailable){Info(L.S("Обнаружена незаконченная загрузка"),L.S("Продолжи её в режиме «По частям». Иначе Steam создаст ещё одну копию."));return;}
+            if(ResumeAvailable){Info(L.S("Обнаружена незаконченная загрузка"),L.S("Продолжи её в режиме «Сразу сжимать». Иначе Steam создаст ещё одну копию."));return;}
             PathRules.RequireNtfs(target.Root);
             if(target.Free<cfg.Raw+Storage.Reserve){
-                Info(L.S("Нужно больше места"),L.F($"Для обычной установки требуется примерно {Catalog.GiB(cfg.Raw+Storage.Reserve)}. Выбери другой диск, меньше карт или режим «По частям»."));return;
+                Info(L.S("Нужно больше места"),L.F($"Для обычной установки требуется примерно {Catalog.SimpleSize(cfg.Raw+Storage.Reserve)}. Выбери другой диск, меньше карт или режим «Сразу сжимать»."));return;
             }
             SteamFiles.Open("steam://install/346110");
         }
@@ -217,8 +217,14 @@ internal sealed partial class Launcher
                 Info(L.S("Проверь свободное место"),L.S("По прогнозу выбранный набор не поместится с резервом. Выбери меньше карт или другой диск."));return;
             }
         }catch(Exception ex){Info(L.S("Подготовка к загрузке"),Program.SafeError(ex),ConfirmStaged,L.S("Вернуться"));return;}
+        RunStaged(target,cfg,policy);
+    }
+    void RunStaged(Library target,Selection cfg,Safety policy)
+    {
+        if(preview||Busy())return;
+        if(target.AppId!=cfg.App)throw new InvalidDataException(L.S("Состав пакетов Steam изменился."));
         RunOperation(async job=>{
-            void Status(string text)=>job.Report(new(L.S("Установка по частям"),text),true);
+            void Status(string text)=>job.Report(new(L.S("Скачивание со сжатием"),text),true);
             var ct=job.Token;
             await using var session=await SteamSession.OpenAsync(
                 s=>Dispatcher.InvokeAsync(()=>{if(current==job)QR(s);}),Status,ct);
@@ -228,7 +234,10 @@ internal sealed partial class Launcher
             Status(L.S("Проверяю состав и размеры пакетов…"));
             var plan=TransferPlan.BuildPlan(cfg,release,depots);
             SteamFiles.EnsureFresh(target);
-            if(!File.Exists(target.Recipe))policy.Check(target.Root,plan.Expect);
+            if(!File.Exists(target.Recipe)){
+                var needed=cfg.Ascended?plan.Files.Max(f=>Transfer.Scratch(f,true)):plan.Expect;
+                policy.Check(target.Root,needed);
+            }
             var transfer=new Transfer(target,plan,job,policy,session.ReadAsync);
             var result=await transfer.RunAsync();
             await job.WaitAsync();
@@ -237,6 +246,10 @@ internal sealed partial class Launcher
             if(now.Build!=release.Build||!now.Depots.SequenceEqual(release.Depots))
                 throw new IOException(L.S("Во время установки вышло обновление. Публикация приостановлена. Выбери актуальную сборку."));
             Handover.Publish(target,plan,session.Owner,result.Receipts,job,()=>SteamFiles.EnsureFresh(target));
+            if(cfg.Ascended)return ()=>{
+                Refresh();Draw();
+                Info(L.S("Файлы готовы для Steam"),L.F($"Ascended занимает {Catalog.SimpleSize(result.Outcome.Size)}. Сэкономлено {Catalog.SimpleSize(result.Outcome.Saved)}. Открой Steam на том же аккаунте и проверь выбранные DLC. На проверку и обновления может понадобиться ещё место."),Dismiss);
+            };
             return ()=>{
                 home=true;scan=null;Refresh();
                 if(installed!=null)Remember(installed,result.Outcome.Size);

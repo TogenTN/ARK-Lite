@@ -1,7 +1,19 @@
 namespace ArkLite;
 internal sealed partial class Launcher
 {
-    internal const int ExampleCount=100;
+    internal const int ExampleCount=117;
+    static AsaList DemoAsa()
+    {
+        long[] changes=[204769201955,8778992173,6781798664,5323180022,8431339982,12025454661,21243239800,19098752049,7378572999,25445263418];
+        var parts=AsaCatalog.Packs.Where(p=>p.Depot!=2849450).Select((p,i)=>
+            new AsaPart(new(p.Depot,1,p.Size(Branch.Public),p.Dlc),changes[i],3)).ToArray();
+        var game=new AsaInstall(new(@"F:\SteamLibrary"),27640054,4,372124472279,1440620784,319275795723,319275795723,
+            parts.Select(p=>p.Depot).ToArray(),27640054,true);
+        var items=new[]{1498353894L,202843583712L,596588048L}.Select((bytes,i)=>
+            new AsaItem("demo",new("demo",bytes,[]),new(1,1,1,bytes,100),i==2?530000000:bytes,
+                i==2?PackMode.Fast:null,i==1,i==2,i!=2,i==0)).ToArray();
+        return new(new(game,parts,items.Select(x=>x.Package).ToArray()),items);
+    }
     static BenchPair DemoComparison {
         get{
             var item=new BenchSample("TheIsland","preaquatica",19239750,"358.25",new string('A',64),new string('B',64),
@@ -38,7 +50,7 @@ internal sealed partial class Launcher
         friendNetworkError=friendStorageError=contactSavedError=false;paintedRevision=-1;
         interruptedFloor=0;savedGoal=null;readingSpeed=null;demoNoVpn=false;scriptHint=null;addressDraft="";folded=false;summaryNotice=null;operation=Operation.Other;packTarget=null;page=Deck.Game;settings=new();Ui.Accent=0;customRoot=null;
         hostPlan=null;configuredRoot=null;worlds.Clear();friends.Clear();directory.Clear();pinged.Clear();friend=null;
-        pickedWorld=null;previewServer=false;modList=[];descriptions.Clear();useFriendMods=false;modsRead=false;
+        pickedWorld=null;previewServer=false;modList=[];descriptions.Clear();currentMods=null;modShelf=ModShelf.Empty;ResetModFilter();modsRead=false;modScanRoot=null;
         machine=null;load=null;history.Clear();other.Clear();
     }
     void Example2(int screen)
@@ -129,7 +141,18 @@ internal sealed partial class Launcher
             var v=build.Beta==0?build with{Patch=build.Patch+1}:build with{Beta=build.Beta+1};
             newest=new(v,new(LiteRelease.Address(v),86000000,new string('0',64)));
         }
-        if(screen is >=87 and <=90)page=Deck.Tools;
+        if(screen is >=87 and <=90 or >=100)page=Deck.Tools;
+        if(screen>=100){
+            modList=[new(731604991,"Structures Plus (S+)",true,136052736,60998180,1,true),
+                new(1404697612,"Awesome SpyGlass!",true,8970240,3418407,1,true),
+                new(761535755,"Ultra Stacks",true,3198923,1704546,1,true),
+                new(1609138312,"Dino Storage v2",true,32768000,14316557,1,true),
+                new(895711211,"Classic Flyers",false,0,37451184,1,true)];
+            foreach(var m in modList)descriptions[m.Id]=new(m.Id,m.Title,Catalog.App,1,m.CacheBytes,[],false,true){Followers=124812};
+            currentMods=new(ModSide.Solo,p.Mods);
+            if(screen!=107)currentMods.Toggle(761535755);
+            modShelf=ModShelf.Empty.Change("The Island",p.Mods).Change("Ragnarok",currentMods.Items);
+        }
         if(screen is 98 or 99){
             lastMap=new(Worlds.All[0],"SavedArksLocal",DateTime.UtcNow.AddMinutes(-30));
             lastInventory=new([DiskPoint.From(ExampleSpace,DateTime.UtcNow) with{Build=19239750}]);
@@ -185,6 +208,23 @@ internal sealed partial class Launcher
             case 20:Browse(0,false);break;
             case 21:Graphics();break;
             case 22:ModRows(0);break;
+            case 100:ModRows(0);break;
+            case 101:ShopHome("",descriptions.Values.ToArray());break;
+            case 102:ImportMods();break;
+            case 103:ImportPreview([761535755,1609138312,895711211],BackToMods);break;
+            case 104:ModDetails(731604991);break;
+            case 105:ModSets(0);break;
+            case 106:ReviewMods();break;
+            case 107:modList=[];currentMods=new(ModSide.Solo,[]);ModRows(0);break;
+            case 108:AsaHome(DemoAsa());break;
+            case 109:AsaMapPlan(DemoAsa(),[3583650,4558490]);break;
+            case 110:AsaPacking(DemoAsa());break;
+            case 111:AsaSetup();break;
+            case 112:ConfirmAsaDownload(dummy.For(AsaInstall.Id),AsaCatalog.Pick([AsaInstall.Base]),false,Dismiss);break;
+            case 113:ConfirmAsa(DemoAsa(),AsaAction.Space);break;
+            case 114:AsaSetup(DemoAsa());break;
+            case 115:AsaMapPlan(DemoAsa(),[]);break;
+            case 116:AsaMapGoal(DemoAsa(),Dismiss);break;
             case 23:Backups();break;
             case 24:HostEdit(hostPlan);break;
             case 25:GameRows(0);break;

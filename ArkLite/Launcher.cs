@@ -75,7 +75,7 @@ internal sealed partial class Launcher : Window
         installed=active;
         var resume=libs.FirstOrDefault(x=>File.Exists(x.Recipe));
         if(initial||library==null||!libs.Contains(library))
-            library=active?.Lib??resume??libs.OrderByDescending(l=>l.Free).FirstOrDefault();
+            library=active?.Lib??resume??SteamFiles.InstallOrder(libs,l=>l.Free).FirstOrDefault();
         if(initial){
             initial=false;
             if(active?.Complete==true){
@@ -167,6 +167,8 @@ internal sealed partial class Launcher : Window
             link.T(L.S("Как это работает"),46,10,140,15,Text,600);
             link.Icon("next",183,12,18,Sub);
         }
+        var asc=photo.Hit("ARK Ascended",894,23,191,43,OpenAsa,"#E00C1A23","#855F8F9F").Face();
+        asc.Icon("game",13,11,21,Mint);asc.T("ARK Ascended",43,10,120,15,Text,650);asc.Icon("next",161,12,18,Sub);
         var change=photo.Hit(L.S("Сменить фон"),1003,205,82,37,ChangePicture,"#C40D161E","#62516A76");
         var face=change.Face();
         face.Icon("art",11,9,19,Text);

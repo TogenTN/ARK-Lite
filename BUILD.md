@@ -1,4 +1,9 @@
-# Build ARK Lite for Windows
+# ARK Lite 2.6 Beta 1 for Windows
+
+The build script now includes `suite26`, `asa26` and `scenario`. They test Workshop presets, ordered mod lists, a simulated Steam update, sparse writes above 200 GB, cancellation, resume, file integrity and guarded handover using temporary fixtures. A normal build requires no game or credentials. Local source packages contain both start guides.
+
+Optional tests from a separate scratch folder on NTFS use the locally compiled Tests.exe. `asa-read26 <Steam client path>` reads cached metadata. `asa-replay26 <Steam client path>` replays a sample from a compatible installed Ascended build to a temporary folder. It needs approximately 20 GB of scratch space. The probes `asa-trial26`, `asa-large26`, `asa-sparse26` and `asa-probe26` take the Steam library root containing Ascended. Run them only on a compatible layout with no updates in progress. The sample-based tests are intentionally separate from the standard build.
+
 
 [Launcher source](ArkLite/) · [Tests](Tests/) · [Workflow](.github/workflows/build.yml) · [Build script](scripts/build.ps1) · [Component notices](ArkLite/Notices.txt)
 
@@ -14,13 +19,13 @@ pwsh -NoProfile -File .\scripts\build.ps1
 
 The script restores NuGet packages in locked mode and runs the compression, storage history, update, backup, diagnostics, interaction and localization suites against temporary files and preview data. It then publishes a self-contained, single-file x64 Windows application, runs `ArkLite.exe --self-check` and packages the result in `artifacts/Windows-x64/`. On the disposable GitHub-hosted Windows Server machine only, the synthetic compression fixture runs on the OS volume because the separate checkout disk rejects Windows Overlay Filter requests. Local tests stay in the working tree. No filter or driver settings are changed. Intermediate output and test screenshots stay under `artifacts/work/`. A fresh run creates a separate work directory.
 
-The Windows job has read-only repository access, checks out the triggering revision and uses actions pinned to commits. It runs the same build script. The separate `beta_25` job runs only for a push to this repository’s `main` with the exact release message `Release ARK Lite 2.5 Beta 1`. It has read access to Actions and write access to releases. It checks the archive digest, revision and executable hash before publishing that exact artifact under `v2.5.0-beta.1`. This job does not check out or execute the application. Pull requests and normal builds cannot run the release job.
+The Windows job has read-only repository access, checks out the triggering revision and uses actions pinned to commits. It runs the same build script. The separate `beta_26` job runs only for a push to this repository’s `main` with the exact release message `Release ARK Lite 2.6 Beta 1`. It has read access to Actions and write access to releases. It checks the archive digest, revision and executable hash before publishing that exact artifact under `v2.6.0-beta.1`. This job does not check out or execute the application. Pull requests and normal builds cannot run the release job.
 
 Open a successful [main build](https://github.com/TogenTN/ARK-Lite/actions/workflows/build.yml?query=branch%3Amain+event%3Apush) and check that the commit matches the revision you want. Sign in to GitHub to download the **ARK-Lite-Windows-x64** artifact. The retention period is 30 days. Use a build from the project’s main branch, since a pull request can contain changes that have not been reviewed.
 
 ## Check your download
 
-Download [2.5 Beta 1](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.5.0-beta.1) without a GitHub account. Verify the ZIP against the release's `SHA256SUMS.txt`, then verify the contents with the file inside the ZIP. A checksum identifies a particular file. It cannot tell you whether software is safe to run.
+Download [2.6 Beta 1](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.6.0-beta.1) without a GitHub account. Verify the ZIP against the release's `SHA256SUMS.txt`, then verify the contents with the file inside the ZIP. A checksum identifies a particular file. It cannot tell you whether software is safe to run.
 
 In the extracted artifact folder, compare the following result with the **ArkLite.exe** hash in the workflow summary and `SHA256SUMS.txt`.
 
@@ -54,4 +59,4 @@ The build and ZIP have no PresentMon dependency. A user can request the official
 Готовая программа, исходники, инструкции и контрольные суммы появятся в `artifacts/Windows-x64/`. В GitHub Actions выбери успешный запуск для ветки `main`. Внизу страницы скачай архив из **Artifacts** и сверь SHA-256 файла `ArkLite.exe` с результатом сборки. Для скачивания артефакта нужен вход в GitHub. Сборки из запросов на слияние могут содержать непроверенные изменения.
 
 
-Архив из [релиза 2.5 Beta 1](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.5.0-beta.1) можно скачать без входа. Сверь его с контрольной суммой на странице релиза. Файл SHA256SUMS.txt внутри архива проверяет содержимое. Задача сборки Windows имеет доступ на чтение. Отдельная задача публикации этой беты проверяет архив и номер коммита. Для сборки и запуска лаунчера PresentMon не нужен. Его можно отдельно загрузить в разделе «Тест в игре».
+Архив из [релиза 2.6 Beta 1](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.6.0-beta.1) можно скачать без входа. Сверь его с контрольной суммой на странице релиза. Файл SHA256SUMS.txt внутри архива проверяет содержимое. Задача сборки Windows имеет доступ на чтение. Отдельная задача публикации этой беты проверяет архив и номер коммита. Для сборки и запуска лаунчера PresentMon не нужен. Его можно отдельно загрузить в разделе «Тест в игре».

@@ -167,12 +167,13 @@ internal static class SingleFile
         catch{file.Dispose();throw;}
     }
     internal static Packed Apply(string path,string relative,PackMode mode,bool restore,Journal journal,Claim? claim,
-        Safety limits,int cluster,CancellationToken token,byte[]? steamHash=null,bool libraryAsset=false,long? expectedSize=null)
+        Safety limits,int cluster,CancellationToken token,byte[]? steamHash=null,bool libraryAsset=false,long? expectedSize=null,AsaWrite? asa=null)
     {
         var info=new FileInfo(path);
         if(expectedSize.HasValue&&info.Length!=expectedSize.Value)throw new IOException(L.S("Файл изменился. Повтори анализ."));
-        if(!(libraryAsset?OtherGames.Eligible(relative,info.Length):PathRules.Eligible(relative,info.Length)))throw new InvalidDataException(L.S("Недопустимый файл для сжатия."));
-        if((info.Attributes&(FileAttributes.ReparsePoint|FileAttributes.Encrypted|FileAttributes.Compressed|FileAttributes.SparseFile|FileAttributes.ReadOnly))!=0)
+        if(!(asa!=null?asa.Accept(path,relative,info.Length):libraryAsset?OtherGames.Eligible(relative,info.Length):PathRules.Eligible(relative,info.Length)))throw new InvalidDataException(L.S("Недопустимый файл для сжатия."));
+        if((info.Attributes&(FileAttributes.ReparsePoint|FileAttributes.Encrypted|FileAttributes.Compressed|FileAttributes.ReadOnly))!=0
+            ||info.Attributes.HasFlag(FileAttributes.SparseFile)&&(asa==null||Storage.Allocated(path)<info.Length))
             return new(false,0,null);
         mode=SmartPack.For(mode,relative,info.Length);
         // Reading the file again during WOF and integrity verification benefits from the cache.
@@ -186,6 +187,7 @@ internal static class SingleFile
         limits.Check(path,id.Size+8L*1024*1024);
         var alg=steamHash==null?HashAlgorithmName.SHA256:HashAlgorithmName.SHA1;
         var digest=steamHash??Hashing.Hash(file,alg,token);
+        asa?.Validate(file,id,restore,token);
         token.ThrowIfCancellationRequested();
         if(restore) {
             Storage.Restore(file.SafeFileHandle);
@@ -211,6 +213,7 @@ internal static class SingleFile
         if(restore && actual!=null)throw new IOException(L.S("Windows не сняла сжатие."));
         if(reverted&&!libraryAsset&&actual==null)journal.NoSavings(relative,Storage.Identify(file.SafeFileHandle),mode);
         else if(restore||actual==null)journal.Set(relative,id,null);
+        else if(asa!=null)journal.Set(relative,Storage.Identify(file.SafeFileHandle),actual);
         return new(actual!=old,before-after,actual);
     }
 }

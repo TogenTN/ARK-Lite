@@ -1,12 +1,14 @@
 using Microsoft.Win32;
 using SteamKit2;
 namespace ArkLite;
-internal record Library(string Root)
+internal record Library(string Root,uint AppId=Catalog.App)
 {
+    internal bool IsAsa=>AppId switch{AsaInstall.Id=>true,Catalog.App=>false,_=>throw new ArgumentOutOfRangeException(nameof(AppId))};
+    internal Library For(uint id)=>this with{AppId=id};
     internal string Apps=>Path.Combine(Root,"steamapps");
-    internal string Acf=>Path.Combine(Apps,Catalog.Acf);
-    internal string Game=>Path.Combine(Apps,"common","ARK");
-    internal string Work=>Path.Combine(Apps,"ArkLite-346110");
+    internal string Acf=>Path.Combine(Apps,IsAsa?AsaInstall.ManifestFile:Catalog.Acf);
+    internal string Game=>Path.Combine(Apps,"common",IsAsa?AsaInstall.Folder:"ARK");
+    internal string Work=>Path.Combine(Apps,IsAsa?"ArkLite-2399830":"ArkLite-346110");
     internal string Stage=>Path.Combine(Work,"payload");
     internal string Parts=>Path.Combine(Work,"partial");
     internal string Recipe=>Path.Combine(Work,"transfer.json");
@@ -14,7 +16,7 @@ internal record Library(string Root)
     internal long Free {get{try{return Storage.Free(Root);}catch{return 0;}}}
     internal string Short => Path.GetPathRoot(Root)!.TrimEnd('\\');
     internal string Signature=>L.F($"{Short}    ·    {Catalog.GiB(Free)} свободно");
-    internal bool IsTransferring => new[]{Path.Combine(Apps,"downloading","346110"),Path.Combine(Apps,"temp","346110")}
+    internal bool IsTransferring => IsAsa?AsaInstall.HasTransfer(this):new[]{Path.Combine(Apps,"downloading","346110"),Path.Combine(Apps,"temp","346110")}
         .Any(p=>Directory.Exists(p) && Directory.EnumerateFileSystemEntries(p).Any());
     internal void ReadyForNew(bool allowStaged=false)
     {
@@ -99,6 +101,9 @@ internal static class SteamFiles
         }
         return result;
     }
+    // Prefer secondary drives. A single-drive PC must still be able to select its Steam library.
+    internal static Library[] InstallOrder(IEnumerable<Library> libraries,Func<Library,long> available)=>
+        libraries.OrderBy(l=>l.Short.Equals("C:",StringComparison.OrdinalIgnoreCase)).ThenByDescending(available).ToArray();
     internal static bool Running(string name)
     {
         Process[] procs=Process.GetProcessesByName(name);
@@ -114,8 +119,8 @@ internal static class SteamFiles
     }
     internal static void EnsureFresh(Library selected)
     {
-        if(GameActive()||Running("steam"))throw new IOException(L.S("Для установки по частям выйди из настольного Steam через меню Steam → Выход и закрой ARK. Повтори попытку."));
-        var libs=Libraries(Root());
+        if((selected.IsAsa?AsaInstall.Active():GameActive())||Running("steam"))throw new IOException(L.S("Для установки по частям выйди из настольного Steam через меню Steam → Выход и закрой ARK. Повтори попытку."));
+        var libs=Libraries(Root()).Select(l=>l.For(selected.AppId)).ToList();
         if(!libs.Contains(selected))throw new IOException(L.S("Steam больше не видит эту библиотеку."));
         if(libs.Any(l=>File.Exists(l.Acf)||l.IsTransferring))throw new IOException(L.S("Steam уже устанавливает ARK или игра найдена. Продолжи через обычный Steam."));
         selected.ReadyForNew();

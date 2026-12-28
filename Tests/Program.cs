@@ -14,10 +14,28 @@ internal static partial class Program {
                 var item=GitHubFiles.Latest(CancellationToken.None).GetAwaiter().GetResult()??throw new InvalidDataException("No matching GitHub package");
                 Console.WriteLine($"{item.Number.Tag} {item.Zip.Hash} {item.Zip.Size}");return 0;
             }
+            if(args.FirstOrDefault()=="asa-public26"){PublicAsa26().GetAwaiter().GetResult();return 0;}
+            if(args.Length==2&&args[0]=="asa-sparse26"){AsaProbe26(root,args[1]).GetAwaiter().GetResult();return 0;}
+            if(args.Length==2&&args[0]=="asa-probe26"){StreamProbe26(root,args[1]);return 0;}
+            if(args.Length==2&&args[0]=="asa-replay26"){Replay26(root,args[1]).GetAwaiter().GetResult();return 0;}
+            if(args.Length==2&&args[0]=="asa-read26"){ReadAsa26(args[1]);return 0;}
+            if(args.Length==2&&args[0]=="asa-large26"){Large26(root,args[1]);return 0;}
+            if(args.Length==2&&args[0]=="asa-trial26"){Trial26(root,args[1]);return 0;}
+            if(args.FirstOrDefault()=="suite26"){Check26(root);return 0;}
+            if(args.FirstOrDefault()=="asa26"){SuiteAsa26(root).GetAwaiter().GetResult();return 0;}
             if(args.FirstOrDefault()=="suite25"){Check25(root);return 0;}
             if(args.FirstOrDefault()=="suite24"){Check24(root);return 0;}
             if(args.FirstOrDefault()=="suite23"){PlanChecks23(root).GetAwaiter().GetResult();return 0;}
             if(args.FirstOrDefault()=="speed23"){Speed23(root,args).GetAwaiter().GetResult();return 0;}
+            if(args.FirstOrDefault()=="find26"){
+                foreach(string words in new[]{"Structures Plus",""}){
+                    var items=SteamSession.SearchWorkshop(words,1,CancellationToken.None).GetAwaiter().GetResult();
+                    Console.WriteLine("Search "+words+" results="+items.Length);
+                    foreach(var mod in items.Take(3))Console.WriteLine(mod.Id+" "+mod.Title+" "+mod.Size+" / "+mod.Followers);
+                    Assert(items.Length>0&&items.All(m=>m.Acceptable),"public Workshop search");
+                }
+                return 0;
+            }
             if(args.FirstOrDefault()=="modmeta"){
                 var info=SteamSession.DescribeModsAsync([731604991UL],CancellationToken.None).GetAwaiter().GetResult();
                 Assert(info.TryGetValue(731604991UL,out var mod)&&mod.Found&&mod.App==346110&&mod.Title.Length>0,"public workshop");

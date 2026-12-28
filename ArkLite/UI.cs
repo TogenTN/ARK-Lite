@@ -63,6 +63,9 @@ internal static class Ui
     internal static void Icon(this Canvas c,string name,double x,double y,double sz=20,string color=Text,double stroke=1.75)
     {
         string data=name switch{
+            "up"=>"M5 15L12 8 19 15",
+            "search"=>"M18 10A7 7 0 1 1 4 10A7 7 0 1 1 18 10 M16 15L22 21",
+            "undo"=>"M9 4L3 10 9 16 M4 10H14Q21 10 21 17V20",
             "globe"=>"M2 12A10 10 0 1 0 22 12A10 10 0 1 0 2 12 M2 12H22 M12 2C5.8 7 5.8 17 12 22C18.2 17 18.2 7 12 2Z",
             "people"=>"M8 4A4 4 0 1 1 7.99 4 M1 21V19Q1 15 8 15T15 19V21 M15 4A4 4 0 0 1 15 12 M17 15Q23 15 23 20",
             "rack"=>"M3 4H21V10H3Z M3 14H21V20H3Z M6 7H7 M10 7H11 M6 17H7 M10 17H11",

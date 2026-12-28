@@ -28,8 +28,8 @@ internal sealed partial class Launcher
         Modes(c,36,533,cfg);
         c.Rule(36,667,644);
         c.T(L.S("Способ загрузки"),36,690,264,20,Text,650);
-        Switch(c,318,684,362,L.S("Через Steam"),L.S("По частям"),staged,b=>{staged=b;Draw();});
-        c.Para(staged?L.S("Экспериментальная загрузка игры и DLC. Подтверди вход по QR-коду в Steam Guard."):L.S("Steam установит игру целиком. Затем ARK Lite сожмёт её файлы."),37,742,646,45,14.5);
+        Switch(c,318,684,362,L.S("Через Steam"),L.S("Сразу сжимать"),staged,b=>{staged=b;Draw();});
+        c.Para(staged?L.S("Каждый готовый файл проверяется и по возможности сжимается. Вход по QR-коду Steam Guard."):L.S("Steam установит игру целиком. Затем ARK Lite сожмёт её файлы."),37,742,646,45,14.5);
         Summary(cfg);
     }
     void Switch(Canvas c,double x,double y,double w,string first,string second,bool selected,Action<bool> set)
@@ -126,7 +126,7 @@ internal sealed partial class Launcher
         choose.Icon("disk",14,13,21,Sub);
         choose.T(library==null?L.S("Добавить диск"):L.F($"{library.Short}    ·    {Catalog.GiB(free)} свободно"),46,13,239,15,Text,500);
         choose.Icon("expand",287,13,21,Sub);
-        string label=client==null?L.S("Установить Steam"):staged?resume?L.S("Продолжить загрузку"):L.S("Загрузить по частям"):
+        string label=client==null?L.S("Установить Steam"):staged?resume?L.S("Продолжить загрузку"):L.S("Скачивать и сразу сжимать"):
             installed!=null?L.S("Настроить в Steam"):L.S("Установить через Steam");
         r.Action(label,24,354,322,52,StartChoice,staged?"qr":"download",true,fs:16);
         string caption=client==null?L.S("Нужен клиент Steam для Windows"):installed!=null&&staged?L.S("Только для новой установки"):

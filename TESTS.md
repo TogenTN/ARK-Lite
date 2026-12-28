@@ -44,6 +44,12 @@ For example, if a scene normally runs at 60 FPS, roughly 60 FPS is a reasonable 
 
 For a matched test, use one local save, the same build, mods, resolution, graphics settings and frame cap. Restart the game between runs. Keep cold and warm runs separate. Time from confirming **The Island** to the first controllable frame. Record FPS for the next 60 seconds on the same route. Compare the median of at least three runs per state. Include your drive, CPU and GPU. There is no need to expand your only working copy just to provide data.
 
+## 2.4 Beta 2 checks
+
+The UI tests open **About and licenses** from Help in English, Russian, Ukrainian, Spanish and Chinese. They check the title and Updates against the running build, check the header badge and confirm that a simulated newer release enables the install button.
+
+The updater tests read sample GitHub feeds in both orders. They check that Beta 1 can find Beta 2 under its own tag and that Beta 2 does not offer itself. The Windows build also runs the compression, package and layout tests before release.
+
 ## 2.4 Beta 1 checks
 
 The 2.4 read-only scan reproduced the totals above. Files grouped by base game, maps, mods and saves added up to exactly 241,997,144,064 bytes. Classification uses paths, so common assets count toward the base game and the sizes are different from Steam depot downloads.

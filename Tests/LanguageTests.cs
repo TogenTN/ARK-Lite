@@ -49,6 +49,18 @@ internal static partial class Program
                 }
                 if(i>=72||i is 0 or 34 or 35 or 27 or 37 or 42 or 36 or 52 or 53 or 54 or 57 or 61 or 66 or 67 or 70 or 71||i==33&&lang.Id=="uk"||i==14&&lang.Id=="en"||i==15&&lang.Id=="es")
                     Snap(ui.Page,(int)Ui.W,(int)Ui.H,"view-"+lang.Id+i+".png");
+                if(i==5){
+                    var about=Children<Button>(ui.Page).Single(b=>b.IsEnabled&&(string)b.Tag==L.S("О программе и лицензии"));
+                    about.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Layout();
+                    Assert(Children<TextBlock>(ui.Page).Any(t=>t.Text.Contains(ReleaseNumber.Current.Tag)),"actual version in About "+lang.Id);
+                    Snap(ui.Page,(int)Ui.W,(int)Ui.H,"view-"+lang.Id+"-about.png");
+                }
+                if(i==34)Assert(Children<TextBlock>(ui.Page).Any(t=>t.Text==ReleaseNumber.Current.Badge),"version badge "+lang.Id);
+                if(i==83){
+                    Assert(Children<TextBlock>(ui.Page).Any(t=>t.Text.Contains(ReleaseNumber.Current.Tag)),"update version "+lang.Id);
+                    Assert(Children<Button>(ui.Page).Any(b=>b.IsEnabled&&(string)b.Tag==L.S("Установить рядом")),"newer release offered "+lang.Id);
+                }
                 screens++;
             }
         }

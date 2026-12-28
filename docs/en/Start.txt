@@ -1,4 +1,4 @@
-ARK Lite 2.4 Beta 1  |  ARK: Survival Evolved on Steam
+ARK Lite 2.4 Beta 2  |  ARK: Survival Evolved on Steam
 Windows 10 or 11 x64  |  Local NTFS drive
 
 Extract the entire ZIP to a new folder outside ARK. Open ArkLite.exe.
@@ -45,6 +45,8 @@ for another 30 seconds. Only compare similar runs. A dash means no sample.
 Save a PNG card if you want to share. Nothing is uploaded automatically.
 
 Updates
+Press F1 and open About and licenses to check the build. This release shows
+v2.4.0-beta.2 in About and 2.4 β2 next to the logo.
 Settings > ARK Lite updates checks public GitHub releases, including betas.
 You can turn the startup check off. Confirm and choose a new location to
 install side by side. Close the old launcher before starting the new one.

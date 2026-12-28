@@ -20,6 +20,16 @@ internal static partial class Program
         string Feed(string url,string hash,bool draft=false)=>JsonSerializer.Serialize(new[]{
             new{tag_name=beta.Tag,draft,assets=new[]{new{state="uploaded",name=beta.Asset,size=123,digest=hash,browser_download_url=url}}}});
         Assert(LiteRelease.Find(Feed(link,digest))?.Number==beta,"GitHub release metadata");
+        var next=new ReleaseNumber(2,4,0,2);
+        Assert(next.Badge=="2.4 β2"&&next.Tag=="v2.4.0-beta.2"&&new ReleaseNumber(2,4,1,0).Badge=="2.4.1","labels follow the build");
+        Assert(next.Asset==beta.Asset&&LiteRelease.Address(next)!=link,"previous launcher can find the new ZIP by tag");
+        var older=Feed(link,digest)[1..^1];
+        var newer=older.Replace(beta.Tag,next.Tag);
+        foreach(var releases in new[]{newer+","+older,older+","+newer}){
+            var found=LiteRelease.Find("["+releases+"]");
+            Assert(found?.Number==next&&found.Number.CompareTo(beta)>0&&found.Number.CompareTo(next)==0&&
+                found.Zip.Url==LiteRelease.Address(next),"Beta 1 sees Beta 2 exactly once regardless of feed order");
+        }
         Assert(LiteRelease.Find(Feed(link,digest,true))==null&&LiteRelease.Find(Feed(link,""))==null,"draft or unverifiable");
         foreach(string bad in new[]{link.Replace("https","http"),link+"?other",link.Replace("TogenTN","other"),link.Replace("github.com","github.com.invalid")})
             Assert(LiteRelease.Find(Feed(bad,digest))==null,"reject noncanonical file link");

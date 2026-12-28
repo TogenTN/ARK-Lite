@@ -4,7 +4,7 @@
 
 **Compress ARK: Survival Evolved on Steam, check your disk space and host a local dedicated server for friends.** ARK Lite is an independent Windows launcher. After compression, close it and play from Steam as usual.
 
-[**Download ARK Lite 2.4 Beta 1 for Windows x64**][download] · [Release notes][release] · [Checksums][sums] · [Source](ArkLite/) · [Build instructions](BUILD.md)
+[**Download ARK Lite 2.4 Beta 2 for Windows x64**][download] · [Release notes][release] · [Checksums][sums] · [Source](ArkLite/) · [Build instructions](BUILD.md)
 
 Windows 10 or 11 x64 · Local NTFS drive · Steam license for Survival Evolved
 
@@ -31,7 +31,7 @@ Saves, settings and executables are excluded from compression. Keep a separate b
 
 **Installing for the first time?** Choose **Via Steam** and select the branch and maps you own. The experimental QR installation still needs a full end-to-end test. The download includes no game files or DLC. ARK: Survival Ascended is unsupported.
 
-[English quick start](docs/en/Start.txt) · [Русская инструкция](docs/ru/Start.txt) · [Previous release](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.3.0-beta.1)
+[English quick start](docs/en/Start.txt) · [Русская инструкция](docs/ru/Start.txt) · [Previous release](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.4.0-beta.1)
 
 <details>
 <summary><strong>Choose a compression mode and resume later</strong></summary>
@@ -92,6 +92,10 @@ The two-client test ran on one PC. A real connection between two PCs through Rad
 
 ## Updates and build verification
 
+**Using 2.4 Beta 1?** Choose **Settings → ARK Lite updates → Check now → Install side by side**. Choose a folder, close the old launcher and run the new ARK Lite. If you use a shortcut, point it at the new copy. You can keep your existing game and compression.
+
+Beta 2 fixes the old 2.3 label in Help. Press **F1 → About and licenses** to see v2.4.0-beta.2. The header and exported benchmark card show **2.4 β2**.
+
 **Coming from 2.3?** Download the [2.4 ZIP][download] manually and extract it into a new folder. Starting with 2.4, the launcher checks public GitHub releases, including betas, at startup. Disable this in **Settings → ARK Lite updates**. An update needs your confirmation and a destination. It checks GitHub’s SHA-256 digest and the files inside the archive. Close the old launcher before opening the new one. Your previous copy stays in place.
 
 Browse the [C# launcher](ArkLite/), [tests](Tests/), [third-party notices](ArkLite/Notices.txt) and [GitHub Actions workflow](.github/workflows/build.yml). A push to `main` runs tests and builds a self-contained `ArkLite.exe` on a GitHub-hosted Windows runner. [Follow the steps to build locally](BUILD.md).
@@ -108,8 +112,8 @@ Get-FileHash -LiteralPath '.\ARK-Lite-2.4-Windows-x64.zip' -Algorithm SHA256
 
 ARK Lite is an independent project. It is not affiliated with Valve, Studio Wildcard or the SteamKit developers.
 
-[download]: https://github.com/TogenTN/ARK-Lite/releases/download/v2.4.0-beta.1/ARK-Lite-2.4-Windows-x64.zip
-[release]: https://github.com/TogenTN/ARK-Lite/releases/tag/v2.4.0-beta.1
-[sums]: https://github.com/TogenTN/ARK-Lite/releases/download/v2.4.0-beta.1/SHA256SUMS.txt
+[download]: https://github.com/TogenTN/ARK-Lite/releases/download/v2.4.0-beta.2/ARK-Lite-2.4-Windows-x64.zip
+[release]: https://github.com/TogenTN/ARK-Lite/releases/tag/v2.4.0-beta.2
+[sums]: https://github.com/TogenTN/ARK-Lite/releases/download/v2.4.0-beta.2/SHA256SUMS.txt
 [bug]: https://github.com/TogenTN/ARK-Lite/issues/new?title=%5B2.4%5D%20Bug%20%E2%80%94%20&body=%23%23%23%20What%20happened%3F%0A%0A%23%23%23%20What%20did%20you%20expect%3F%0A%0A%23%23%23%20Steps%20to%20reproduce%0A1.%20%0A%0A%23%23%23%20Setup%0AWindows%20version%2C%20drive%20type%2C%20ARK%20branch%2C%20launcher%20version%20and%20compression%20mode%0A%0A%23%23%23%20Error%20message%0ARemove%20names%2C%20paths%2C%20IP%20addresses%2C%20QR%20codes%2C%20passwords%2C%20tokens%20and%20invite%20codes.%20Do%20not%20attach%20complete%20logs%20or%20config%20files.
 [results]: https://github.com/TogenTN/ARK-Lite/issues/new?title=%5B2.4%5D%20Compression%20results%20%E2%80%94%20&body=%23%23%23%20Setup%0A-%20Windows%20and%20drive%20type%20%28HDD%2C%20SATA%20SSD%20or%20NVMe%29%0A-%20ARK%20branch%2C%20maps%20and%20mods%0A-%20Compression%20mode%20and%20threshold%0A-%20Was%20any%20content%20already%20compressed%3F%0A%0A%23%23%23%20Result%0A-%20Size%20on%20disk%20before%20and%20after%2C%20with%20units%0A-%20Elapsed%20time%2C%20excluding%20pauses%0A-%20Did%20ARK%20start%20from%20Steam%20with%20ARK%20Lite%20closed%3F%0A-%20Did%20the%20same%20save%20load%3F%20Did%20a%20Steam%20update%20change%20anything%3F%0A%0APlease%20omit%20names%2C%20paths%2C%20network%20details%2C%20QR%20codes%2C%20passwords%20and%20raw%20logs.

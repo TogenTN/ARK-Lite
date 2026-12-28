@@ -27,9 +27,9 @@ internal static class BenchmarkCard
         var c=new Canvas{Width=1000,Height=710,Background=B(Bg)};
         c.Scene(Worlds.Index(Worlds.Get(after.Map).Depot),0,0,1000,215,0);
         c.Box(0,0,1000,215,"Transparent",0).Background=new LinearGradientBrush(B("#66101B28").Color,B("#F60D131B").Color,90);
-        c.Box(40,31,210,45,Ink,8);
+        c.Box(40,31,254,45,Ink,8);
         c.T("ARK LITE",55,35,125,24,Mint,800,face:Heavy);
-        c.T("2.4",192,40,48,19,Text,700);
+        c.T(ReleaseNumber.Current.Badge,186,40,96,19,Text,700,TextAlignment.Center);
         c.T(example?L.S("Пример данных"):after.When.ToLocalTime().ToString("d",L.Culture),460,39,494,19,Text,650,TextAlignment.Right);
         c.T(L.S("Тест в игре"),40,91,464,39,Text,700);
         c.T(Difference(pair),501,94,450,34,before.Disk>=after.Disk?Mint:Gold,650,TextAlignment.Right);

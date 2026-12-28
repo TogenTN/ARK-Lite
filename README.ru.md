@@ -4,7 +4,7 @@
 
 **Освободи место на диске, проверь размер ARK: Survival Evolved и запусти локальный выделенный сервер для друзей.** После сжатия можно закрыть лаунчер и играть через Steam как обычно.
 
-[**Скачать ARK Lite 2.4 Beta 1 для Windows x64**][download] · [Описание релиза][release] · [Контрольные суммы][sums] · [Исходники](ArkLite/) · [Сборка](BUILD.md)
+[**Скачать ARK Lite 2.4 Beta 2 для Windows x64**][download] · [Описание релиза][release] · [Контрольные суммы][sums] · [Исходники](ArkLite/) · [Сборка](BUILD.md)
 
 Windows 10/11 x64 · Локальный диск NTFS · Лицензия ARK: Survival Evolved в Steam
 
@@ -31,7 +31,7 @@ Windows 10/11 x64 · Локальный диск NTFS · Лицензия ARK: S
 
 **Первая установка?** Выбери **Через Steam**, нужную версию и карты. Полный цикл установки по QR ещё проверяем. Файлов игры и DLC в архиве нет. ARK: Survival Ascended не поддерживается.
 
-[Краткая инструкция](docs/ru/Start.txt) · [English quick start](docs/en/Start.txt) · [Предыдущая версия](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.3.0-beta.1)
+[Краткая инструкция](docs/ru/Start.txt) · [English quick start](docs/en/Start.txt) · [Предыдущая версия](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.4.0-beta.1)
 
 <details>
 <summary><strong>Как выбрать режим сжатия и продолжить после остановки</strong></summary>
@@ -92,6 +92,10 @@ Windows 10/11 x64 · Локальный диск NTFS · Лицензия ARK: S
 
 ## Обновления и проверка сборки
 
+**У тебя 2.4 Beta 1?** Выбери **Настройки → Обновления ARK Lite → Проверить → Установить рядом**. Укажи папку, закрой старый лаунчер и запусти новый. Если пользуешься ярлыком, укажи в нём путь к новой копии. Заново устанавливать или сжимать игру не нужно.
+
+В Beta 2 исправили старую надпись «2.3» в справке. Нажми **F1 → О программе и лицензии**, чтобы увидеть v2.4.0-beta.2. Рядом с логотипом и на карточке замеров видно **2.4 β2**.
+
 **У тебя 2.3?** Скачай [ZIP версии 2.4][download] вручную и распакуй в отдельную папку. Начиная с 2.4 лаунчер при запуске проверяет публичные релизы GitHub, включая беты. Проверку можно отключить в **Настройки → Обновления ARK Lite**. Загрузка начинается после подтверждения и выбора папки. Лаунчер сверяет SHA-256 с GitHub и проверяет файлы внутри архива. Закрой старую версию перед запуском новой. Предыдущая копия останется на диске.
 
 Открой [исходники лаунчера](ArkLite/), [тесты](Tests/), [лицензии компонентов](ArkLite/Notices.txt) или [сценарий GitHub Actions](.github/workflows/build.yml). При каждом обновлении `main` GitHub запускает тесты и собирает автономный `ArkLite.exe` на Windows. [Инструкция по сборке на своём ПК](BUILD.md).
@@ -108,8 +112,8 @@ Get-FileHash -LiteralPath '.\ARK-Lite-2.4-Windows-x64.zip' -Algorithm SHA256
 
 ARK Lite — независимый проект для владельцев ARK в Steam. Он не связан с Valve, Studio Wildcard или разработчиками SteamKit.
 
-[download]: https://github.com/TogenTN/ARK-Lite/releases/download/v2.4.0-beta.1/ARK-Lite-2.4-Windows-x64.zip
-[release]: https://github.com/TogenTN/ARK-Lite/releases/tag/v2.4.0-beta.1
-[sums]: https://github.com/TogenTN/ARK-Lite/releases/download/v2.4.0-beta.1/SHA256SUMS.txt
+[download]: https://github.com/TogenTN/ARK-Lite/releases/download/v2.4.0-beta.2/ARK-Lite-2.4-Windows-x64.zip
+[release]: https://github.com/TogenTN/ARK-Lite/releases/tag/v2.4.0-beta.2
+[sums]: https://github.com/TogenTN/ARK-Lite/releases/download/v2.4.0-beta.2/SHA256SUMS.txt
 [bug]: https://github.com/TogenTN/ARK-Lite/issues/new?title=%5B2.4%5D%20&body=%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%BE%D1%88%D0%BB%D0%BE%20%D0%B8%20%D0%BA%D0%B0%D0%BA%20%D0%BF%D0%BE%D0%B2%D1%82%D0%BE%D1%80%D0%B8%D1%82%D1%8C%3F%0A%0A%D0%A7%D1%82%D0%BE%20%D0%BE%D0%B6%D0%B8%D0%B4%D0%B0%D0%BB%D0%BE%D1%81%D1%8C%3F%0A%0AWindows%2010%2F11%2C%20%D1%82%D0%B8%D0%BF%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B0%2C%20%D1%80%D0%B5%D0%B6%D0%B8%D0%BC%20%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F%20%D0%B8%20%D0%B2%D0%B5%D1%82%D0%BA%D0%B0%20%D0%B8%D0%B3%D1%80%D1%8B%0A%0A%D0%A1%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BE%D0%B1%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B5%20%D0%B1%D0%B5%D0%B7%20%D0%BB%D0%B8%D1%87%D0%BD%D1%8B%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%0A%0A%D0%9D%D0%B5%20%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D0%B0%D0%B4%D1%8B%D0%B2%D0%B0%D0%B9%20%D0%BF%D0%B0%D1%80%D0%BE%D0%BB%D0%B8%2C%20QR-%D0%BA%D0%BE%D0%B4%D1%8B%2C%20%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%B0%2C%20%D0%BA%D0%BE%D0%B4%D1%8B%20%D0%B4%D1%80%D1%83%D0%B7%D0%B5%D0%B9%2C%20%D0%BA%D0%BE%D0%BD%D1%84%D0%B8%D0%B3%D0%B8%20%D0%B8%D0%BB%D0%B8%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B5%20%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D1%8B.
 [results]: https://github.com/TogenTN/ARK-Lite/issues/new?title=%5B2.4%5D%20%D0%97%D0%B0%D0%BC%D0%B5%D1%80%20%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F%20%E2%80%94%20&body=Windows%20%D0%B8%20%D1%82%D0%B8%D0%BF%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B0%20%28HDD%2C%20SATA%20SSD%2C%20NVMe%29%0A%0A%D0%92%D0%B5%D1%82%D0%BA%D0%B0%20ARK%2C%20%D0%BA%D0%B0%D1%80%D1%82%D1%8B%20%D0%B8%20%D1%80%D0%B5%D0%B6%D0%B8%D0%BC%20%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F%0A%0A%D0%A0%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20%D0%BD%D0%B0%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B5%20%D0%B4%D0%BE%20%D0%B8%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%2C%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%20%D0%BF%D1%80%D0%BE%D1%85%D0%BE%D0%B4%D0%B0%0A%0A%D0%A7%D1%82%D0%BE%20%D0%B1%D1%8B%D0%BB%D0%BE%20%D1%81%D0%B6%D0%B0%D1%82%D0%BE%20%D1%80%D0%B0%D0%BD%D1%8C%D1%88%D0%B5%3F%0A%0A%D0%9F%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D0%BB%D0%BE%D1%81%D1%8C%20%D0%BB%D0%B8%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%B8%D0%B3%D1%80%D1%83%20%D0%B8%D0%B7%20Steam%3F%0A%0A%D0%A3%D0%B1%D0%B5%D1%80%D0%B8%20%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%B0%2C%20%D0%B8%D0%BC%D0%B5%D0%BD%D0%B0%20%D0%B8%20%D0%BF%D1%83%D1%82%D0%B8%20%D0%BA%20%D1%84%D0%B0%D0%B9%D0%BB%D0%B0%D0%BC%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%BE%D0%B9.

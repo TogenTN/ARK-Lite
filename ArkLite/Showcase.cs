@@ -123,7 +123,11 @@ internal sealed partial class Launcher
         }
         if(screen is >=75 and <=76){page=Deck.Host;previewServer=screen==75;}
         if(screen is >=77 and <=82)page=Deck.Tools;
-        if(screen==83){var v=new ReleaseNumber(2,4,0,2);newest=new(v,new(LiteRelease.Address(v),86000000,new string('0',64)));}
+        if(screen==83){
+            var build=ReleaseNumber.Current;
+            var v=build.Beta==0?build with{Patch=build.Patch+1}:build with{Beta=build.Beta+1};
+            newest=new(v,new(LiteRelease.Address(v),86000000,new string('0',64)));
+        }
         Draw();
         switch(screen){
             case 72:Lobby();break;

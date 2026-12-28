@@ -8,6 +8,9 @@ internal sealed record ReleaseNumber(int Major,int Minor,int Patch,int Beta):ICo
     static readonly Regex Tags=new(@"\Av(0|[1-9][0-9]{0,3})\.(0|[1-9][0-9]{0,3})\.(0|[1-9][0-9]{0,3})(?:-beta\.([1-9][0-9]{0,3}))?\z",RegexOptions.CultureInvariant);
     internal string Label=>FormattableString.Invariant($"{Major}.{Minor}.{Patch}")+(Beta==0?"":"-beta."+Beta.ToString(CultureInfo.InvariantCulture));
     internal string Tag=>"v"+Label;
+    internal string Badge=>FormattableString.Invariant($"{Major}.{Minor}")+
+        (Patch==0?"":"."+Patch.ToString(CultureInfo.InvariantCulture))+
+        (Beta==0?"":" β"+Beta.ToString(CultureInfo.InvariantCulture));
     internal string Asset=>"ARK-Lite-"+(Patch==0?FormattableString.Invariant($"{Major}.{Minor}"):FormattableString.Invariant($"{Major}.{Minor}.{Patch}"))+"-Windows-x64.zip";
     internal static ReleaseNumber? Parse(string tag)
     {

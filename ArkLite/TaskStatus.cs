@@ -53,7 +53,8 @@ internal sealed partial class Launcher
         }
         slot.Logo(24,14,29);
         slot.T("ARK",62,14,46,19,Text,800);slot.T("LITE",106,14,56,19,Mint,800);
-        slot.Box(160,18,46,22,"#1A2731",6);slot.T("2.4 β",160,20,46,12,Sub,650,TextAlignment.Center);
+        slot.Box(158,18,52,22,"#1A2731",6);
+        slot.T(ReleaseNumber.Current.Badge,158,20,52,12,Sub,650,TextAlignment.Center).ToolTip=ReleaseNumber.Current.Tag;
     }
     void UpdateChip()
     {

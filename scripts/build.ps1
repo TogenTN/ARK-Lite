@@ -36,7 +36,17 @@ try {
     Push-Location -LiteralPath $work
     try {
         # These suites only use synthetic files and preview data.
-        foreach ($suite in @('suite23','ui','lang')) { Invoke-Checked $test @($suite) }
+        # On the disposable Windows Server runner, the WOF filter is available
+        # on the OS volume. Its separate checkout volume rejects WOF (0x80070001).
+        # Generate only the synthetic compression fixture there. Never change a driver.
+        $fixtureRoot = $work
+        if ($env:GITHUB_ACTIONS -eq 'true' -and $env:RUNNER_ENVIRONMENT -eq 'github-hosted') {
+            $fixtureRoot = Join-Path $env:LOCALAPPDATA ('Temp/ArkLite-WOF-' + [guid]::NewGuid().ToString('N'))
+            [void][IO.Directory]::CreateDirectory($fixtureRoot)
+        }
+        Push-Location -LiteralPath $fixtureRoot
+        try { Invoke-Checked $test @('suite23') } finally { Pop-Location }
+        foreach ($suite in @('ui','lang')) { Invoke-Checked $test @($suite) }
         if ((Get-Item -LiteralPath 'locale-issues.txt').Length -gt 0) {
             Get-Content 'locale-issues.txt' -TotalCount 15
             throw 'Review the layout warnings.'

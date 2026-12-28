@@ -1,8 +1,56 @@
-# ARK Lite 2.3 Beta 1 · Test report
+# ARK Lite · Test report
 
 [Back to ARK Lite](README.md) · **English** · [Русский](TESTS.ru.md)
 
-**What the tests show.** Express skipped smaller files and used less time in the median run at the 2 MiB threshold on both test drives. Full compression was faster on the NVMe drive and slower on the SATA SSD in these runs. We have not measured a complete real ARK installation with 2.3.
+## One real installation
+
+**226.38 GB saved.** Two read-only checks on 28 December 2026 agreed to the byte. This was ARK: Survival Evolved 358.25, the `preaquatica` branch, Steam build `19239750`, on Windows x64 and NTFS with 4,096-byte clusters. The game was already compressed. The uncompressed side is calculated from the same files. We did not decompress a live installation or take a separate measurement before compression.
+
+| Scope | Estimated uncompressed | Current size | Space saved |
+| --- | ---: | ---: | ---: |
+| Steam game files | 465.41 GB | 239.03 GB | 226.38 GB (48.64%) |
+| Entire ARK folder | 468.37 GB | 242.00 GB | 226.38 GB (48.33%) |
+
+The launcher rounds 48.64% to 49% in a whole-percent display. In binary units the Steam figures are 433.44 GiB and 222.61 GiB. That is where the rough “430 to 220” comparison comes from. The folder also includes saves, mods and other local files. Space savings depend on your content and compression settings.
+
+![Whole-folder size report from the launcher, using the measured example](docs/en/size.png)
+
+<details>
+<summary><strong>How to check the numbers</strong></summary>
+
+- Steam reports 465,405,461,158 bytes. ARK Lite scanned 80,354 eligible files, skipped none for access errors and calculated 226,377,715,712 bytes saved. Subtracting this from the Steam size gives 239,027,745,446 bytes. The Steam manifest alone does not track Windows compression.
+- The independent [folder inventory](scripts/Measure-Ark.ps1) counted 130,040 files, zero errors and zero skipped links. The files contain 468,132,638,206 logical bytes. Rounding each file to a cluster gives 468,374,859,776 bytes before compression. The measured allocation is 241,997,144,064 bytes after compression. Both calculations give exactly 226,377,715,712 bytes saved.
+- The [folder measurement](ArkLite/SpaceReport.cs) uses Windows [GetCompressedFileSizeW](https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-getcompressedfilesizew) and rounds by cluster. It counts paths, skips reparse points, and does not measure filesystem metadata, alternate streams or other folders. Sparse files or multiple hard links can affect the result.
+- In ARK Lite 2.3.1, choose **My game → Measure folder**. Alternatively, close ARK, wait for Steam to finish updates, and run this in PowerShell 7 from the source folder with your own ARK path.
+
+```powershell
+.\scripts\Measure-Ark.ps1 -GamePath 'D:\SteamLibrary\steamapps\common\ARK'
+```
+
+Use the same folder and units for both readings. Compressing a game changes its allocation on disk. Its normal file lengths remain the same.
+
+</details>
+
+## FPS and map loading
+
+**No paired gameplay measurements are available yet.** These are expectations for planning. The storage result above does not predict an FPS increase or a percentage reduction in loading time.
+
+| Metric | Before compression | After compression |
+| --- | --- | --- |
+| Average FPS in a loaded scene | No recording | Expect roughly similar FPS if the GPU is the limit. CPU load and asset streaming may change frame times. |
+| Time to load The Island | No recording | Allow the usual loading time. A smaller read can help on a slow drive, while decompression costs CPU time. |
+
+For example, if a scene normally runs at 60 FPS, roughly 60 FPS is a reasonable starting assumption under the same GPU limit. This example is illustrative. Windows [decompresses files as they are read](https://learn.microsoft.com/windows/win32/api/wofapi/nf-wofapi-wofsetfiledatalocation). The launcher can be closed during play.
+
+For a matched test, use one local save, the same build, mods, resolution, graphics settings and frame cap. Restart the game between runs. Keep cold and warm runs separate. Time from confirming **The Island** to the first controllable frame. Record FPS for the next 60 seconds on the same route. Compare the median of at least three runs per state. Include your drive, CPU and GPU. There is no need to expand your only working copy just to provide data.
+
+## 2.3.1 checks
+
+The local Windows build passed 71 file and compression checks, 316 interface checks and 3,126 localization checks. We reviewed 360 screen and language combinations with zero layout warnings. The packaged executable also passed `--self-check`. [Build instructions](BUILD.md) · [Current Windows builds](https://github.com/TogenTN/ARK-Lite/actions/workflows/build.yml).
+
+## Earlier 2.3 Beta 1 tests
+
+**Compression time.** Express skipped smaller files and used less time in the median run at the 2 MiB threshold on both test drives. Full compression was faster on the NVMe drive and slower on the SATA SSD in these runs. We have no end-to-end timing for a full real installation.
 
 ## Compression results
 
@@ -35,11 +83,11 @@ The timed portion of `ChangeAsync` includes XPRESS4K, journaling and the built-i
 
 The NVMe comparison used isolated test copies that restricted processing to a synthetic folder and checked the dummy game file in place of the normal running-game check. The SATA comparison used the standard process check. The Windows release keeps that standard check for both ARK and its dedicated server.
 
-For the test implementation, open `ArkLite-Source.zip` inside the [Windows download](https://github.com/TogenTN/ARK-Lite/releases/download/v2.3.0-beta.1/ARK-Lite-2.3-Windows-x64.zip) and see `Tests/Perf23.cs`, `Tests/Plan23.cs` and the build instructions in the source README. The test environment was Windows x64 on NTFS.
+See [the benchmark](Tests/Perf23.cs), [regression checks](Tests/Plan23.cs) and [build steps](BUILD.md). The original test environment was Windows x64 on NTFS.
 
 </details>
 
-## What else passed
+## Other checks from 2.3 Beta 1
 
 | Area | Checks |
 | --- | ---: |

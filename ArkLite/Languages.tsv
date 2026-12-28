@@ -1,0 +1,1167 @@
+ru	uk	en	es	zh
+Русский	Русский	Русский	Русский	Русский
+Українська	Українська	Українська	Українська	Українська
+Язык интерфейса	Мова інтерфейсу	Language	Idioma	界面语言
+Выбери язык. Интерфейс обновится сразу, язык игры останется прежним.	Вибери мову. Інтерфейс зміниться одразу, мова гри залишиться без змін.	Choose a language. Changes apply instantly to the launcher only.	El cambio de idioma se aplica al instante solo al lanzador.	更改立即生效，仅影响启动器，不会更改游戏语言。
+Готово	Готово	Done	Listo	完成
+Мята	М’ята	Mint	Menta	薄荷
+Лёд	Лід	Ice	Hielo	冰蓝
+Янтарь	Бурштин	Amber	Ámbar	琥珀
+Установка	Встановити	Install	Instalar	安装
+Моя игра	Моя гра	My game	Mi juego	我的游戏
+Вместе	Разом	Together	Juntos	联机
+Сервер	Сервер	Server	Servidor	服务器
+Инструменты	Інструменти	Tools	Herramientas	工具
+Состояние Steam	Стан Steam	Steam status	Estado de Steam	Steam 状态
+Steam не найден	Steam не знайдено	Steam not found	No se encontró Steam	未找到 Steam
+Steam найден	Steam знайдено	Steam detected	Steam detectado	已找到 Steam
+Настройки	Налаштування	Settings	Ajustes	设置
+Настройки  ·  Ctrl + ,	Налаштування · Ctrl + ,	Settings · Ctrl + ,	Ajustes · Ctrl + ,	设置 · Ctrl + ,
+Справка	Довідка	Help	Ayuda	帮助
+Справка  ·  F1	Довідка · F1	Help · F1	Ayuda · F1	帮助 · F1
+Свернуть	Згорнути	Minimize	Minimizar	最小化
+Закрыть	Закрити	Close	Cerrar	关闭
+Сменить фон	Змінити фон	Change background	Cambiar fondo	切换背景
+К игре	До гри	My game	Mi juego	我的游戏
+Не получилось открыть раздел	Не вдалося відкрити розділ	Could not open this section	No se pudo abrir la sección	无法打开此页面
+Настройки лаунчера	Налаштування лаунчера	Launcher settings	Ajustes del lanzador	启动器设置
+Щадящая обработка	Ощадний режим	Low load mode	Modo de bajo consumo	低负载模式
+Один файл за раз. При установке по частям до двух запросов.	По одному файлу. До двох запитів під час поетапної установки.	One file at a time. Up to two requests during staged installation.	Un archivo a la vez. Hasta dos solicitudes en la instalación por partes.	每次处理一个文件。分批安装时最多同时发送两个请求。
+Плавные переходы	Плавні переходи	Animations	Transiciones suaves	平滑动画
+Светлячки на панораме и плавное появление окон.	Світлячки на фоні та плавна поява вікон.	Fireflies in the background and smooth window transitions.	Luciérnagas de fondo y ventanas que aparecen suavemente.	背景萤火虫和窗口淡入效果。
+Звуки интерфейса	Звуки інтерфейсу	Interface sounds	Sonidos de interfaz	界面音效
+Короткий щелчок при нажатии на кнопку.	Коротке клацання при натисканні кнопки.	Play a short click when you press a button.	Un clic corto al pulsar un botón.	按下按钮时播放轻微的点击声。
+Фон	Фон	Background	Fondo	背景
+Рассвет	Світанок	Dawn	Amanecer	黎明
+Тираннозавр	Тиранозавр	Tyrannosaurus	Tiranosaurio	霸王龙
+Цвет	Колір	Color	Color	主题色
+Щадящий режим включён · Вкл.	Ощадний режим · Увімк.	Low load mode · On	Bajo consumo · Sí	低负载模式 · 已开启
+Щадящий режим выключен · Выкл.	Ощадний режим · Вимк.	Low load mode · Off	Bajo consumo · No	低负载模式 · 已关闭
+Язык	Мова	Language	Idioma	语言
+Основная	Основна	Public	Pública	正式版
+Быстрый	Швидкий	Fast	Rápido	快速
+Максимум	Максимум	Maximum	Máximo	极限
+Умный	Розумний	Smart	Inteligente	智能
+Баланс	Баланс	Balanced	Equilibrado	均衡
+ГиБ	ГіБ	GiB	GiB	GiB
+~ МиБ	~ МіБ	~ MiB	~ MiB	~ MiB
+Проверь версию, карты и режим.	Перевір версію, карти та режим.	Check the version, maps and mode.	Revisa versión, mapas y modo.	请检查版本、地图和模式。
+Завершить текущий файл и закрыть лаунчер? Уже готовые файлы сохранятся.	Завершити поточний файл і закрити лаунчер? Готові файли збережуться.	Finish this file and close the launcher? Completed files will be kept.	¿Terminar este archivo y cerrar? Se conservarán los archivos completos.	完成当前文件后关闭启动器？已完成的文件将保留。
+Загрузка и сжатие · LZX	Завантаження та стиснення · LZX	Download and compress · LZX	Descarga y compresión · LZX	下载并压缩 · LZX
+Steam загружает ARK	Steam завантажує ARK	Steam is downloading ARK	Steam está descargando ARK	Steam 正在下载 ARK
+По данным клиента Steam. Пауза и скорость загрузки настраиваются в Steam.	За даними Steam. Пауза та швидкість керуються в клієнті Steam.	Progress from Steam. Pause or adjust the download speed in Steam.	Progreso de Steam. Pausa o ajusta la velocidad en Steam.	进度来自 Steam。请在 Steam 中暂停或调整下载速度。
+Играть	Грати	Play	Jugar	开始游戏
+Папка игры	Папка гри	Game folder	Carpeta del juego	游戏目录
+Как это работает	Як це працює	How it works	Cómo funciona	使用说明
+Сменить фон на «Рассвет»	Змінити фон на «Світанок»	Switch to Dawn	Usar Amanecer	切换到黎明
+Сменить фон на «Тираннозавр»	Змінити фон на «Тиранозавр»	Switch to Tyrannosaurus	Usar Tiranosaurio	切换到霸王龙
+Версия игры	Версія гри	Game version	Versión del juego	游戏版本
+Ветка preaquatica  ·  358.25	Гілка preaquatica · 358.25	preaquatica branch · 358.25	Rama preaquatica · 358.25	preaquatica 分支 · 358.25
+Ветка public  ·  текущая версия	Гілка public · поточна версія	public branch · current version	Rama public · versión actual	public 分支 · 当前版本
+Карты	Карти	Maps	Mapas	地图
+Выбрать карты	Вибрати карти	Choose maps	Elegir mapas	选择地图
+The Island  +  ещё	The Island + ще	The Island +	The Island +	The Island +
+Изменить набор карт	Змінити набір карт	Edit map selection	Cambiar selección	修改地图选择
+Добавить карты	Додати карти	Add maps	Añadir mapas	添加地图
+Способ загрузки	Спосіб завантаження	Download method	Método de descarga	下载方式
+Через Steam	Через Steam	Via Steam	Por Steam	通过 Steam
+По частям	Частинами	In stages	Por partes	分批下载
+Вход по QR-коду. Файлы сжимаются во время загрузки.	Вхід за QR-кодом. Файли стискаються під час завантаження.	Scan a QR code to sign in. Files are compressed as they download.	Accede por QR. Los archivos se comprimen durante la descarga.	扫码登录，边下载边压缩。
+Steam установит игру целиком. Затем ARK Lite сожмёт её файлы.	Steam встановить гру, потім ARK Lite стисне її файли.	Steam installs the full game. ARK Lite then compresses its files.	Steam instala el juego completo y ARK Lite lo comprime después.	Steam 完整安装游戏后，ARK Lite 将压缩游戏文件。
+Режим сжатия	Режим стиснення	Compression mode	Modo de compresión	压缩模式
+Щадящий режим	Ощадний режим	Low load mode	Bajo consumo	低负载模式
+Уменьшает нагрузку на диск и процессор. Обрабатывает по одному файлу. Установка может занять больше времени.	Знижує навантаження на диск і процесор. Обробка по одному файлу може тривати довше.	Lower CPU and disk load. Processing one file at a time may take longer.	Menor uso de disco y CPU. Procesar un archivo a la vez puede tardar más.	降低 CPU 和磁盘负载。逐个处理文件可能耗时更长。
+По типу	За типом	By type	Por tipo	按类型
+Быстрая распаковка при чтении. Занимает больше места.	Швидке читання ціною більшого обсягу.	Fast decompression on read. Uses more space.	Lectura rápida. Ocupa más espacio.	读取时解压快，空间占用较大。
+XPRESS4K для небольших файлов, XPRESS8K для карт, LZX для крупных данных.	XPRESS4K для малих файлів, XPRESS8K для карт, LZX для великих даних.	XPRESS4K for small files, XPRESS8K for maps, LZX for large data.	XPRESS4K para archivos pequeños, XPRESS8K para mapas y LZX para archivos grandes.	小文件用 XPRESS4K，地图用 XPRESS8K，大文件用 LZX。
+Компромисс между размером и скоростью.	Компроміс між розміром і швидкістю.	A balance of size and speed.	Equilibrio entre tamaño y velocidad.	兼顾体积和速度。
+Самый компактный режим. Установка обычно дольше, нагрузка на процессор может вырасти.	Найменший розмір. Установка зазвичай довша, навантаження на CPU може зрости.	Smallest size. Usually takes longer and may increase CPU load.	Mínimo tamaño. Puede tardar más y aumentar el uso de CPU.	体积最小，安装通常更慢，CPU 负载可能增加。
+Без сжатия	Без стиснення	Uncompressed	Sin comprimir	压缩前
+Экономия	Економія	Space saved	Ahorro	节省
+Прогноз после сжатия	Оцінка після стиснення	Estimated compressed size	Estimación tras comprimir	预计压缩后大小
+Скачать из Steam	Завантажити зі Steam	Steam download	Descarga de Steam	Steam 下载量
+Для установки с запасом	Для установки із запасом	Required incl. reserve	Necesario con margen	安装所需空间（含预留）
+Библиотека Steam	Бібліотека Steam	Steam library	Biblioteca de Steam	Steam 库
+Выбрать библиотеку	Вибрати бібліотеку	Select library	Elegir biblioteca	选择库
+Выбрать библиотеку Steam	Вибрати бібліотеку Steam	Choose a Steam library	Elegir biblioteca de Steam	选择 Steam 库
+Добавить диск	Додати диск	Add drive	Añadir unidad	添加磁盘
+~    ·    ~ свободно	~ · вільно ~	~ · ~ free	~ · ~ libres	~ · 可用 ~
+Установить Steam	Встановити Steam	Install Steam	Instalar Steam	安装 Steam
+Продолжить загрузку	Продовжити завантаження	Resume download	Reanudar descarga	继续下载
+Загрузить по частям	Завантажити частинами	Download in stages	Descargar por partes	分批下载
+Настроить в Steam	Налаштувати в Steam	Configure in Steam	Configurar en Steam	在 Steam 中设置
+Установить через Steam	Встановити через Steam	Install via Steam	Instalar por Steam	通过 Steam 安装
+Нужен клиент Steam для Windows	Потрібен клієнт Steam для Windows	Requires Steam for Windows	Se necesita Steam para Windows	需要 Windows 版 Steam
+Только для новой установки	Лише для нової установки	Fresh installs only	Solo para instalaciones nuevas	仅适用于全新安装
+На этом диске может не хватить места	На диску може бракувати місця	This drive may be too full	Puede faltar espacio en esta unidad	此磁盘可能空间不足
+Экспериментальный режим  ·  QR	Експериментальний режим · QR	Experimental mode · QR	Modo experimental · QR	实验模式 · 二维码
+Размер на диске может отличаться	Розмір на диску може відрізнятися	Actual size on disk may vary	El tamaño en disco puede variar	磁盘实际占用可能不同
+хватить	бракувати	full	faltar	不足
+Игра пока не установлена	Гру ще не встановлено	Game not installed yet	Juego sin instalar	尚未安装游戏
+Идёт установка в Steam	Триває установка в Steam	Steam is installing the game	Steam está instalando el juego	Steam 正在安装游戏
+Выбери версию, карты и способ загрузки.	Вибери версію, карти й спосіб завантаження.	Choose a version, maps and download method.	Elige versión, mapas y método de descarga.	请选择版本、地图和下载方式。
+Когда все файлы будут готовы, здесь появится кнопка запуска.	Коли всі файли будуть готові, тут з’явиться кнопка запуску.	The Play button will appear here when all files are ready.	El botón Jugar aparecerá cuando estén listos los archivos.	文件准备好后，此处会出现开始游戏按钮。
+К установке	До установки	Go to install	Ir a instalación	前往安装
+Открыть загрузки	Відкрити завантаження	Open downloads	Ver descargas	打开下载
+Проверить снова	Перевірити ще раз	Check again	Volver a comprobar	重新检查
+Сборка ~	Збірка ~	Build ~	Compilación ~	构建 ~
+Версия ~	Версія ~	Version ~	Versión ~	版本 ~
+ARK установлен	ARK встановлено	ARK installed	ARK instalado	ARK 已安装
+Карты и версия	Карти та версія	Maps and version	Mapas y versión	地图和版本
+Обновить	Оновити	Refresh	Actualizar	刷新
+Обновить сведения об игре  ·  F5	Оновити дані про гру · F5	Refresh game info · F5	Actualizar datos · F5	刷新游戏信息 · F5
+Оценки для всей игры. Режим применяется только к несжатым файлам.	Оцінки для всієї гри. Обробляються лише нестиснені файли.	Whole-game estimates. Only uncompressed files will be processed.	Estimación del juego completo. Solo se procesan archivos sin comprimir.	按整个游戏估算。仅处理未压缩的文件。
+Сжимать после обновлений	Стискати після оновлень	Compress after updates	Comprimir tras actualizar	更新后压缩
+Сжимать новые файлы после обновлений	Стискати нові файли після оновлень	Compress new files after updates	Comprimir archivos nuevos tras actualizar	更新后压缩新文件
+Пока открыт ARK Lite. Сохранения, настройки и моды останутся как есть.	Поки ARK Lite відкритий. Збереження, налаштування та моди не зміняться.	While ARK Lite is open. Saves, settings and mods stay untouched.	Mientras ARK Lite esté abierto. Se conservan partidas, ajustes y mods.	仅在 ARK Lite 开启时生效。存档、设置和模组保持不变。
+Размер по проверке файлов	Розмір за перевіркою	Scanned size	Tamaño analizado	扫描大小
+Последнее измерение	Останнє вимірювання	Last measurement	Última medición	上次测量
+Дополнений с картами	Доповнення з картами	Map packs	Paquetes de mapas	地图包
+Свободно на	Вільно на	Free on	Libre en	可用空间
+После изменений в Steam проверь размер файлов повторно.	Після змін у Steam перевір розмір файлів ще раз.	Scan again after any changes in Steam.	Vuelve a analizar tras los cambios en Steam.	在 Steam 中更改后请重新检查大小。
+Анализ покажет текущее сжатие файлов и доступный объём для обработки.	Аналіз покаже наявне стиснення та обсяг для обробки.	Scan to see current compression and eligible file size.	El análisis muestra la compresión y el tamaño que se puede procesar.	扫描可查看当前压缩状态和可处理的数据量。
+Проверено файлов — ~. Доступно для сжатия ~.	Перевірено файлів — ~. Можна стиснути ~.	~ files checked. ~ eligible for compression.	~ archivos revisados. ~ aptos para compresión.	已检查 ~ 个文件。可压缩 ~。
+Проверить файлы	Перевірити файли	Scan files	Analizar archivos	扫描文件
+Сжать файлы	Стиснути файли	Compress files	Comprimir archivos	压缩文件
+Снять сжатие	Зняти стиснення	Decompress	Descomprimir	还原压缩
+Назад по списку	Назад у списку	Previous page	Página anterior	上一页
+Далее по списку	Далі у списку	Next page	Página siguiente	下一页
+Выбор карт	Вибір карт	Choose maps	Elegir mapas	选择地图
+The Island входит в базу. На карточках показан прогноз места после сжатия.	The Island входить у базу. На картках показано оцінку після стиснення.	The Island is included. Each card shows its estimated size after compression.	The Island está incluido. Las tarjetas muestran el tamaño comprimido estimado.	基础游戏包含 The Island。卡片显示压缩后的预估大小。
+Доступно в основной ветке	Доступно в основній гілці	Available on the public branch	Disponible en la rama pública	正式版可用
+Для основной ветки	Для основної гілки	Public branch only	Solo rama pública	仅限正式版
+Базовая игра	Базова гра	Base game	Juego base	基础游戏
+Платное DLC	Платне DLC	Paid DLC	DLC de pago	付费 DLC
+Бесплатное DLC	Безкоштовне DLC	Free DLC	DLC gratis	免费 DLC
+Выбери основную ветку Steam для Aquatica.	Для Aquatica вибери основну гілку в Steam.	Choose the public branch in Steam for Aquatica.	Elige la rama pública de Steam para Aquatica.	若要使用 Aquatica，请在 Steam 选择正式版。
+Итого  ≈	Разом ≈	Total ≈	Total ≈	合计 ≈
+Загрузка из Steam  ·	Завантаження зі Steam ·	Steam download ·	Descarga de Steam ·	Steam 下载量 ·
+Только база	Лише база	Base only	Solo base	仅基础游戏
+Все бесплатные	Усі безкоштовні	All free maps	Todos gratis	全部免费地图
+Применить	Застосувати	Apply	Aplicar	应用
+Назад	Назад	Back	Volver	返回
+Папка ещё не создана.	Папка ще не створена.	This folder does not exist yet.	La carpeta aún no existe.	尚未创建此目录。
+Скопировано	Скопійовано	Copied	Copiado	已复制
+0 Б	0 Б	0 B	0 B	0 B
+~ КиБ	~ КіБ	~ KiB	~ KiB	~ KiB
+Понятно	Зрозуміло	Got it	Entendido	知道了
+Не удалось завершить	Не вдалося завершити	Could not finish	No se pudo completar	无法完成
+Выбери локальный диск NTFS. Если диска нет в списке, добавь его в Steam → Настройки → Хранилище.	Вибери локальний диск NTFS. Якщо його немає, додай у Steam → Налаштування → Сховище.	Choose a local NTFS drive. Add missing drives in Steam → Settings → Storage.	Elige un disco local NTFS. Si falta, añádelo en Steam → Parámetros → Almacenamiento.	选择本地 NTFS 磁盘。如未列出，请在 Steam → 设置 → 存储空间中添加。
+Добавь библиотеку в Steam и нажми «Обновить».	Додай бібліотеку в Steam і натисни «Оновити».	Add a library in Steam and click Refresh.	Añade una biblioteca en Steam y pulsa Actualizar.	在 Steam 中添加库，然后点击刷新。
+Ещё диски	Інші диски	More drives	Más unidades	更多磁盘
+Открыть хранилище	Відкрити сховище	Open storage	Ver almacenamiento	打开存储设置
+Как пользоваться ARK Lite	Як користуватися ARK Lite	How to use ARK Lite	Cómo usar ARK Lite	如何使用 ARK Lite
+В свойствах ARK выбери ветку preaquatica и нужные DLC. Оставь лаунчер открытым. Когда Steam закончит установку, начнётся сжатие выбранным способом.	У властивостях ARK вибери preaquatica й потрібні DLC. Залиш лаунчер відкритим. Коли Steam завершить установку, почнеться стиснення у вибраному режимі.	Choose preaquatica and the DLC you want in ARK properties. Keep the launcher open. Compression starts in the selected mode when Steam finishes installing.	Elige preaquatica y los DLC deseados en las propiedades de ARK. Deja abierto el lanzador. Al terminar Steam, empezará la compresión elegida.	在 ARK 属性中选择 preaquatica 分支和所需 DLC。保持启动器开启，Steam 安装完成后将按所选模式开始压缩。
+По частям · экспериментальный режим	Частинами · експериментальний режим	In stages · experimental	Por partes · experimental	分批下载 · 实验模式
+Нужны лицензия, мобильный Steam и пустая папка назначения. SteamKit2 получает файлы с серверов Steam. Проверяй название устройства при входе. Никому не отправляй QR-код.	Потрібні ліцензія, Steam на телефоні й порожня папка. SteamKit2 отримує файли зі Steam. Перевір назву пристрою. Нікому не надсилай QR-код.	Requires a license, Steam Mobile and an empty folder. SteamKit2 downloads from Steam servers. Check the device name when signing in. Never share the QR code.	Necesitas licencia, Steam móvil y una carpeta vacía. SteamKit2 descarga de Steam. Comprueba el nombre del dispositivo al entrar. Nunca compartas el QR.	需要游戏许可、Steam 手机应用和空文件夹。SteamKit2 从 Steam 服务器下载。登录时核对设备名称，切勿分享二维码。
+Режимы и размеры	Режими та розміри	Modes and sizes	Modos y tamaños	模式和大小
+XPRESS4K экономит время, XPRESS8K даёт баланс, LZX сильнее сжимает. Умный режим подбирает способ по размеру и типу файла. Оценки основаны на выборке preaquatica.	XPRESS4K швидкий, XPRESS8K збалансований, LZX стискає сильніше. Розумний режим враховує розмір і тип файла. Оцінки за вибіркою preaquatica.	XPRESS4K favors speed, XPRESS8K balances both and LZX saves more space. Smart uses file size and type. Estimates use a preaquatica sample.	XPRESS4K prioriza velocidad, XPRESS8K equilibrio y LZX espacio. El modo inteligente usa tipo y tamaño del archivo. Estimaciones basadas en preaquatica.	XPRESS4K 注重速度，XPRESS8K 注重平衡，LZX 更省空间。智能模式按文件类型和大小选择算法。估算基于 preaquatica 样本。
+Игра с друзьями	Гра з друзями	Play with friends	Jugar con amigos	与朋友联机
+Сверь ветку, версию сервера, карту и моды. Кнопка «Играть» открывает Steam. Если сервер допускает запуск без BattlEye, выбери соответствующий штатный вариант в Steam.	Звір гілку, версію сервера, карту й моди. «Грати» відкриє Steam. Якщо сервер дозволяє гру без BattlEye, вибери цей варіант у Steam.	Check branch, server version, map and mods. Play opens Steam. If the server allows play without BattlEye, select that launch option in Steam.	Comprueba rama, versión, mapa y mods del servidor. Jugar abre Steam. Si el servidor admite jugar sin BattlEye, elige esa opción en Steam.	核对分支、服务器版本、地图和模组。开始游戏将打开 Steam。若服务器允许，可在 Steam 中选择不使用 BattlEye 的官方启动选项。
+Для обновлений и распаковки нужен запас места. После обновления часть файлов может снова занять больше места.	Для оновлень і розпакування потрібен запас. Після оновлення частина файлів може знову займати більше місця.	Allow space for updates and decompression. Some files may grow again after updates.	Reserva espacio para actualizar y descomprimir. Algunos archivos pueden volver a crecer.	请为更新和解压预留空间。更新后部分文件可能再次变大。
+О программе и лицензии	Про програму та ліцензії	About and licenses	Información y licencias	关于与许可
+Новое в 2.0	Нове у 2.0	New in 2.0	Novedades de 2.0	2.0 新功能
+Что умеет ARK Lite 2.0	Що вміє ARK Lite 2.0	Explore ARK Lite 2.0	Descubre ARK Lite 2.0	了解 ARK Lite 2.0
+Игра с другом	Гра з другом	Play with a friend	Jugar con un amigo	与朋友联机
+Хост открывает «Сервер» → «Профиль для друга», указывает адрес и передаёт файл .arklite. Перетащи файл на лаунчер и проверь ветку, карту и моды во вкладке «Вместе».	Хост відкриває «Сервер» → «Профіль для друга», вказує адресу та передає файл .arklite. Перетягни файл на лаунчер і звір гілку, карту й моди у вкладці «Разом».	The host opens Server → Share profile, enters an address and sends the .arklite file. Drop it on the launcher to check branch, map and mods in Together.	El anfitrión abre Servidor → Compartir perfil, indica la dirección y envía el archivo .arklite. Arrástralo al lanzador para revisar rama, mapa y mods en Juntos.	房主在服务器 → 分享配置中输入地址并发送 .arklite 文件。把文件拖进启动器，在联机页核对分支、地图和模组。
+Свой выделенный сервер	Власний виділений сервер	Your dedicated server	Tu servidor dedicado	专用服务器
+В «Мирах и батниках» выбери свой BAT. Сверь карту, папку, порты, рейты и моды. Пароли задаются отдельно в «Защите». При импорте сценарий не выполняется.	У «Світах і BAT» вибери свій BAT. Перевір карту, папку, порти, рейти й моди. Паролі задай у «Захисті». Імпорт не запускає сценарій.	Choose your BAT in Worlds and BAT files. Check the map, folder, ports, rates and mods. Set passwords under Security. Importing never runs the script.	Elige tu BAT en Mundos y BAT. Revisa mapa, carpeta, puertos, multiplicadores y mods. Configura contraseñas en Seguridad. Importar no ejecuta el script.	在世界和 BAT 中选择 BAT 文件。核对地图、文件夹、端口、倍率和模组。密码在安全设置中单独填写。导入时不会执行脚本。
+Копии мира	Копії світу	World backups	Copias del mundo	世界备份
+В «Инструментах» открой «Сохранения». Выбери мир или LocalProfiles. Автокопии работают при открытом лаунчере для одной папки. Для восстановления закрой игру и сервер.	Відкрий «Інструменти» → «Збереження». Вибери світ або LocalProfiles. Автокопії працюють для однієї папки, доки відкрито лаунчер. Перед відновленням закрий гру й сервер.	Open Tools → Saves. Pick a world or LocalProfiles. Automatic backups cover one folder while the launcher is open. Close game and server before restoring.	Abre Herramientas → Partidas. Elige un mundo o LocalProfiles. El lanzador abierto copia una carpeta automáticamente. Para restaurar, cierra juego y servidor.	打开工具 → 存档。选择一个世界或 LocalProfiles。启动器开启时可自动备份一个文件夹。恢复前关闭游戏和服务器。
+Настройка игры	Налаштування гри	Game settings	Ajustes del juego	游戏设置
+В «Инструментах» есть мониторинг, профили графики, моды и очистка. Лаунчер сохраняет прежнюю графику. Подписки и отключение DLC подтверждаются в Steam.	В «Інструментах» є моніторинг, профілі графіки, моди й очищення. Лаунчер зберігає старі параметри графіки. Підписки та вимкнення DLC підтверджуються в Steam.	Tools includes monitoring, graphics presets, mods and cleanup. Your previous graphics settings are saved. Confirm subscriptions and disable DLC in Steam.	Herramientas ofrece monitoreo, gráficos, mods y limpieza. Se guardan tus ajustes gráficos anteriores. Confirma suscripciones y desactiva DLC en Steam.	工具页提供监控、画质预设、模组和清理功能。启动器会保存原画质设置。请在 Steam 中确认订阅和停用 DLC。
+Показывает ресурсы других игр с подходящими форматами. Перед сжатием или возвратом закрой игру и Steam. Совместимость зависит от конкретной игры.	Показує сумісні ресурси інших ігор. Перед стисненням або відновленням закрий гру та Steam. Сумісність залежить від гри.	Lists supported assets in other games. Close the game and Steam before compressing or reverting. Compatibility varies by game.	Muestra recursos de otros juegos en formatos admitidos. Cierra el juego y Steam antes de comprimir o revertir. La compatibilidad depende del juego.	列出其他游戏中支持的资源。压缩或还原前请关闭游戏和 Steam。兼容性因游戏而异。
+Независимая утилита для Windows 10 и 11 x64. Она не связана с Valve или Studio Wildcard. Игровые файлы в комплект не входят. Нужна лицензия Steam на ARK: Survival Evolved и выбранные DLC.	Незалежна утиліта для Windows 10 і 11 x64, не пов’язана з Valve або Studio Wildcard. Файлів гри немає. Потрібна ліцензія Steam на ARK: Survival Evolved та вибрані DLC.	Independent Windows 10/11 x64 utility. Unaffiliated with Valve or Studio Wildcard. No game files included. Requires Steam licenses for ARK: Survival Evolved and selected DLC.	Utilidad independiente para Windows 10/11 x64, sin vínculo con Valve ni Studio Wildcard. No incluye el juego. Requiere licencias de Steam para ARK: Survival Evolved y los DLC elegidos.	独立 Windows 10/11 x64 工具，与 Valve 或 Studio Wildcard 无关。不含游戏文件。需要拥有 Steam 版 ARK: Survival Evolved 和所选 DLC 的许可。
+При установке по частям и запросе каталога серверов вход через QR-код выполняет SteamKit2. Лаунчер не сохраняет пароль и токен Steam. Пароли локального сервера могут храниться в его INI и их копиях.	Для поетапної установки й каталогу серверів SteamKit2 виконує вхід за QR-кодом. Лаунчер не зберігає пароль і токен Steam. Паролі локального сервера можуть бути в INI та їхніх копіях.	SteamKit2 uses QR sign-in for staged installs and the server catalog. The launcher does not save Steam passwords or tokens. Local server passwords may be in INI files and backups.	SteamKit2 usa QR para instalación por partes y catálogo. El lanzador no guarda contraseñas ni tokens de Steam. Los INI y sus copias pueden contener claves del servidor local.	分批安装和查询服务器目录时通过 SteamKit2 扫码登录。启动器不保存 Steam 密码或令牌。本地服务器密码可能保存在 INI 及其副本中。
+Используются SteamKit2 (LGPL 2.1), QRCoder, ZstdSharp и .NET (MIT), protobuf-net (Apache 2.0). Тексты лицензий и сведения об исходниках включены в программу.	SteamKit2 (LGPL 2.1), QRCoder, ZstdSharp і .NET (MIT), protobuf-net (Apache 2.0). Тексти ліцензій та відомості про код включено.	SteamKit2 (LGPL 2.1), QRCoder, ZstdSharp and .NET (MIT), protobuf-net (Apache 2.0). License texts and source details are included.	SteamKit2 (LGPL 2.1), QRCoder, ZstdSharp y .NET (MIT), protobuf-net (Apache 2.0). Incluye licencias y datos del código fuente.	使用 SteamKit2 (LGPL 2.1)、QRCoder、ZstdSharp 和 .NET (MIT)、protobuf-net (Apache 2.0)。内含许可文本和源代码信息。
+Лицензии	Ліцензії	Licenses	Licencias	许可
+Лицензии приложены к исходному коду.	Ліцензії додано до коду.	Licenses are included with the source code.	Las licencias acompañan al código fuente.	许可随源代码提供。
+Игра уже найдена	Гру вже знайдено	Game already installed	Juego ya instalado	已找到游戏
+Установка по частям доступна для новой копии. Открой «Моя игра», чтобы сжать установленный ARK. Для смены версии и карт выбери «Через Steam».	Частинами можна встановити лише нову копію. Для стиснення відкрий «Моя гра». Версію й карти змінюй через Steam.	Staged downloads require a new install. Open My game to compress this copy. Use Steam to change version and maps.	La instalación por partes requiere una copia nueva. Abre Mi juego para comprimir la actual. Cambia versión y mapas por Steam.	分批下载仅适合新安装。请在我的游戏中压缩已有文件。更改版本和地图请使用 Steam。
+Настройки ARK в Steam	Налаштування ARK у Steam	ARK settings in Steam	Ajustes de ARK en Steam	Steam 中的 ARK 设置
+Установка через Steam	Встановлення через Steam	Installation via Steam	Instalación por Steam	通过 Steam 安装
+Открой свойства ARK в библиотеке Steam	Відкрий властивості ARK у бібліотеці Steam	Open ARK properties in your Steam library	Abre las propiedades de ARK en tu biblioteca	在 Steam 库中打开 ARK 属性
+В разделе «Версии игры и бета-версии» выбери preaquatica (ASE: Pre-Aquatica). Сверь версию 358.25 с вашим сервером.	У версіях і бета-версіях вибери preaquatica (ASE: Pre-Aquatica). Звір версію 358.25 із сервером.	Under game versions and betas, select preaquatica (ASE: Pre-Aquatica). Check that 358.25 matches the server.	En versiones y betas elige preaquatica (ASE: Pre-Aquatica). Comprueba que el servidor use la versión 358.25.	在游戏版本和测试版中选择 preaquatica (ASE: Pre-Aquatica)，确认服务器也使用 358.25。
+Выбери основную версию игры. В списке бета-версий отключи участие.	Вибери основну версію гри. Вимкни участь у бета-версіях.	Choose the public version by opting out of betas.	Elige la versión pública y desactiva las betas.	退出测试版即可选择正式版。
+Отметь дополнения в разделе DLC	Познач доповнення в розділі DLC	Select expansions in the DLC tab	Elige expansiones en DLC	在 DLC 中勾选扩展内容
+Для The Island сними галочки с дополнительных карт. Базовая карта уже входит в игру.	Для The Island прибери позначки з додаткових карт. Базова карта вже є у грі.	For The Island, uncheck the extra maps. The base map is included.	Para The Island desmarca los mapas extra. El mapa base ya está incluido.	只玩 The Island 时请取消勾选其他地图。基础游戏已包含该地图。
+Оставь только эти карты —	Залиш лише ці карти —	Keep only these maps —	Deja solo estos mapas —	仅保留以下地图
+Дождись применения настроек	Дочекайся застосування налаштувань	Wait for the changes to apply	Espera a que se apliquen los cambios	等待设置生效
+Подтверди установку в Steam	Підтвердь установку в Steam	Confirm installation in Steam	Confirma la instalación en Steam	在 Steam 中确认安装
+Steam применит выбранные настройки.	Steam застосує вибрані налаштування.	Steam will apply your settings.	Steam aplicará los ajustes.	Steam 将应用所选设置。
+В окне Steam выбери диск ~ и убедись, что хватает места.	У Steam вибери диск ~ і перевір вільне місце.	In Steam, choose drive ~ and check the free space.	En Steam elige la unidad ~ y comprueba el espacio libre.	在 Steam 选择磁盘 ~ 并确认空间充足。
+Оставь ARK Lite открытым. После установки и сверки выбранных карт запустится сжатие ~.	Залиш ARK Lite відкритим. Після встановлення й перевірки карт почнеться стиснення ~.	Keep ARK Lite open. After installation and map checks, compression starts with ~.	Deja ARK Lite abierto. Tras instalar y verificar mapas empezará la compresión ~.	保持 ARK Lite 开启。安装并核对地图后开始用 ~ 压缩。
+Изменение ветки или состава DLC в Steam может потребовать загрузки других файлов. Моды загружаются отдельно.	Зміна гілки чи DLC може вимагати додаткового завантаження. Моди завантажуються окремо.	Changing branches or DLC may need more downloads. Mods download separately.	Cambiar de rama o DLC puede requerir más descargas. Los mods se descargan aparte.	更改分支或 DLC 时可能需要下载额外文件。模组需单独下载。
+Открыть ARK в Steam	Відкрити ARK у Steam	Open ARK in Steam	Abrir ARK en Steam	在 Steam 中打开 ARK
+Проверить и сжать	Перевірити й стиснути	Check and compress	Revisar y comprimir	检查并压缩
+Установить и сжать	Встановити й стиснути	Install and compress	Instalar y comprimir	安装并压缩
+Установка по частям	Встановлення частинами	Staged installation	Instalación por partes	分批安装
+Экспериментальный режим  ·	Експериментальний режим ·	Experimental mode ·	Modo experimental ·	实验模式 ·
+Серверы Steam → проверка → ~. Отдельная полная копия игры не создаётся. Прогноз — ~. После проверки будет добавлена новая запись об установке в выбранную библиотеку Steam.	Сервери Steam → перевірка → ~. Без повної другої копії. Оцінка — ~. Після перевірки запис про встановлення з’явиться у вибраній бібліотеці Steam.	Steam servers → verification → ~. No second full copy. Estimate — ~. Once verified, the installation is registered in the selected Steam library.	Servidores Steam → verificación → ~. Sin segunda copia completa. Estimación — ~. Tras verificar se registra en la biblioteca elegida.	Steam 服务器 → 验证 → ~。不会创建第二份完整副本。预计占用 ~。验证后在所选 Steam 库中登记安装信息。
+1. Выйди из клиента на ПК через Steam → Выход. Оставь мобильное приложение Steam открытым.	1. На ПК вибери Steam → Вихід. Залиш застосунок Steam відкритим на телефоні.	1. Close the desktop client via Steam → Exit. Keep Steam Mobile open.	1. Cierra el cliente del PC desde Steam → Salir. Deja Steam abierto en el móvil.	1. 在电脑上选择 Steam → 退出。保持手机 Steam 应用开启。
+2. Подтверди вход в ARK Lite через Steam Guard. Проверь имя устройства и регион. Никому не пересылай QR-код.	2. Підтвердь вхід в ARK Lite через Steam Guard. Перевір назву пристрою й регіон. Нікому не надсилай QR-код.	2. Confirm ARK Lite in Steam Guard. Check the device name and region. Never share the QR code.	2. Confirma ARK Lite en Steam Guard. Verifica dispositivo y región. Nunca compartas el QR.	2. 在 Steam 令牌中确认登录 ARK Lite。核对设备名称和地区，切勿分享二维码。
+3. После установки открой Steam на том же аккаунте. Для проверки, общих компонентов и обновлений может понадобиться ещё место.	3. Після встановлення відкрий Steam із тим самим акаунтом. Для перевірки, спільних компонентів і оновлень може знадобитися ще місце.	3. Reopen Steam with the same account after setup. Verification, shared components and updates may need more space.	3. Vuelve a Steam con la misma cuenta. Verificación, componentes compartidos y actualizaciones pueden requerir más espacio.	3. 安装后使用同一账号打开 Steam。验证、共享组件和更新可能需要更多空间。
+Нет библиотеки	Немає бібліотеки	No library	Sin biblioteca	没有游戏库
+Продолжить с QR-кодом	Продовжити з QR-кодом	Continue with QR code	Continuar con QR	继续扫码
+Один профиль для общей карты, версии, модов и подключения.	Один профіль для карти, версії, модів і підключення.	One profile for your map, version, mods and connection.	Un perfil para mapa, versión, mods y conexión.	一个配置即可共享地图、版本、模组和连接信息。
+Получил приглашение?	Є запрошення?	Got an invitation?	¿Tienes una invitación?	收到邀请？
+Перетащи файл .arklite в окно или выбери его на диске. Лаунчер сверит профиль с твоей игрой.	Перетягни файл .arklite у вікно або вибери його на диску. Лаунчер порівняє профіль із твоєю грою.	Drop a .arklite file here or pick one from disk. The launcher will compare it with your game.	Arrastra un archivo .arklite o elígelo en el disco. El lanzador lo comparará con tu juego.	拖入或选择 .arklite 文件，启动器会与已安装的游戏核对。
+Открыть профиль	Відкрити профіль	Open profile	Abrir perfil	打开配置
+Я открываю сервер	Я запускаю сервер	I’m hosting	Soy el anfitrión	我要开服
+Подготовь приглашение из своего профиля. В него войдут адрес, порты, версия игры, карта и ID модов.	Створи запрошення зі свого профілю. До нього увійдуть адреса, порти, версія гри, карта й ID модів.	Create an invite with your address, ports, game version, map and mod IDs.	Crea una invitación con dirección, puertos, versión, mapa e ID de mods.	创建邀请，包含地址、端口、游戏版本、地图和模组 ID。
+Создать приглашение	Створити запрошення	Create invite	Crear invitación	创建邀请
+Добавить сервер	Додати сервер	Add server	Añadir servidor	添加服务器
+Через IP или доменное имя	Через IP або доменне ім’я	By IP or domain name	Por IP o dominio	通过 IP 或域名
+Браузер серверов	Огляд серверів	Server browser	Explorar servidores	服务器浏览器
+Избранное и каталог Steam	Обране та каталог Steam	Favorites and Steam directory	Favoritos y catálogo de Steam	收藏和 Steam 目录
+Скопировать адрес	Скопіювати адресу	Copy address	Copiar dirección	复制地址
+Адрес для избранного Steam	Адреса для обраного в Steam	Address for Steam favorites	Dirección para favoritos de Steam	Steam 收藏地址
+Доступность ещё не проверена	Доступність ще не перевірено	Server not checked yet	Servidor sin comprobar	尚未检查服务器状态
+~ / ~ игроков    ·    ~ мс    ·    ~	~ / ~ гравців · ~ мс · ~	~ / ~ players · ~ ms · ~	~ / ~ jugadores · ~ ms · ~	~ / ~ 位玩家 · ~ 毫秒 · ~
+Проверить сервер	Перевірити сервер	Check server	Probar servidor	检查服务器
+Изменить	Змінити	Edit	Editar	编辑
+Играть с другом	Грати з другом	Join friend	Unirme a un amigo	加入朋友
+Готовность игры	Готовність гри	Game readiness	Estado del juego	游戏准备情况
+Проверить установку	Перевірити установку	Check installation	Revisar instalación	检查安装
+·  сборка	· збірка	· build	· compilación	· 构建
+Карта сервера	Карта сервера	Server map	Mapa del servidor	服务器地图
+·  установлена	· встановлено	· installed	· instalado	· 已安装
+·  нужна установка	· потрібне встановлення	· install required	· requiere instalación	· 需要安装
+Моды для игры	Моди для гри	Game mods	Mods del juego	游戏模组
+Набор или порядок отличается от профиля хоста	Набір чи порядок відрізняється від профілю хоста	Mods or order differ from host profile	Mods u orden distintos del perfil del anfitrión	模组或顺序与房主配置不同
+Моды не указаны	Моди не вказані	No mods listed	Sin mods indicados	未指定模组
+Нужно ~   ·   Отсутствует ~   ·   Связей вне набора ~	Потрібно ~ · Бракує ~ · Інші зв’язки ~	Required ~ · Missing ~ · Extra links ~	Necesarios ~ · Faltan ~ · Enlaces extra ~	需要 ~ · 缺少 ~ · 额外关联 ~
+База и карта после сжатия	База й карта після стиснення	Compressed game and map	Juego y mapa comprimidos	基础游戏和地图压缩后
+Без модов  ·	Без модів ·	Excludes mods ·	Sin mods ·	不含模组 ·
+Подготовить игру	Підготувати гру	Prepare game	Preparar juego	准备游戏
+Избранное	Обране	Favorites	Favoritos	收藏
+Поделиться профилем	Поділитися профілем	Share profile	Compartir perfil	分享配置
+Подготовить игру для сервера?	Підготувати гру для сервера?	Prepare game for this server?	¿Preparar el juego para este servidor?	为此服务器准备游戏？
+Откроется раздел установки. Уже установленные совместимые карты сохранятся в выборе. Подтверди нужные версию и DLC в Steam. Моды устанавливаются отдельно через Мастерскую.	Відкриється розділ встановлення. Сумісні встановлені карти залишаться вибраними. Підтвердь версію та DLC у Steam. Моди встановлюються окремо в Майстерні.	Install will open with compatible installed maps still selected. Confirm the version and DLC in Steam. Install mods separately through the Workshop.	Se abrirá Instalar. Se mantienen los mapas compatibles instalados. Confirma versión y DLC en Steam. Instala los mods aparte en Workshop.	将打开安装页面，并保留已安装的兼容地图。请在 Steam 中确认版本和 DLC。模组需通过创意工坊单独安装。
+Перейти к установке	Перейти до встановлення	Go to installation	Ir a instalación	前往安装
+Проверь моды	Перевір моди	Check mods	Revisa los mods	检查模组
+Есть отсутствующие моды или моды другой игры. Подпишись на нужные моды, дождись загрузки в Steam и открой ARK для установки. Затем обнови список.	Бракує модів або є моди іншої гри. Підпишись на потрібні, дочекайся завантаження в Steam і відкрий ARK для встановлення. Потім онови список.	Some mods are missing or for another game. Subscribe, wait for Steam to download them, then open ARK to install them. Refresh the list afterwards.	Faltan mods o son de otro juego. Suscríbete, espera la descarga de Steam y abre ARK para instalarlos. Luego actualiza la lista.	部分模组缺失或属于其他游戏。请订阅所需模组，等待 Steam 下载完毕，打开 ARK 安装，然后刷新列表。
+Открыть моды	Відкрити моди	Open mods	Ver mods	打开模组
+Сейчас сервер сообщает другую карту —	Зараз сервер повідомляє іншу карту —	The server reports a different map —	El servidor indica otro mapa —	服务器当前地图不同 —
+Моды отличаются от локального профиля хоста.	Моди відрізняються від локального профілю хоста.	Mods differ from the local host profile.	Los mods difieren del perfil local del anfitrión.	模组与本地房主配置不同。
+Проверь связи модов в Мастерской.	Перевір зв’язки модів у Майстерні.	Check related mods in the Workshop.	Revisa los mods vinculados en Workshop.	请在创意工坊中检查关联模组。
+Для части модов есть обновления.	Для деяких модів є оновлення.	Some mods have updates.	Hay mods con actualizaciones.	部分模组有更新。
+Подключение через Steam	Підключення через Steam	Connect via Steam	Conexión por Steam	通过 Steam 连接
+Подключайся только к знакомым серверам. Пароль при необходимости вводи в игре. Если Steam не подключит автоматически, открой в игре консоль и вставь команду ниже.	Підключайся лише до знайомих серверів. Пароль вводь у грі. Якщо Steam не підключить автоматично, встав команду нижче в консоль гри.	Join trusted servers only. Enter any password in-game. If Steam doesn’t connect, paste the command below into the game console.	Usa servidores de confianza. Introduce la contraseña en el juego. Si Steam no conecta, pega el comando en la consola del juego.	只加入可信服务器。如需密码，请在游戏内输入。若 Steam 未自动连接，请将下方命令粘贴到游戏控制台。
+Копировать	Копіювати	Copy	Copiar	复制
+Отмена	Скасувати	Cancel	Cancelar	取消
+Подключиться	Підключитися	Connect	Conectar	连接
+Открыть профиль друга	Відкрити профіль друга	Open friend’s profile	Abrir perfil de amigo	打开朋友的配置
+Профиль ARK Lite|*.arklite	Профіль ARK Lite|*.arklite	ARK Lite profile|*.arklite	Perfil de ARK Lite|*.arklite	ARK Lite 配置|*.arklite
+Открыть приглашение?	Відкрити запрошення?	Open invitation?	¿Abrir invitación?	打开邀请？
+·   Модов	· Модів	· Mods	· Mods	· 模组
+Профиль будет добавлен в избранное. Подключение, установка игры и подписки потребуют отдельных действий.	Профіль буде додано до обраного. Підключення, установку й підписки треба підтвердити окремо.	This adds the profile to favorites. Connecting, installing and subscribing are separate actions.	Se añadirá a favoritos. Conectar, instalar y suscribirse son acciones aparte.	配置将加入收藏。连接、安装和订阅需分别操作。
+Проверить профиль	Перевірити профіль	Check profile	Comprobar perfil	检查配置
+Сохранить файл приглашения	Зберегти файл запрошення	Save invitation file	Guardar invitación	保存邀请文件
+Профиль сохранён	Профіль збережено	Profile saved	Perfil guardado	已保存配置
+Передай этот файл другу. Ему нужно открыть «Вместе» и выбрать файл или перетащить его на окно лаунчера.	Передай файл другу. Його можна вибрати на вкладці «Разом» або перетягнути у вікно лаунчера.	Send this file to your friend. They can open it under Together or drop it onto the launcher.	Envía este archivo a tu amigo. Puede abrirlo en Juntos o arrastrarlo al lanzador.	把文件发给朋友。可在联机页打开，或直接拖入启动器。
+Приглашение для друга	Запрошення для друга	Invite a friend	Invitar a un amigo	邀请朋友
+Свойства сервера	Властивості сервера	Server properties	Propiedades del servidor	服务器属性
+В файле будут только параметры ниже, без паролей и путей.	Файл міститиме лише наведені параметри, без паролів і шляхів.	Only the settings below are shared. No passwords or file paths.	Solo se comparten los datos siguientes, sin contraseñas ni rutas.	仅分享下列参数，不含密码和文件路径。
+Для поиска по адресу укажи игровой порт и порт запроса Steam.	Для пошуку за адресою вкажи порти гри та запиту Steam.	Enter game and Steam query ports to look up the address.	Indica los puertos de juego y consulta de Steam para buscar la dirección.	按地址查找时请填写游戏端口和 Steam 查询端口。
+Название	Назва	Name	Nombre	名称
+IPv4 или DNS для подключения	IPv4 або DNS для підключення	IPv4 or DNS address	Dirección IPv4 o DNS	IPv4 地址或域名
+Порт игры	Порт гри	Game port	Puerto del juego	游戏端口
+Порт запроса	Порт запиту	Query port	Puerto de consulta	查询端口
+Карта	Карта	Map	Mapa	地图
+Ветка	Гілка	Branch	Rama	分支
+Сборка · по желанию	Збірка · необов’язково	Build · optional	Compilación opcional	构建号（可选）
+ID модов по порядку · через запятую	ID модів за порядком · через кому	Mod IDs in order · comma-separated	ID de mods en orden · separados por comas	按加载顺序输入模组 ID，用英文逗号分隔
+Для игры через интернет укажи доступный другу адрес. Локальные адреса подходят для одной сети или VPN. Этот файл не открывает порты и не передаёт пароли.	Вкажи адресу, доступну другу. Локальні адреси працюють в одній мережі чи VPN. Файл не відкриває порти й не передає паролі.	Use an address your friend can reach. Local addresses need the same network or VPN. This file does not open ports or share passwords.	Usa una dirección accesible para tu amigo. Las locales requieren la misma red o VPN. El archivo no abre puertos ni comparte contraseñas.	请输入朋友可访问的地址。本地地址仅适合同一网络或 VPN。此文件不会开放端口或传递密码。
+Сохранить .arklite	Зберегти .arklite	Save .arklite	Guardar .arklite	保存 .arklite
+Добавить в избранное	Додати до обраного	Add to favorites	Añadir a favoritos	加入收藏
+Проверь номер сборки.	Перевір номер збірки.	Check the build number.	Revisa la compilación.	请检查构建号。
+Проверяю сервер	Перевіряю сервер	Checking server	Comprobando servidor	正在检查服务器
+·  Запрашиваю карту и онлайн.	· Запитую карту й кількість гравців.	· Requesting map and player count.	· Consultando mapa y jugadores.	· 正在查询地图和在线人数。
+Ответ сервера	Відповідь сервера	Server response	Respuesta del servidor	服务器响应
+Каталог через Steam Guard	Каталог через Steam Guard	Directory via Steam Guard	Catálogo por Steam Guard	通过 Steam 令牌访问目录
+Для встроенного каталога Steam требует авторизацию. Проверь название устройства в приложении Steam. Сеанс завершится после запроса списка. Можно воспользоваться штатным браузером Steam или ввести адрес вручную.	Для вбудованого каталогу потрібен вхід у Steam. Перевір назву пристрою в застосунку. Після запиту сеанс завершиться. Можна відкрити список у Steam або ввести адресу вручну.	Sign in to query the built-in directory. Check the device name in Steam Mobile. The session ends after the request. You can also use Steam’s browser or enter an address manually.	Inicia sesión para consultar el catálogo. Verifica el nombre del dispositivo en Steam móvil. La sesión termina tras la consulta. También puedes abrir la lista en Steam o introducir la dirección.	访问内置目录需要登录。请在 Steam 手机应用中核对设备名称。查询后会退出会话。也可打开 Steam 自带的服务器列表或手动输入地址。
+Каталог Steam	Каталог Steam	Steam directory	Catálogo de Steam	Steam 目录
+Поиск по адресу, имени или карте	Пошук за адресою, назвою або картою	Search by address, name or map	Buscar por dirección, nombre o mapa	按地址、名称或地图搜索
+Поиск	Пошук	Search	Buscar	搜索
+Название и адрес	Назва й адреса	Name and address	Nombre y dirección	名称和地址
+Онлайн	Онлайн	Online	En línea	在线
+Пинг	Пінг	Ping	Ping	延迟
+мс	мс	ms	ms	毫秒
+Обновить статус	Оновити стан	Refresh status	Actualizar estado	刷新状态
+Убрать из избранного	Прибрати з обраного	Remove from favorites	Quitar de favoritos	取消收藏
+Убрать сервер из избранного?	Прибрати сервер з обраного?	Remove server from favorites?	¿Quitar servidor de favoritos?	从收藏中移除服务器？
+На установку и мир это не повлияет.	Установка й світ не зміняться.	Your installation and world stay unchanged.	La instalación y el mundo no cambiarán.	不会影响已安装的游戏和世界。
+Убрать	Прибрати	Remove	Quitar	移除
+Добавить в список	Додати до списку	Add to list	Añadir a la lista	加入列表
+Совпадений нет	Збігів немає	No matches	Sin coincidencias	没有匹配结果
+Каталог запрашивается по кнопке	Запитай каталог кнопкою нижче	Use the button below to load the directory	Pulsa el botón para consultar el catálogo	点击下方按钮获取目录
+Добавь первый сервер	Додай перший сервер	Add your first server	Añade tu primer servidor	添加你的第一台服务器
+Для встроенного каталога нужен вход. Можно открыть список в клиенте Steam.	Для вбудованого каталогу потрібен вхід. Можна відкрити список у Steam.	Sign-in is required for the directory. You can also use the list in Steam.	El catálogo requiere iniciar sesión. También puedes abrir la lista en Steam.	内置目录需要登录，也可直接打开 Steam 的列表。
+Открой файл .arklite или введи адрес и порты.	Відкрий файл .arklite чи введи адресу й порти.	Open a .arklite file or enter the address and ports.	Abre un archivo .arklite o indica dirección y puertos.	打开 .arklite 文件或输入地址和端口。
+Найдено	Знайдено	Found	Resultados	找到
+·    Нажми значок пульса для запроса онлайна и пинга.	· Натисни на пульс, щоб дізнатися онлайн і пінг.	· Click the pulse icon to check player count and ping.	· Pulsa el icono de pulso para consultar jugadores y ping.	· 点击脉冲图标查询在线人数和延迟。
+Ввести адрес	Ввести адресу	Enter address	Introducir dirección	输入地址
+Список в клиенте Steam	Список у клієнті Steam	Server list in Steam	Lista en Steam	Steam 客户端列表
+Каталог по QR-коду	Каталог за QR-кодом	Directory via QR code	Catálogo por QR	扫码获取目录
+Выбери ShooterGameServer.exe	Вибери ShooterGameServer.exe	Select ShooterGameServer.exe	Elige ShooterGameServer.exe	选择 ShooterGameServer.exe
+Выделенный сервер ARK: Survival Evolved|ShooterGameServer.exe	Виділений сервер ARK: Survival Evolved|ShooterGameServer.exe	ARK: Survival Evolved dedicated server|ShooterGameServer.exe	Servidor dedicado de ARK: Survival Evolved|ShooterGameServer.exe	ARK: Survival Evolved 专用服务器|ShooterGameServer.exe
+Нужна папка ShooterGame\Binaries\Win64 с ShooterGameServer.exe.	Потрібна папка ShooterGame\Binaries\Win64 з ShooterGameServer.exe.	ShooterGame\Binaries\Win64 must contain ShooterGameServer.exe.	La carpeta ShooterGame\Binaries\Win64 debe contener ShooterGameServer.exe.	需要在 ShooterGame\Binaries\Win64 中找到 ShooterGameServer.exe。
+Использовать эту установку?	Використати цю установку?	Use this installation?	¿Usar esta instalación?	使用此安装目录？
+Будет выбран другой сервер. Сохрани подходящий профиль и проверь, что это доверенный исполняемый файл ARK: Survival Evolved.	Буде вибрано інший сервер. Збережи відповідний профіль і переконайся, що це довірений файл ARK: Survival Evolved.	This selects another server. Save a matching profile and make sure the ARK: Survival Evolved executable is trusted.	Vas a elegir otro servidor. Guarda un perfil adecuado y comprueba que el ejecutable de ARK: Survival Evolved sea de confianza.	即将选择另一台服务器。请保存匹配的配置，并确认 ARK: Survival Evolved 可执行文件来源可信。
+Выбрать сервер	Вибрати сервер	Select server	Elegir servidor	选择服务器
+ЛОКАЛЬНЫЙ ХОСТ	ЛОКАЛЬНИЙ ХОСТ	LOCAL HOST	HOST LOCAL	本地主机
+Выделенный сервер	Виділений сервер	Dedicated server	Servidor dedicado	专用服务器
+Параметры мира, резервные копии и управление запуском.	Параметри світу, резервні копії та керування запуском.	Configure the world, make backups and manage startup.	Configura el mundo, crea copias y controla el arranque.	配置世界、备份和管理启动。
+Укажи папку сервера	Вкажи папку сервера	Select the server folder	Elige la carpeta del servidor	选择服务器目录
+Выбери ShooterGameServer.exe из установленной игры или отдельной установки SteamCMD.	Вибери ShooterGameServer.exe з папки гри або окремої установки SteamCMD.	Select ShooterGameServer.exe from your game or a separate SteamCMD installation.	Elige ShooterGameServer.exe del juego o de una instalación de SteamCMD.	从已安装的游戏或独立 SteamCMD 目录中选择 ShooterGameServer.exe。
+К установке игры	До встановлення гри	Install the game	Instalar el juego	前往安装游戏
+Процесс запущен	Процес запущено	Running	En ejecución	进程已启动
+Остановлен	Зупинено	Stopped	Detenido	已停止
+версия не указана	версію не вказано	version unknown	sin versión	版本未指定
+Без BattlEye	Без BattlEye	No BattlEye	Sin BattlEye	无 BattlEye
+Штатный запуск	Звичайний запуск	Default launch	Inicio normal	默认启动
+Игра	Гра	Game	Juego	游戏
+Запрос	Запит	Query	Consulta	查询
+Мест	Місць	Slots	Plazas	人数上限
+Модов	Модів	Mods	Mods	模组
+Запустить сервер	Запустити сервер	Start server	Iniciar servidor	启动服务器
+Перезапуск	Перезапуск	Restart	Reiniciar	重启
+Остановить	Зупинити	Stop	Detener	停止
+Профиль для друга	Профіль для друга	Share profile	Compartir perfil	分享配置
+Управление	Керування	Controls	Controles	管理
+Папка сервера	Папка сервера	Server folder	Carpeta del servidor	服务器目录
+Миры и батники	Світи й BAT	Worlds and BAT files	Mundos y BAT	世界和 BAT
+Загрузить профиль	Завантажити профіль	Load profile	Cargar perfil	载入配置
+Настройки сервера	Налаштування сервера	Server settings	Ajustes del servidor	服务器设置
+Карта, слоты и порты	Карта, місця й порти	Map, slots and ports	Mapa, plazas y puertos	地图、人数和端口
+Рейты и разведение	Рейти та розведення	Rates and breeding	Multiplicadores y cría	倍率和繁育
+Сверь значения из INI	Звір значення з INI	Review INI values	Revisa los valores INI	检查 INI 数值
+Опыт ×~   ·   Сбор ×~	Досвід ×~ · Збір ×~	XP ×~ · Harvest ×~	EXP ×~ · Recursos ×~	经验 ×~ · 采集 ×~
+Моды сервера	Моди сервера	Server mods	Mods del servidor	服务器模组
+Порядок загрузки	Порядок завантаження	Load order	Orden de carga	加载顺序
+Копии миров	Копії світів	World backups	Copias de mundos	世界备份
+Каждые 30 минут	Кожні 30 хвилин	Every 30 minutes	Cada 30 minutos	每 30 分钟
+Сохранить или вернуть	Зберегти або відновити	Back up or restore	Copiar o restaurar	备份或恢复
+Консоль и игроки	Консоль і гравці	Console and players	Consola y jugadores	控制台和玩家
+Лог, RCON и онлайн	Журнал, RCON та онлайн	Log, RCON and players	Registro, RCON y estado	日志、RCON 和在线人数
+Защита	Захист	Security	Seguridad	安全设置
+Пароли и RCON	Паролі та RCON	Passwords and RCON	Contraseñas y RCON	密码和 RCON
+Получаю состояние сервера…	Перевіряю стан сервера…	Checking server status…	Consultando servidor…	正在检查服务器状态…
+Процесс не запущен. Параметры применятся при старте.	Процес не запущено. Параметри буде застосовано при запуску.	Server stopped. Settings will apply on startup.	Servidor detenido. Los ajustes se aplicarán al iniciarlo.	进程未运行。设置将在启动时生效。
+Все серверы на ПК  ~      ·      CPU  ~      ·      ОЗУ  ~	Усі сервери на ПК ~ · CPU ~ · ОЗП ~	Local servers ~ · CPU ~ · RAM ~	Servidores locales ~ · CPU ~ · RAM ~	本地服务器 ~ · CPU ~ · 内存 ~
+Выбери сохранённый профиль или прочитай параметры запуска из BAT. Файл будет открыт как текст. Команды сценария не выполняются.	Вибери профіль або прочитай параметри з BAT. Файл відкриється як текст. Команди не виконуватимуться.	Choose a saved profile or read settings from a BAT file. The launcher reads it as text without executing commands.	Elige un perfil guardado o importa los ajustes de un BAT. Se leerá como texto sin ejecutar comandos.	选择已保存的配置或从 BAT 读取参数。仅按文本读取，不执行脚本命令。
+Профиль	Профіль	Profile	Perfil	配置
+Выбрать BAT	Вибрати BAT	Select BAT	Elegir BAT	选择 BAT
+Импорт параметров	Імпорт параметрів	Import settings	Importar ajustes	导入设置
+Пакетные файлы|*.bat;*.cmd	Пакетні файли|*.bat;*.cmd	Batch files|*.bat;*.cmd	Archivos por lotes|*.bat;*.cmd	批处理文件|*.bat;*.cmd
+Новый профиль	Новий профіль	New profile	Nuevo perfil	新建配置
+Профиль сервера	Профіль сервера	Server profile	Perfil del servidor	服务器配置
+Локальный профиль. Сохранение не запускает сервер.	Локальний профіль. Збереження не запускає сервер.	Local profile. Saving it does not start the server.	Perfil local. Guardarlo no inicia el servidor.	本地配置。保存不会启动服务器。
+Папка в ShooterGame\Saved	Папка в ShooterGame\Saved	Folder in ShooterGame\Saved	Carpeta en ShooterGame\Saved	ShooterGame\Saved 下的文件夹
+Ветка сервера	Гілка сервера	Server branch	Rama del servidor	服务器分支
+Версия	Версія	Version	Versión	版本
+Сборка	Збірка	Build	Compilación	构建号
+Порт RCON	Порт RCON	RCON port	Puerto RCON	RCON 端口
+Адрес для друзей · IP или DNS, можно заполнить позже	Адреса для друзів · IP або DNS, можна вказати пізніше	Address for friends · IP or DNS, optional for now	Dirección para amigos · IP o DNS, puedes indicarla después	朋友连接地址 · IP 或域名，可稍后填写
+Режим сервера	Режим сервера	Server mode	Modo del servidor	服务器模式
+Версию и сборку можно оставить пустыми. Для смены ветки обнови файлы сервера.	Версію та збірку можна не вказувати. Для зміни гілки онови файли сервера.	Version and build are optional. Update server files to switch branches.	Versión y compilación opcionales. Cambiar de rama requiere actualizar el servidor.	版本和构建号可选。切换分支时请更新服务器文件。
+Из BAT перенесены распознанные параметры. Проверь имя, папку и пароли в разделе «Защита». Сценарии и дополнительные команды пропущены.	Перенесено розпізнані параметри BAT. Перевір назву й папку, а паролі — у «Захисті». Сценарії та додаткові команди пропущено.	Recognized BAT options imported. Check name and folder, then passwords in Security. Scripts and extra commands were skipped.	Opciones de BAT importadas. Revisa nombre, carpeta y contraseñas en Seguridad. Se omitieron scripts y comandos extra.	已导入可识别的 BAT 参数。请核对名称和目录，并在安全设置中检查密码。已忽略脚本及额外命令。
+Для нового мира укажи отдельную папку. Чтобы продолжить старый, оставь точное имя каталога и прежнюю карту.	Для нового світу вибери окрему папку. Для старого залиш точну назву папки й ту саму карту.	Use a separate folder for a new world. Keep the exact folder name and map to resume an existing one.	Usa otra carpeta para un mundo nuevo. Para continuar el anterior conserva el mismo mapa y nombre exacto de carpeta.	新世界请使用独立目录。继续旧世界时请保留原目录名和地图。
+Сохранить профиль	Зберегти профіль	Save profile	Guardar perfil	保存配置
+Число мест должно быть целым.	Кількість місць має бути цілим числом.	Enter a whole number of slots.	Indica un número entero de plazas.	人数上限必须是整数。
+Вместо неизвестных значений указано 1. Проверь все рейты перед сохранением.	Невідомі значення замінено на 1. Перед збереженням перевір рейти.	Unknown rates show as 1. Review all rates before saving.	Los valores desconocidos aparecen como 1. Revisa todos antes de guardar.	无法识别的数值显示为 1。请先核对所有倍率。
+Множители для выделенного сервера	Множники для виділеного сервера	Dedicated server multipliers	Multiplicadores del servidor dedicado	专用服务器倍率
+Чем меньше интервал спаривания, тем короче ожидание. Параметры запишутся в серверные INI только при подтверждённом запуске.	Що менший інтервал спарювання, то коротше очікування. Запис у серверні INI — лише при підтвердженому запуску.	Shorter mating intervals reduce the wait. Server INI files change only when you confirm launch.	Un intervalo de apareamiento menor reduce la espera. Los INI solo cambian al confirmar el inicio.	交配间隔越小，等待越短。只有确认启动后才会写入服务器 INI。
+По 1×	Усі 1×	All 1×	Todo a 1×	全部 1×
+Сохранить рейты	Зберегти рейти	Save rates	Guardar multiplicadores	保存倍率
+Защита сервера	Захист сервера	Server security	Seguridad del servidor	服务器安全设置
+Пароли хранятся в обычном тексте в GameUserSettings.ini сервера и могут остаться в локальных копиях INI. Не передавай файлы настроек другим людям.	Паролі зберігаються відкритим текстом у серверному GameUserSettings.ini та можуть лишитися в його копіях. Нікому не надсилай файли налаштувань.	Passwords are stored as plain text in the server’s GameUserSettings.ini and may remain in backups. Do not share configuration files.	Las contraseñas se guardan en texto plano en GameUserSettings.ini y pueden quedar en copias. No compartas archivos de configuración.	密码以明文保存在服务器的 GameUserSettings.ini 中，备份也可能包含密码。请勿分享配置文件。
+Новый пароль администратора	Новий пароль адміністратора	New admin password	Nueva contraseña de administrador	新管理员密码
+Новый пароль для входа	Новий пароль для входу	New join password	Nueva contraseña de acceso	新加入密码
+Оставь поля пустыми для сохранения текущих паролей.	Залиш поля порожніми, щоб зберегти поточні паролі.	Leave fields blank to keep current passwords.	Deja los campos vacíos para conservar las contraseñas.	留空以保留当前密码。
+Выключен	Вимкнено	Off	Desactivado	关闭
+Включён	Увімкнено	On	Activado	开启
+ARK Lite подключается только через этот компьютер. Сам сервер может слушать сетевые интерфейсы. Закрой внешний доступ к RCON в брандмауэре. Лаунчер не меняет сеть и не открывает порты.	ARK Lite підключається лише локально. Сервер може слухати мережу. Заблокуй зовнішній доступ до RCON у брандмауері. Лаунчер не змінює мережу та не відкриває порти.	ARK Lite connects locally only. The server may listen on network interfaces. Block external RCON access in your firewall. The launcher does not change network settings or open ports.	ARK Lite solo se conecta localmente. El servidor puede escuchar en la red. Bloquea el acceso externo a RCON en el cortafuegos. El lanzador no modifica la red ni abre puertos.	ARK Lite 只在本机连接。服务器可能监听网络接口。请在防火墙中禁止外部访问 RCON。启动器不会更改网络设置或开放端口。
+Записать в INI	Записати в INI	Write to INI	Guardar en INI	写入 INI
+Настройки сохранены	Налаштування збережено	Settings saved	Ajustes guardados	设置已保存
+Пароли и режим консоли применятся после запуска сервера. Профиль для друга не содержит паролей.	Паролі та консоль застосуються після запуску сервера. Профіль для друга не містить паролів.	Passwords and console settings apply on server startup. Invitations contain no passwords.	Los cambios de contraseña y consola se aplican al iniciar el servidor. El perfil compartido no incluye claves.	密码和控制台设置在服务器启动时生效。邀请配置不含密码。
+Состояние изменилось	Стан змінився	Status changed	El estado ha cambiado	状态已更改
+Проверь, запущен ли сервер, и повтори действие.	Перевір, чи працює сервер, і повтори дію.	Check if the server is running and try again.	Comprueba si el servidor está activo y vuelve a intentarlo.	请检查服务器是否运行，然后重试。
+Остановить сервер?	Зупинити сервер?	Stop the server?	¿Detener el servidor?	停止服务器？
+Перезапустить сервер?	Перезапустити сервер?	Restart the server?	¿Reiniciar el servidor?	重启服务器？
+Запустить сервер?	Запустити сервер?	Start the server?	¿Iniciar el servidor?	启动服务器？
+Пароль локальной консоли RCON	Пароль локальної консолі RCON	Local RCON password	Contraseña RCON local	本地 RCON 密码
+С RCON отправятся SaveWorld и DoExit. Если ARK Lite сам открыл отдельную консоль, без пароля можно запросить Ctrl+C. В этом случае сохрани мир заранее. Процесс принудительно не завершается.	Через RCON надійдуть SaveWorld і DoExit. Для власної консолі ARK Lite можна без пароля надіслати Ctrl+C. Тоді спочатку збережи світ. Примусового завершення немає.	RCON sends SaveWorld and DoExit. If ARK Lite opened a separate console, leave the password blank for Ctrl+C. Save the world first in that case. No forced termination.	RCON enviará SaveWorld y DoExit. Si ARK Lite abrió una consola propia, deja la clave vacía para enviar Ctrl+C. En ese caso, guarda el mundo antes. No se fuerza el cierre.	RCON 将发送 SaveWorld 和 DoExit。若独立控制台由 ARK Lite 打开，可留空密码以发送 Ctrl+C，此时请提前保存世界。不会强制终止进程。
+Сервер завершит сеанс всех игроков. Предупреди их заранее. Запрос на остановку нельзя отменить после отправки. При тайм-ауте проверь окно сервера.	Усі гравці будуть відключені. Попередь їх заздалегідь. Надіслану команду зупинки скасувати не можна. У разі затримки перевір вікно сервера.	All players will be disconnected. Warn them first. A stop request cannot be undone after sending. If it times out, check the server window.	Se desconectarán todos los jugadores. Avísales antes. Una vez enviada, la orden no puede cancelarse. Si tarda demasiado, revisa la ventana del servidor.	服务器将断开所有玩家。请提前通知。停止请求发出后不可撤销。超时请检查服务器窗口。
+Игровой порт ~, запрос ~, мест ~, модов ~. Опыт ×~, приручение ×~, сбор ×~.	Порт гри ~, запит ~, місць ~, модів ~. Досвід ×~, приручення ×~, збір ×~.	Game port ~, query ~, slots ~, mods ~. XP ×~, taming ×~, harvest ×~.	Puerto del juego ~, consulta ~, plazas ~, mods ~. EXP ×~, domesticación ×~, recursos ×~.	游戏端口 ~，查询端口 ~，人数上限 ~，模组 ~。经验 ×~，驯服 ×~，采集 ×~。
+Будет запущен указанный EXE. Лаунчер сделает копии изменяемых INI, применит рейты и список модов к общим настройкам WindowsServer. Если есть сохранение, перед запуском создаст копию выбранной папки.	Лаунчер збереже копії змінюваних INI, застосує рейти й моди до спільних налаштувань WindowsServer та запустить вказаний EXE. Якщо є збереження, спершу створить копію папки.	The launcher backs up affected INI files, applies rates and mods to shared WindowsServer settings and starts the displayed EXE. Existing saves in the selected folder are backed up first.	Se copiarán los INI afectados y las partidas de la carpeta elegida, se aplicarán multiplicadores y mods a la configuración común de WindowsServer y se iniciará el EXE indicado.	启动器会备份需要更改的 INI 文件，对共用的 WindowsServer 设置应用倍率和模组，然后启动所示 EXE。所选目录如有存档会先备份。
+Импорт BAT частичный. Скрипты, служебные команды и пароли из него не запускаются и не переносятся. Проверь защиту и совместимость мира.	Імпорт BAT частковий. Сценарії, команди та паролі пропущено. Перевір захист і сумісність світу.	Partial BAT import. Scripts, extra commands and passwords are skipped. Check security and world compatibility.	Importación parcial de BAT. Se omiten scripts, comandos extra y contraseñas. Revisa la seguridad y la compatibilidad del mundo.	BAT 仅部分导入。已忽略脚本、附加命令和密码。请检查安全设置和世界兼容性。
+Убедись, что путь ведёт к доверенному серверу и папка соответствует нужной карте. Загрузка карты может занять несколько минут.	Перевір шлях до довіреного сервера та відповідність папки карті. Завантаження карти може тривати кілька хвилин.	Verify the server executable is trusted and the folder matches the map. Loading may take several minutes.	Comprueba que el ejecutable sea de confianza y la carpeta coincida con el mapa. La carga puede tardar varios minutos.	请确认服务器文件可信，且目录与地图匹配。载入地图可能需要几分钟。
+Сохранить и перезапустить	Зберегти й перезапустити	Save and restart	Guardar y reiniciar	保存并重启
+Применить и запустить	Застосувати й запустити	Apply and start	Aplicar e iniciar	应用并启动
+Установка Steam ещё не готова либо не совпадает с выбранной веткой и версией. Проверь профиль.	Встановлення в Steam ще триває або версія чи гілка не збігається. Перевір профіль.	Steam installation is incomplete or the branch or version differs. Check the profile.	Steam no ha terminado o la rama o versión no coinciden. Revisa el perfil.	Steam 安装尚未完成，或分支、版本不匹配。请检查配置。
+В папке выделенного сервера не хватает установленных модов —	На виділеному сервері бракує модів —	Missing dedicated server mods —	Faltan mods del servidor dedicado —	专用服务器缺少模组 —
+. Проверь папку Content\Mods.	. Перевір папку Content\Mods.	. Check Content\Mods.	. Revisa Content\Mods.	。请检查 Content\Mods。
+Лимит копий достигнут. Перенеси старые архивы перед запуском.	Досягнуто ліміту копій. Перенеси старі архіви перед запуском.	Backup limit reached. Move older archives before starting.	Límite de copias alcanzado. Mueve archivos antiguos antes de iniciar.	已达到备份上限。启动前请移走旧备份。
+Сервер остановлен	Сервер зупинено	Server stopped	Servidor detenido	服务器已停止
+Процесс выделенного сервера завершился.	Процес виділеного сервера завершився.	The dedicated server process has exited.	El proceso del servidor dedicado ha terminado.	专用服务器进程已退出。
+Запускаю	Запускаю	Starting	Iniciando	正在启动
+Сохраняю параметры и запускаю сервер.	Зберігаю параметри й запускаю сервер.	Saving settings and starting the server.	Guardando ajustes e iniciando el servidor.	正在保存设置并启动服务器。
+Сервер завершился при старте. Проверь журнал игры.	Сервер завершився під час запуску. Перевір журнал гри.	Server exited during startup. Check the game log.	El servidor se cerró al iniciar. Revisa el registro del juego.	服务器启动时退出。请检查游戏日志。
+Дождись загрузки карты. Готовность к подключению можно проверить в разделе «Консоль и игроки».	Дочекайся завантаження карти. Перевір готовність у розділі «Консоль і гравці».	Wait for the map to load. Check readiness in Console and players.	Espera a que cargue el mapa. Revisa el estado en Consola y jugadores.	请等待地图载入，在控制台和玩家中检查是否可以连接。
+Локальный сервер	Локальний сервер	Local server	Servidor local	本地服务器
+Проверка интерфейса консоли.	Перевірка інтерфейсу консолі.	Console interface preview.	Vista previa de la consola.	控制台界面预览。
+В журнале пока нет записей.	У журналі ще немає записів.	The log is empty.	El registro está vacío.	暂无日志。
+Обновить лог	Оновити лог	Refresh log	Actualizar registro	刷新日志
+Онлайн и пинг	Онлайн і пінг	Players and ping	Jugadores y ping	人数和延迟
+Пароль RCON · только для этого запроса	Пароль RCON · лише для цього запиту	RCON password · this request only	Contraseña RCON · solo para esta solicitud	RCON 密码 · 仅用于此次请求
+Команда	Команда	Command	Comando	命令
+Сервер не запущен	Сервер не працює	Server not running	Servidor inactivo	服务器未运行
+Сначала открой сервер из выбранной папки.	Спочатку запусти сервер із вибраної папки.	Start the server from the selected folder first.	Primero inicia el servidor desde la carpeta elegida.	请先从所选目录启动服务器。
+Команда отправлена. Сервер не вернул текст.	Команду надіслано. Сервер не повернув тексту.	Command sent. The server returned no text.	Comando enviado. El servidor no devolvió texto.	已发送命令，服务器未返回文本。
+Игроки	Гравці	Players	Jugadores	玩家
+Сохранить мир	Зберегти світ	Save world	Guardar mundo	保存世界
+Команды RCON доступны для выбранного сервера на этом ПК. Разрешены ListPlayers, SaveWorld, GetChat, GetGameLog, Broadcast и ServerChat. Доступ к сети не требуется для чтения журнала.	RCON працює для вибраного сервера на цьому ПК. Доступні ListPlayers, SaveWorld, GetChat, GetGameLog, Broadcast і ServerChat. Журнал можна читати без мережі.	Local RCON commands include ListPlayers, SaveWorld, GetChat, GetGameLog, Broadcast and ServerChat on the selected server. You can read the log offline.	El servidor local admite ListPlayers, SaveWorld, GetChat, GetGameLog, Broadcast y ServerChat por RCON. El registro se puede leer sin conexión.	仅对本机所选服务器提供 RCON。允许 ListPlayers、SaveWorld、GetChat、GetGameLog、Broadcast 和 ServerChat。读取日志不需要网络。
+Закрыть консоль	Закрити консоль	Close console	Cerrar consola	关闭控制台
+Отправить команду	Надіслати команду	Send command	Enviar comando	发送命令
+~  ·  ~  ·  ~ мс\nИгроков  ~ / ~    ·    Версия из ответа  ~	~ · ~ · ~ мс\nГравців ~ / ~ · Версія у відповіді ~	~ · ~ · ~ ms\nPlayers ~ / ~ · Reported version ~	~ · ~ · ~ ms\nJugadores ~ / ~ · Versión indicada ~	~ · ~ · ~ 毫秒\n玩家 ~ / ~ · 返回版本 ~
+Игроков нет.	Гравців немає.	No players online.	Ningún jugador en línea.	没有在线玩家。
+Сервер не предоставил имена.	Сервер не надав імен.	Server did not provide names.	El servidor no proporcionó nombres.	服务器未提供玩家名称。
+СИСТЕМА	СИСТЕМА	SYSTEM	SISTEMA	系统
+Настройки компьютера, ресурсы игры и сохранения.	Налаштування комп’ютера, ресурси гри та збереження.	PC settings, game files and saves.	Configuración del equipo, recursos y partidas.	电脑设置、游戏资源和存档。
+Нагрузка на компьютер	Навантаження на комп’ютер	System usage	Uso del equipo	系统负载
+Подробнее	Докладніше	Details	Detalles	详情
+Процессор	Процесор	Processor	Procesador	处理器
+Видеокарта · 3D	Відеокарта · 3D	GPU · 3D	GPU · 3D	显卡 · 3D
+Оперативная память	Оперативна пам’ять	Memory	Memoria	内存
+Нагрузка ·	Навантаження ·	Usage ·	Uso ·	负载 ·
+Получаю данные…	Отримую дані…	Reading metrics…	Obteniendo datos…	正在读取数据…
+Система	Система	System	Sistema	系统
+Счётчик 3D недоступен	Лічильник 3D недоступний	3D counter unavailable	Contador 3D no disponible	3D 计数器不可用
+из	з	of	de	/
+Графика и FPS	Графіка й FPS	Graphics and FPS	Gráficos y FPS	画质和帧率
+Профиль по возможностям ПК и возврат настроек	Профіль за можливостями ПК та відновлення налаштувань	Hardware presets and graphics restore	Perfiles para tu equipo y restauración	根据配置推荐画质并还原设置
+Моды Steam	Моди Steam	Steam mods	Mods de Steam	Steam 模组
+Размер, версия и зависимости в Мастерской	Розмір, версія та залежності в Майстерні	Workshop size, version and dependencies	Tamaño, versión y dependencias de Workshop	创意工坊大小、版本和依赖关系
+Сохранения	Збереження	Saves	Partidas	存档
+Копии миров, персонажей и племён	Копії світів, персонажів і племен	Back up worlds, characters and tribes	Copias de mundos, personajes y tribus	备份世界、角色和部落
+Очистка диска	Очищення диска	Disk cleanup	Liberar espacio	磁盘清理
+Старые журналы, лишние карты и моды	Старі журнали, зайві карти й моди	Old logs, extra maps and mods	Registros antiguos, mapas y mods extra	旧日志、额外地图和模组
+Сжатие ARK	Стиснення ARK	ARK compression	Compresión de ARK	压缩 ARK
+Четыре режима обработки и проверка ресурсов	Чотири режими та перевірка ресурсів	Four modes and a game file scan	Cuatro modos y análisis de archivos	四种压缩模式和游戏资源扫描
+Проверить и сжать ресурсы других игр	Перевірити й стиснути ресурси інших ігор	Scan and compress other games’ assets	Analiza y comprime recursos de otros juegos	扫描并压缩其他游戏的资源
+Мониторинг	Моніторинг	Performance monitor	Monitor de rendimiento	性能监控
+Обновление каждые 1,7 с, пока окно открыто	Оновлення кожні 1,7 с, поки вікно відкрите	Refreshes every 1.7 seconds while open	Se actualiza cada 1,7 s mientras esté abierto	打开此窗口时每 1.7 秒刷新
+Графика · 3D	Графіка · 3D	Graphics · 3D	Gráficos · 3D	图形 · 3D
+ARK · память	ARK · пам’ять	ARK · RAM	ARK · RAM	ARK · 内存
+Сервер · память	Сервер · пам’ять	Server · RAM	Servidor · RAM	服务器 · 内存
+Сервер · CPU	Сервер · CPU	Server · CPU	Servidor · CPU	服务器 · CPU
+Показатель GPU отражает наиболее загруженный 3D-движок.	GPU показує найбільше завантаження серед 3D-рушіїв.	GPU shows the busiest 3D engine.	El indicador GPU muestra el motor 3D con mayor carga.	GPU 指标显示负载最高的 3D 引擎。
+потоков  ·	потоків ·	threads ·	hilos ·	线程 ·
+ОЗУ	ОЗП	RAM	RAM	内存
+видеопамяти	відеопам’яті	VRAM	VRAM	显存
+видео    ·	відео ·	VRAM ·	VRAM ·	显存 ·
+Подбор по объёму памяти и потокам CPU. Итоговый FPS зависит от сцены и разрешения.	Підбір за обсягом пам’яті й потоками CPU. FPS залежить від сцени та роздільності.	Based on memory and CPU threads. Actual FPS depends on scene and resolution.	Según memoria e hilos de CPU. Los FPS dependen de la escena y la resolución.	按内存和 CPU 线程推荐。实际帧率取决于场景及分辨率。
+Рекомендован	Рекомендовано	Recommended	Recomendado	推荐
+Масштаб	Масштаб	Scale	Escala	缩放
+Тени  ~/3      Текстуры  ~/3      Эффекты  ~/3      Дальность  ~/3	Тіні ~/3   Текстури ~/3   Ефекти ~/3   Дальність ~/3	Shadows ~/3   Textures ~/3   Effects ~/3   Distance ~/3	Sombras ~/3   Texturas ~/3   Efectos ~/3   Distancia ~/3	阴影 ~/3   纹理 ~/3   特效 ~/3   视距 ~/3
+Изменятся 10 параметров качества в GameUserSettings.ini клиента. Лаунчер сохранит копию рядом. Для применения закрой ARK. Настройки сервера останутся прежними.	Зміняться 10 параметрів якості у GameUserSettings.ini клієнта. Резервна копія буде поруч. Закрий ARK перед застосуванням. Серверні параметри залишаться без змін.	Changes 10 quality settings in the client’s GameUserSettings.ini and saves a copy beside it. Close ARK first. Server settings stay unchanged.	Se cambiarán 10 ajustes de calidad en GameUserSettings.ini del cliente y se guardará una copia junto al archivo. Cierra ARK antes. El servidor no cambia.	将修改客户端 GameUserSettings.ini 中的 10 项画质设置，并在原处备份。请先关闭 ARK。服务器设置保持不变。
+Параметры сохранены	Параметри збережено	Settings saved	Ajustes guardados	设置已保存
+Возвращены прежние параметры графики. Другие настройки сохранены.	Попередню графіку відновлено. Інші налаштування збережено.	Previous graphics restored. Other settings were kept.	Gráficos anteriores restaurados. Se conservan los demás ajustes.	已还原之前的画质，其他设置保持不变。
+Применён профиль «	Застосовано профіль «	Applied preset “	Perfil aplicado «	已应用预设“
+». Проверь результат при следующем запуске ARK.	». Перевір результат при наступному запуску ARK.	”. Check the result next time you launch ARK.	». Comprueba el resultado al volver a abrir ARK.	”。下次启动 ARK 时请检查效果。
+Вернуть графику	Відновити графіку	Restore graphics	Restaurar gráficos	还原画质
+Применить профиль	Застосувати профіль	Apply preset	Aplicar perfil	应用预设
+Сначала установи ARK	Спершу встанови ARK	Install ARK first	Primero instala ARK	请先安装 ARK
+Для этого раздела нужна установленная ARK: Survival Evolved в библиотеке Steam.	Потрібна встановлена ARK: Survival Evolved у бібліотеці Steam.	This section requires ARK: Survival Evolved installed in a Steam library.	Esta sección requiere ARK: Survival Evolved instalado en Steam.	此功能需要已在 Steam 库安装 ARK: Survival Evolved。
+В списке только журналы и дампы старше 14 дней из Logs и Crashes. Можно отправить их в корзину Windows. Размер освободится после очистки корзины.	Тут лише журнали та дампи з Logs і Crashes, старші за 14 днів. Їх можна перемістити в кошик Windows. Місце звільниться після очищення кошика.	Only logs and dumps over 14 days old in Logs and Crashes are listed. You can move them to the Windows Recycle Bin. Space is freed when the bin is emptied.	Solo se muestran registros y volcados de Logs y Crashes de más de 14 días. Puedes enviarlos a la papelera de Windows. Se libera espacio al vaciarla.	仅列出 Logs 和 Crashes 中超过 14 天的日志及转储文件。可将它们移到 Windows 回收站，清空后才会释放空间。
+~ файлов   ·   ~	Файлів ~ · ~	~ files · ~	~ archivos · ~	~ 个文件 · ~
+Подходящих старых журналов нет.	Старих журналів немає.	No eligible old logs.	No hay registros antiguos aptos.	没有符合条件的旧日志。
+Дополнения и карты	Доповнення та карти	Expansions and maps	Expansiones y mapas	扩展内容与地图
+~ модов вне профиля сервера  ·  ~	Модів поза профілем сервера ~ · ~	~ mods outside the server profile · ~	~ mods fuera del perfil del servidor · ~	服务器配置以外的模组 ~ 个 · ~
+Они могут быть нужны для других миров.	Вони можуть знадобитися для інших світів.	Other worlds may need them.	Otros mundos pueden necesitarlos.	其他世界可能需要这些内容。
+Моды	Моди	Mods	Mods	模组
+В корзину ·	До кошика ·	Recycle ·	A la papelera ·	移至回收站 ·
+Отправить в корзину?	Перемістити до кошика?	Move to Recycle Bin?	¿Enviar a la papelera?	移到回收站？
+Windows обработает все	Windows обробить усі	Windows will process all	Windows procesará los	Windows 将处理列表中的
+файлов из списка журналов и дампов. Если система предложит постоянное удаление, выбери отмену.	файлів зі списку журналів і дампів. Якщо Windows запропонує видалення назавжди, скасуй його.	listed logs and dumps. Cancel if Windows offers permanent deletion.	registros y volcados de la lista. Cancela si Windows propone eliminarlos permanentemente.	个日志和转储文件。如果 Windows 提示永久删除，请取消。
+Открыть подтверждение Windows	Відкрити підтвердження Windows	Show Windows confirmation	Abrir confirmación de Windows	打开 Windows 确认窗口
+Очистка завершена	Очищення завершено	Cleanup complete	Limpieza terminada	清理完成
+В корзину перемещено файлов —	Переміщено до кошика —	Files moved to Recycle Bin —	Archivos enviados a la papelera —	移至回收站的文件数 —
+Установленные карты	Встановлені карти	Installed maps	Mapas instalados	已安装的地图
+The Island остаётся в базе. Ниже перечислены дополнительные пакеты вне выбранного профиля сервера и друга.	The Island залишається в базі. Нижче є додаткові пакети поза профілями сервера й друга.	The Island stays in the base game. These packs are outside the selected server and friend profiles.	The Island se queda en el juego base. Estos paquetes no figuran en los perfiles del servidor y del amigo.	The Island 保留在基础游戏中。以下为当前服务器和朋友配置以外的地图包。
+Оценка до сжатия  ·	Оцінка до стиснення ·	Estimated before compression ·	Estimación sin comprimir ·	压缩前预估 ·
+Других пакетов нет.	Інших пакетів немає.	No other packs.	No hay más paquetes.	没有其他地图包。
+Перед снятием DLC проверь свои миры и состав сервера. Дополнения отключаются вручную в свойствах ARK в Steam.	Перевір свої світи й сервер перед вимкненням DLC. Керуй DLC вручну у властивостях ARK у Steam.	Check worlds and server requirements first. Disable DLC manually in ARK properties in Steam.	Revisa tus mundos y el servidor antes de desactivar un DLC manualmente en las propiedades de ARK en Steam.	先确认世界和服务器所需地图。请在 Steam 的 ARK 属性中手动停用 DLC。
+Нет описания	Немає опису	No description	Sin descripción	无说明
+Другая игра	Інша гра	Different game	Otro juego	其他游戏
+Коллекция	Колекція	Collection	Colección	合集
+Есть обновление	Є оновлення	Update available	Actualización disponible	有更新
+Есть зависимости	Є залежності	Has dependencies	Tiene dependencias	有依赖
+Установлен	Встановлено	Installed	Instalado	已安装
+Вне профиля	Поза профілем	Outside profile	Fuera del perfil	配置以外
+В кэше Steam	У кеші Steam	In Steam cache	En caché de Steam	在 Steam 缓存中
+Не установлен	Не встановлено	Not installed	Sin instalar	未安装
+Нет файлов	Немає файлів	No files	Sin archivos	没有文件
+Набор друга	Набір друга	Friend’s mod list	Mods de tu amigo	朋友的模组
+Серверный профиль	Профіль сервера	Server profile	Perfil del servidor	服务器配置
+модов    /    На диске	модів / На диску	mods / On disk	mods / En disco	个模组 / 磁盘占用
+Моды в профиле не указаны. Можно добавить ID из Мастерской.	У профілі немає модів. Можна додати ID з Майстерні.	No mods in the profile. Add IDs from the Workshop.	El perfil no tiene mods. Añade ID de Workshop.	配置未指定模组。可以从创意工坊添加 ID。
+Не хватает ~   ·   Связей вне набора ~   ·   Обновлений ~   ·   Без данных Steam ~	Бракує ~ · Інші зв’язки ~ · Оновлень ~ · Без даних Steam ~	Missing ~ · Extra links ~ · Updates ~ · No Steam data ~	Faltan ~ · Enlaces extra ~ · Actualizaciones ~ · Sin datos de Steam ~	缺少 ~ · 额外关联 ~ · 更新 ~ · 无 Steam 信息 ~
+Мод и порядок	Мод і порядок	Mod and order	Mod y orden	模组和顺序
+Статус	Стан	Status	Estado	状态
+На диске	На диску	On disk	En disco	磁盘占用
+Мод	Мод	Mod	Mod	模组
+Здесь пока нет модов	Тут ще немає модів	No mods here yet	Aún no hay mods	暂无模组
+Открой Мастерскую Steam или добавь набор из профиля.	Відкрий Майстерню Steam або додай набір із профілю.	Open Steam Workshop or load a profile’s mod list.	Abre Steam Workshop o añade mods desde un perfil.	打开 Steam 创意工坊或从配置添加模组。
+Связи указывает автор. Конфликты кода не проверяются. После подписки дождись	Зв’язки вказує автор. Конфлікти коду не перевіряються. Після підписки дочекайся	Links come from the author. Code conflicts are not checked. Subscribe, wait for Steam	El autor indica los enlaces. No se revisan conflictos de código. Espera a que Steam	关联信息由作者提供。不会检查代码冲突。订阅后请等待 Steam 下载完毕，
+загрузки в Steam, открой игру для установки модов и нажми «Обновить».	завантаження у Steam, відкрий гру для встановлення модів і натисни «Оновити».	to finish downloading, then open the game to install the mods and click Refresh.	termine de descargar, abre el juego para instalar los mods y pulsa Actualizar.	再启动游戏安装模组，然后点击刷新。
+Мастерская	Майстерня	Workshop	Workshop	创意工坊
+Запустить ARK	Запустити ARK	Start ARK	Iniciar ARK	启动 ARK
+Сверить со Steam	Звірити зі Steam	Check with Steam	Consultar Steam	与 Steam 核对
+Сверяю моды с Мастерской	Звіряю моди з Майстернею	Checking mods against Workshop	Comparando mods con Workshop	正在与创意工坊核对模组
+Запрашиваю общедоступные данные по ID модов без входа в аккаунт.	Запитую відкриті дані за ID модів без входу в акаунт.	Requesting public mod details by ID without signing in.	Consultando datos públicos por ID sin iniciar sesión.	按 ID 查询公开模组信息，无需登录。
+В игре	У грі	In game	En el juego	游戏内
+В Мастерской на диске	У Майстерні на диску	Workshop files on disk	Workshop en disco	创意工坊磁盘占用
+Опубликованные связи	Опубліковані зв’язки	Published links	Enlaces publicados	已发布的关联
+Нажми «Сверить со Steam», чтобы получить описание.	Натисни «Звірити зі Steam», щоб отримати опис.	Click Check with Steam to get the description.	Pulsa Consultar Steam para obtener la descripción.	点击与 Steam 核对获取说明。
+У Steam нет сведений о дополнительных связях. Проверь требования на странице мода.	У Steam немає інших зв’язків. Перевір вимоги на сторінці мода.	Steam lists no further links. Check requirements on the mod page.	Steam no indica otros enlaces. Mira los requisitos en la página del mod.	Steam 没有其他关联信息。请在模组页面检查要求。
+Добавить связи в набор сервера	Додати зв’язки до модів сервера	Add related mods to server	Añadir vinculados al servidor	将关联模组添加到服务器
+Открыть мод	Відкрити мод	Open mod	Abrir mod	打开模组
+Моды выделенного сервера	Моди виділеного сервера	Dedicated server mods	Mods del servidor dedicado	专用服务器模组
+Укажи ID из адресов страниц Мастерской через запятую в порядке загрузки. Для сервера без модов оставь поле пустым.	Введи ID зі сторінок Майстерні через кому в порядку завантаження. Для сервера без модів залиш поле порожнім.	Enter comma-separated IDs from Workshop URLs in load order. Leave blank for a server without mods.	Introduce los ID de las URL de Workshop en orden de carga y separados por comas. Deja vacío para jugar sin mods.	按照加载顺序输入创意工坊网址中的 ID，以英文逗号分隔。无模组服务器可留空。
+Список модов	Список модів	Mod list	Lista de mods	模组列表
+Сохранение меняет только локальный профиль. При управляемом запуске ID будут записаны в ActiveMods. Проверь, что файлы модов есть и на сервере, и у игроков.	Збереження змінює лише локальний профіль. Під час запуску через лаунчер ID буде записано в ActiveMods. Перевір наявність файлів модів на сервері й у гравців.	Saving only changes the local profile. Launching through ARK Lite writes IDs to ActiveMods. Make sure the server and players have the mod files.	Guardar solo cambia el perfil local. Al iniciar con ARK Lite, los ID se escriben en ActiveMods. Revisa que servidor y jugadores tengan los archivos.	保存仅修改本地配置。通过启动器启动时会将 ID 写入 ActiveMods。请确认服务器与玩家均已安装模组文件。
+Сохранить набор	Зберегти набір	Save list	Guardar lista	保存列表
+Локальные игры и приложения на NTFS  ·	Локальні ігри та програми на NTFS ·	Local games and apps on NTFS ·	Juegos y aplicaciones en NTFS ·	本地 NTFS 游戏和应用 ·
+Выбери одну игру для анализа. Сжатие обрабатывает только поддерживаемые форматы ресурсов. ARK и системные компоненты Steam исключены.	Вибери гру для аналізу. Обробляються лише підтримувані формати ресурсів. ARK і системні компоненти Steam виключено.	Choose one game to scan. Only supported asset types qualify. ARK and Steam system components are excluded.	Elige un juego para analizar. Solo se procesan formatos compatibles. Se excluyen ARK y componentes del sistema Steam.	选择一个游戏进行分析。仅处理支持的资源格式，已排除 ARK 和 Steam 系统组件。
+Нет подходящих установок на локальных дисках.	На локальних дисках немає сумісних установок.	No eligible installations on local drives.	No hay instalaciones compatibles en discos locales.	本地磁盘没有符合条件的游戏。
+Закрыть список	Закрити список	Close list	Cerrar lista	关闭列表
+Ресурсы игры	Ресурси гри	Game assets	Recursos del juego	游戏资源
+Можно обработать	Доступно для обробки	Eligible	Procesable	可处理
+Уже сэкономлено	Уже заощаджено	Already saved	Ya ahorrado	已节省
+Для отката	Для відновлення	To restore	Para restaurar	还原所需
+Файлов в журнале  ~    ·    Найдено ресурсов  ~    ·    Пропущено  ~	У журналі ~ · Знайдено ресурсів ~ · Пропущено ~	Files in log ~ · Assets found ~ · Skipped ~	Registrados ~ · Recursos ~ · Omitidos ~	已记录文件 ~ · 找到资源 ~ · 跳过 ~
+Режим	Режим	Mode	Modo	模式
+Закрой игру и выйди из Steam. Совместимость каждой игры и её античита нужно проверять отдельно. Не используй сжатие, если разработчик запрещает изменение способа хранения ресурсов.	Закрий гру та Steam. Перевір сумісність гри й античита. Не використовуй стиснення, якщо розробник забороняє змінювати спосіб зберігання ресурсів.	Close the game and Steam. Check each game and anti-cheat for compatibility. Skip compression if the developer prohibits changes to asset storage.	Cierra el juego y Steam. Comprueba la compatibilidad con el juego y su antitrampas. No comprimas si el desarrollador prohíbe modificar el almacenamiento de recursos.	请关闭游戏并退出 Steam。需分别确认游戏和反作弊系统的兼容性。如果开发者禁止更改资源存储方式，请勿压缩。
+Распаковать ресурсы?	Розпакувати ресурси?	Decompress assets?	¿Descomprimir recursos?	解压资源？
+Сжать ресурсы игры?	Стиснути ресурси гри?	Compress game assets?	¿Comprimir recursos del juego?	压缩游戏资源？
+Только файлы из журнала Steam Lite. Потребуется около	Лише файли з журналу Steam Lite. Потрібно близько	Only files logged by Steam Lite. You’ll need about	Solo archivos registrados por Steam Lite. Necesitas unos	仅处理 Steam Lite 记录的文件。大约需要
+и запас.	і запас.	plus a reserve.	más un margen.	及额外预留空间。
+Подходит для обработки	Доступно для обробки	Eligible for processing	Apto para procesar	可处理
+. Режим «	. Режим «	. Mode “	. Modo «	。模式“
+». Перед началом и после обработки будет сверяться содержимое каждого файла.	». Вміст кожного файла перевіряється до та після обробки.	”. Each file’s contents are checked before and after processing.	». Se verificará el contenido de cada archivo antes y después.	”。处理前后均会检查每个文件的内容。
+Игра и Steam должны быть закрыты.	Гра й Steam мають бути закриті.	Close the game and Steam first.	Cierra el juego y Steam antes de continuar.	请先关闭游戏和 Steam。
+Распаковать	Розпакувати	Decompress	Descomprimir	解压
+Начать сжатие	Почати стиснення	Start compression	Iniciar compresión	开始压缩
+Steam Lite · готово	Steam Lite · готово	Steam Lite · done	Steam Lite · listo	Steam Lite · 完成
+Изменено файлов — ~. Пропущено — ~.	Змінено файлів — ~. Пропущено — ~.	~ files changed. ~ skipped.	~ archivos cambiados. ~ omitidos.	已修改 ~ 个文件，跳过 ~ 个。
+Дополнительно занято	Додатково зайнято	Additional space used	Espacio adicional usado	额外占用
+Освобождено	Звільнено	Freed	Liberado	已释放
+Сжать ресурсы	Стиснути ресурси	Compress assets	Comprimir recursos	压缩资源
+Лимит автокопий	Ліміт автокопій	Automatic backup limit	Límite de copias automáticas	自动备份上限
+Архивы с новой копией могут занять более 20 ГиБ. Автокопии приостановлены. Перенеси старые архивы на другой диск и снова включи их. Существующие архивы сохранены.	Архіви з новою копією можуть перевищити 20 ГіБ. Автокопії призупинено. Перенеси старі архіви на інший диск і знову ввімкни функцію. Старі копії збережено.	The new backup could take total storage over 20 GiB. Automatic backups paused. Move older archives to another drive, then re-enable backups. Existing copies are kept.	La nueva copia podría superar el total de 20 GiB. Copias automáticas en pausa. Mueve archivos antiguos a otro disco y vuelve a activarlas. Las copias existentes se conservan.	新增备份后总量可能超过 20 GiB，已暂停自动备份。请将旧备份移至其他磁盘后重新开启。现有备份已保留。
+Проверено	Перевірено	Verified	Verificado	已验证
+Копия проверена	Копію перевірено	Backup verified	Copia verificada	备份已验证
+файлов    ·	файлів ·	files ·	archivos ·	个文件 ·
+К резервным копиям	До резервних копій	Back to backups	Volver a copias	返回备份
+Сохранения и копии	Збереження й копії	Saves and backups	Partidas y copias	存档和备份
+Клиент	Клієнт	Client	Cliente	客户端
+Пока нет сохранений	Ще немає збережень	No saves yet	Aún no hay partidas	暂无存档
+Создай мир или выбери папку выделенного сервера.	Створи світ або вибери папку виділеного сервера.	Create a world or choose a dedicated server folder.	Crea un mundo o elige la carpeta del servidor dedicado.	请创建世界或选择专用服务器目录。
+Папка мира или профиля	Папка світу або профілю	World or profile folder	Carpeta del mundo o perfil	世界或角色文件夹
+Есть только архив	Лише архів	Backup only	Solo copia	仅有备份
+Создать копию	Створити копію	Back up now	Crear copia	立即备份
+Копии каждые 30 минут	Копії кожні 30 хвилин	Back up every 30 minutes	Copiar cada 30 minutos	每 30 分钟备份
+Включить автокопии?	Увімкнути автокопії?	Enable automatic backups?	¿Activar copias automáticas?	开启自动备份？
+Раз в 30 минут, пока открыт ARK Lite, проверяется один выбранный мир. При изменениях создаётся копия. Общий лимит для автокопирования 20 ГиБ, удаления старых копий нет. Прежний выбор мира заменится.	Кожні 30 хвилин, доки ARK Lite відкритий, перевіряється один вибраний світ. За наявності змін створюється копія. Ліміт — 20 ГіБ. Старі копії не видаляються. Попередній вибір світу буде змінено.	While ARK Lite is open, one selected world is checked every 30 minutes. Changes trigger a backup. The total limit is 20 GiB. Old copies stay intact. This replaces the previous world selection.	Con ARK Lite abierto se revisa un mundo cada 30 minutos. Si hay cambios se crea una copia. Límite total de 20 GiB. No se eliminan copias antiguas. Se sustituye la selección anterior.	ARK Lite 开启时每 30 分钟检查一个选定世界，发生更改才备份。总上限为 20 GiB，不会删除旧备份。此选择将替换上次设置的世界。
+Включить	Увімкнути	Enable	Activar	开启
+Автокопии при изменениях	Автокопії після змін	Automatic backups on change	Copias automáticas si hay cambios	有变化时自动备份
+Раз в 30 минут, пока открыт лаунчер. Только для выбранной папки.	Кожні 30 хвилин, доки відкрито лаунчер. Лише для вибраної папки.	Every 30 minutes while the launcher is open. Selected folder only.	Cada 30 minutos con el lanzador abierto. Solo la carpeta elegida.	启动器开启时每 30 分钟检查一次，仅针对所选目录。
+Архивы  ·	Архіви ·	Archives ·	Copias ·	备份 ·
+файлов	файлів	files	archivos	个文件
+Восстановить	Відновити	Restore	Restaurar	恢复
+Восстановить сохранение?	Відновити збереження?	Restore this save?	¿Restaurar esta partida?	恢复该存档？
+Для восстановления закрой ARK и выделенный сервер. Копия будет проверена. Текущий каталог целиком сохранится в соседней папке с префиксом _arklite-before-.	Закрий ARK і сервер. Копію буде перевірено. Поточну папку буде повністю збережено поруч із префіксом _arklite-before-.	Close ARK and the dedicated server. The backup will be verified. The entire current folder will be kept alongside it with the prefix _arklite-before-.	Cierra ARK y el servidor. Se verificará la copia. La carpeta actual se conservará completa junto a la restaurada con el prefijo _arklite-before-.	请关闭 ARK 和专用服务器。备份会先经过验证。当前完整目录将保留在旁边，名称前缀为 _arklite-before-。
+Сохранение восстановлено	Збереження відновлено	Save restored	Partida restaurada	存档已恢复
+Предыдущий мир сохранён в папке	Попередній світ залишено в папці	Previous world kept in	Mundo anterior conservado en	原世界已保存在
+Мир восстановлен в папку	Світ відновлено в папку	World restored to	Mundo restaurado en	已将世界恢复到
+Для этой папки ещё нет архивов.	Для цієї папки ще немає архівів.	No backups for this folder yet.	Aún no hay copias de esta carpeta.	此目录暂无备份。
+Для полной копии останови сервер и игру. Профили LocalProfiles копируются отдельно.	Для повної копії закрий сервер і гру. Папку LocalProfiles копіюй окремо.	Close the server and game for a complete snapshot. Back up LocalProfiles separately.	Cierra el servidor y el juego para una copia completa. Copia LocalProfiles por separado.	要完整备份，请先关闭游戏和服务器。LocalProfiles 需单独备份。
+Папка копий	Папка копій	Backup folder	Carpeta de copias	备份目录
+Steam ещё не закончил	Steam ще працює	Steam is still busy	Steam no ha terminado	Steam 尚未完成
+Заверши установку и проверку файлов в Steam.	Заверши встановлення та перевірку файлів у Steam.	Finish installing and verifying files in Steam.	Completa la instalación y la verificación en Steam.	请在 Steam 中完成安装和文件验证。
+ARK уже работает	ARK уже працює	ARK is running	ARK ya está abierto	ARK 已运行
+Переключись в окно ARK.	Перейди до вікна ARK.	Switch to the ARK window.	Vuelve a la ventana de ARK.	请切换到 ARK 窗口。
+Нечего распаковывать	Немає файлів для розпакування	Nothing to decompress	No hay nada que descomprimir	没有可解压文件
+Здесь нет сжатых файлов, которые относятся к журналу ARK Lite. Другие файлы оставлены без изменений.	Тут немає стиснених файлів із журналу ARK Lite. Інші файли не змінено.	No compressed files from the ARK Lite log were found here. Other files were left alone.	No se encontraron archivos comprimidos registrados por ARK Lite. El resto no se modificó.	此处没有 ARK Lite 记录的压缩文件。其他文件未更改。
+Сжатие не требуется	Стиснення не потрібне	No compression needed	No hace falta comprimir	无需压缩
+Новых несжатых ресурсов не найдено.	Нових нестиснених ресурсів не знайдено.	No new uncompressed assets found.	No se encontraron recursos nuevos sin comprimir.	未找到新的未压缩资源。
+Вернуть исходный размер?	Повернути початковий розмір?	Restore original size?	¿Restaurar el tamaño original?	还原原始大小？
+Сжать установленную игру?	Стиснути встановлену гру?	Compress the installed game?	¿Comprimir el juego instalado?	压缩已安装的游戏？
+Будет распаковано файлов — ~. Они займут ещё примерно ~. Нужен дополнительный запас для работы.	Буде розпаковано файлів — ~. Додатково потрібно близько ~ і робочий запас.	~ files will be decompressed. Allow about ~ of extra space plus a working reserve.	Se descomprimirán ~ archivos. Reserva unos ~ adicionales y un margen de trabajo.	将解压 ~ 个文件。请额外准备约 ~ 和工作空间。
+На обработку доступно ~. Режим «~» (~). Уже сжатые файлы останутся как есть. Для смены их режима сначала сними сжатие.	Доступно ~. Режим «~» (~). Стиснені файли не зміняться. Для зміни їхнього режиму спершу зніми стиснення.	Eligible size ~. Mode “~” (~). Compressed files stay as they are. Decompress them first to change their mode.	Se pueden procesar ~. Modo «~» (~). Los archivos ya comprimidos se conservan. Descomprímelos primero para cambiar de modo.	可处理 ~。模式“~” (~)。已压缩文件保持原样。如要更改压缩模式，请先还原。
+Закрой игру и сервер. Дождись конца обновлений Steam. Сохранения, настройки и исполняемые файлы не обрабатываются.	Закрий гру та сервер. Дочекайся оновлень Steam. Збереження, налаштування та виконувані файли не обробляються.	Close game and server. Wait for Steam updates to finish. Saves, settings and executables are excluded.	Cierra el juego y el servidor. Espera a que Steam termine. Se excluyen partidas, ajustes y ejecutables.	请关闭游戏和服务器，等待 Steam 更新完成。不会处理存档、设置和可执行文件。
+Некоторые файлы недоступны.	Деякі файли недоступні.	Some files are unavailable.	Algunos archivos no están disponibles.	部分文件不可用。
+Пропущено — ~. ~	Пропущено — ~. ~	Skipped ~. ~	Omitidos ~. ~	跳过 ~。~
+Распаковка завершена	Розпакування завершено	Decompression complete	Descompresión terminada	解压完成
+Обработка завершена	Обробку завершено	Processing complete	Proceso terminado	处理完成
+Изменено файлов — ~. ~\nТеперь игра занимает около ~. В Steam может остаться исходное значение.~	Змінено файлів — ~. ~\nГра займає близько ~. Steam може показувати початковий розмір.~	~ files changed. ~\nThe game now uses about ~. Steam may still show the original size.~	~ archivos modificados. ~\nEl juego ocupa unos ~. Steam puede seguir mostrando el tamaño original.~	已更改 ~ 个文件。~\n目前游戏占用约 ~。Steam 可能仍显示原始大小。~
+Steam устанавливает ARK	Steam встановлює ARK	Steam is installing ARK	Steam está instalando ARK	Steam 正在安装 ARK
+Клиент Steam записывает файлы на диск.	Steam записує файли на диск.	Steam is writing files to disk.	Steam está escribiendo en el disco.	Steam 正在写入磁盘。
+Ожидаю Steam	Очікую на Steam	Waiting for Steam	Esperando a Steam	正在等待 Steam
+Обнаружена незаконченная загрузка	Знайдено незавершене завантаження	Incomplete download found	Descarga incompleta encontrada	发现未完成的下载
+Продолжи её в режиме «По частям». Иначе Steam создаст ещё одну копию.	Продовж у режимі «Частинами». Інакше Steam створить ще одну копію.	Resume in staged mode. Otherwise Steam will create a second copy.	Reanuda en modo Por partes. De lo contrario Steam creará otra copia.	请在分批下载模式中继续，否则 Steam 将创建另一份副本。
+Нужно больше места	Потрібно більше місця	More space required	Falta espacio	需要更多空间
+Для обычной установки требуется примерно ~. Выбери другой диск, меньше карт или режим «По частям».	Звичайна установка потребує близько ~. Вибери інший диск, менше карт або режим «Частинами».	Standard installation needs about ~. Choose a different drive, fewer maps or staged mode.	La instalación normal necesita unos ~. Elige otro disco, menos mapas o el modo Por partes.	正常安装需要约 ~。请更换磁盘、减少地图或使用分批模式。
+Подтверди установку в Steam. Не закрывай ARK Lite до завершения загрузки.	Підтвердь установку в Steam. Не закривай ARK Lite до завершення.	Confirm installation in Steam. Keep ARK Lite open until the download finishes.	Confirma la instalación en Steam. Deja ARK Lite abierto hasta que termine la descarga.	请在 Steam 中确认安装。下载完成前不要关闭 ARK Lite。
+Steam устанавливает ARK. Прогресс доступен в разделе «Загрузки» клиента.	Steam встановлює ARK. Прогрес доступний у розділі «Завантаження».	Steam is installing ARK. See Downloads in Steam for progress.	Steam instala ARK. Consulta el progreso en Descargas.	Steam 正在安装 ARK。可在 Steam 下载页查看进度。
+Игра установлена на диске ~, выбран ~. Останови ожидание и открой «Моя игра».	Гра на диску ~, вибрано ~. Припини очікування та відкрий «Моя гра».	Game is on ~, selected drive is ~. Stop waiting and open My game.	El juego está en ~, seleccionaste ~. Detén la espera y abre Mi juego.	游戏安装在 ~，当前选择 ~。请停止等待并打开我的游戏。
+Выбери в Steam ветку ~. Сейчас активна ~.	У Steam вибери гілку ~. Зараз активна ~.	Select ~ in Steam. Current branch is ~.	Elige la rama ~ en Steam. Está activa ~.	请在 Steam 选择 ~ 分支。当前为 ~。
+Проверь DLC в Steam.	Перевір DLC у Steam.	Check DLC in Steam.	Revisa los DLC en Steam.	请在 Steam 检查 DLC。
+Не хватает —	Бракує —	Missing —	Faltan —	缺少 —
+Лишние —	Зайві —	Extra —	Sobran —	多余 —
+Закрой ARK и локальный сервер, чтобы перейти к сжатию.	Закрий ARK і локальний сервер для стиснення.	Close ARK and the local server to compress.	Cierra ARK y el servidor local para comprimir.	请关闭 ARK 和本地服务器后继续压缩。
+Подготовка к сжатию	Підготовка до стиснення	Preparing compression	Preparando compresión	准备压缩
+Версия и набор карт совпали. Проверяю, завершил ли Steam запись файлов.	Версія й карти збігаються. Перевіряю, чи завершив Steam запис файлів.	Version and maps match. Checking if Steam has finished writing files.	Versión y mapas correctos. Comprobando si Steam terminó de escribir.	版本和地图匹配。正在检查 Steam 是否已完成写入。
+Здесь уже начата загрузка	Тут уже почато завантаження	Download already started here	Ya hay una descarga iniciada aquí	此处已有下载
+Чтобы сохранить загруженные данные, продолжи с прежними параметрами. Для отдельной установки выбери другую библиотеку.	Щоб зберегти завантажені дані, продовж із тими ж параметрами. Для нової установки вибери іншу бібліотеку.	Resume with the original settings to keep downloaded data. Choose another library for a separate installation.	Continúa con los ajustes originales para conservar la descarga. Elige otra biblioteca para una instalación aparte.	按原设置继续以保留已下载数据。另行安装请选择其他库。
+Вернуть прежний выбор	Повернути попередній вибір	Restore previous selection	Recuperar selección anterior	恢复上次选择
+Проверь свободное место	Перевір вільне місце	Check free space	Revisa el espacio libre	检查可用空间
+По прогнозу выбранный набор не поместится с резервом. Выбери меньше карт или другой диск.	За оцінкою, місця із запасом не вистачить. Вибери менше карт або інший диск.	This selection may not fit with the reserve. Choose fewer maps or another drive.	La selección podría no caber con el margen. Elige menos mapas u otro disco.	预留空间后所选内容可能放不下。请减少地图或更换磁盘。
+Подготовка к загрузке	Підготовка до завантаження	Preparing download	Preparando descarga	准备下载
+Вернуться	Повернутися	Go back	Volver	返回
+Сверяю выбранную версию со Steam…	Звіряю вибрану версію зі Steam…	Checking selected version with Steam…	Verificando la versión con Steam…	正在与 Steam 核对版本…
+Проверяю состав и размеры пакетов…	Перевіряю вміст і розміри пакетів…	Checking package contents and sizes…	Revisando contenido y tamaño de paquetes…	正在检查软件包内容和大小…
+Повторно сверяю версию перед передачей в Steam…	Повторно звіряю версію перед передачею у Steam…	Rechecking the version before handing files to Steam…	Revisando la versión antes de pasar los archivos a Steam…	交给 Steam 前再次核对版本…
+Во время установки вышло обновление. Публикация приостановлена. Выбери актуальную сборку.	Під час встановлення вийшло оновлення. Реєстрацію в Steam призупинено. Вибери актуальну збірку.	An update arrived during installation. Registration in Steam paused. Choose the latest build.	Ha salido una actualización. Se pausó el registro en Steam. Elige la última compilación.	安装期间发布了更新。已暂停向 Steam 登记，请选择最新构建。
+Файлы готовы для Steam	Файли готові для Steam	Files ready for Steam	Archivos listos para Steam	文件已准备好交给 Steam
+Установлено ~. Экономия от сжатия — ~. Открой Steam на том же аккаунте, проверь ветку и выбранные DLC. Дождись проверки и установки общих компонентов перед игрой.	Встановлено ~. Заощаджено ~. Відкрий Steam з тим самим акаунтом, перевір гілку та DLC. Дочекайся перевірки й встановлення спільних компонентів.	Installed ~. Saved ~ by compression. Open Steam with the same account, check branch and DLC and wait for verification and shared components before playing.	Instalado ~. Ahorro ~. Abre Steam con la misma cuenta, revisa rama y DLC y espera la verificación y los componentes comunes antes de jugar.	已安装 ~。压缩节省 ~。请用同一账号打开 Steam，核对分支和 DLC，等验证及共享组件安装完成后再游戏。
+Ход операции	Перебіг операції	Progress	Progreso	操作进度
+Подготовка…	Підготовка…	Preparing…	Preparando…	准备中…
+Проверяю параметры	Перевіряю параметри	Checking settings	Revisando ajustes	正在检查参数
+Скорость	Швидкість	Speed	Velocidad	速度
+Осталось	Залишилось	Time left	Restante	剩余时间
+Остановка завершит ожидание. Steam продолжит загрузку.	Зупинка припинить очікування. Steam продовжить завантаження.	Stopping ends the wait. Steam will keep downloading.	Detener finaliza la espera. Steam seguirá descargando.	停止只会结束等待，Steam 会继续下载。
+При паузе или остановке лаунчер завершит проверку начатых файлов.	При паузі чи зупинці лаунчер завершить перевірку поточних файлів.	Pausing or stopping lets current file checks finish.	Al pausar o detener se terminará de verificar los archivos actuales.	暂停或停止时，会先完成当前文件的检查。
+Показать ARK в Steam	Показати ARK у Steam	Show ARK in Steam	Ver ARK en Steam	在 Steam 中查看 ARK
+Остановка отменит ожидание. Уже выполненные действия сохранятся.	Зупинка скасує очікування. Виконані дії залишаться чинними.	Stopping cancels waiting. Completed actions remain in effect.	Detener cancela la espera. Se mantienen las acciones ya realizadas.	停止将取消等待，已执行的操作将保留。
+Обработка продолжится с текущего шага после снятия паузы.	Після паузи обробка продовжиться з поточного кроку.	Resuming continues from this step.	Se reanudará desde este paso.	解除暂停后将从此步骤继续。
+Продолжить	Продовжити	Resume	Continuar	继续
+Пауза	Пауза	Pause	Pausa	暂停
+Останавливаю операцию…	Зупиняю операцію…	Stopping…	Deteniendo…	正在停止…
+~ из ~ файлов	~ з ~ файлів	~ of ~ files	~ de ~ archivos	~ / ~ 个文件
+Сеть Steam	Мережа Steam	Steam network	Red de Steam	Steam 网络
+Проверка	Перевірка	Checking	Verificación	检查
+Обработка	Обробка	Processing	Procesando	处理
+Файлов	Файлів	Files	Archivos	文件数
+Возвращено	Повернуто	Restored	Restaurado	已还原
+Загружено	Завантажено	Downloaded	Descargado	已下载
+Записано	Записано	Written	Escrito	已写入
+Вход через Steam Guard	Вхід через Steam Guard	Sign in with Steam Guard	Acceso con Steam Guard	使用 Steam 令牌登录
+На телефоне открой приложение Steam, выбери щит Steam Guard и отсканируй этот код.	На телефоні відкрий Steam, натисни щит Steam Guard і відскануй код.	Open Steam on your phone, tap the Steam Guard shield and scan this code.	Abre Steam en el móvil, toca el escudo de Steam Guard y escanea el código.	请在手机打开 Steam，点击 Steam 令牌盾牌图标并扫码。
+Подтверди вход только для своего устройства. Проверь название и регион.	Підтверджуй вхід лише для свого пристрою. Перевір назву та регіон.	Only approve your own device. Check its name and region.	Autoriza solo tu propio dispositivo. Verifica nombre y región.	仅批准自己的设备，请核对名称和地区。
+Никому не отправляй этот код.	Нікому не надсилай цей код.	Never share this code.	Nunca compartas este código.	请勿分享此二维码。
+Отменить вход	Скасувати вхід	Cancel sign-in	Cancelar acceso	取消登录
+Операция остановлена	Операцію зупинено	Operation stopped	Operación detenida	操作已停止
+Действие остановлено. Проверь текущий статус в разделе.	Дію зупинено. Перевір стан у відповідному розділі.	Stopped. Check the current status in this section.	Operación detenida. Revisa el estado en esta sección.	已停止，请在对应页面查看当前状态。
+Готовые файлы сохранены. Загрузку по частям можно продолжить с прежними картами и режимом. Обычной загрузкой Steam управляет сам клиент.	Готові файли збережено. Завантаження частинами можна продовжити з тими ж картами й режимом. Звичайним завантаженням керує Steam.	Completed files were kept. Resume a staged download with the same maps and mode. Normal downloads are managed by Steam.	Se conservaron los archivos completos. Reanuda por partes con los mismos mapas y modo. Steam gestiona las descargas normales.	已保留完成的文件。分批下载可使用原地图和模式继续。普通下载由 Steam 管理。
+~ файлов/с	~ файлів/с	~ files/s	~ archivos/s	~ 文件/秒
+~ КиБ/с	~ КіБ/с	~ KiB/s	~ KiB/s	~ KiB/秒
+~ МиБ/с	~ МіБ/с	~ MiB/s	~ MiB/s	~ MiB/秒
+≈ ~ с	≈ ~ с	≈ ~ s	≈ ~ s	≈ ~ 秒
+≈ ~ мин	≈ ~ хв	≈ ~ min	≈ ~ min	≈ ~ 分钟
+≈ ~ ч ~ мин	≈ ~ год ~ хв	≈ ~ h ~ min	≈ ~ h ~ min	≈ ~ 小时 ~ 分钟
+≈ ~ дн.	≈ ~ дн.	≈ ~ d	≈ ~ días	≈ ~ 天
+Слишком большой журнал сжатия.	Надто великий журнал стиснення.	Compression log too large.	Registro de compresión demasiado grande.	压缩日志过大。
+Недопустимый файл для сжатия.	Неприпустимий файл для стиснення.	File not eligible for compression.	Archivo no apto para compresión.	此文件不适合压缩。
+Контрольная сумма не совпала. Выполни проверку файлов ARK в Steam.	Контрольна сума не збігається. Перевір файли ARK у Steam.	Checksum mismatch. Verify ARK files in Steam.	La suma de comprobación no coincide. Verifica ARK en Steam.	校验和不匹配。请在 Steam 中验证 ARK 文件。
+Windows не сняла сжатие.	Windows не зняла стиснення.	Windows could not decompress the file.	Windows no pudo descomprimir el archivo.	Windows 未能解除压缩。
+Карта не входит в список поддерживаемых карт ARK.	Карти немає серед підтримуваних карт ARK.	This ARK map is not supported.	Este mapa de ARK no es compatible.	暂不支持此 ARK 地图。
+Проверь имя папки. Путь и служебные символы не допускаются.	Перевір назву папки. Шляхи й службові символи заборонені.	Check the folder name. Paths and special characters are not allowed.	Revisa el nombre de carpeta. No se permiten rutas ni caracteres especiales.	请检查文件夹名称，不能包含路径或特殊字符。
+Порт должен быть числом от 1 до 65535. Игровой порт также резервирует следующий.	Порт має бути від 1 до 65535. Ігровий порт також резервує наступний.	Enter a port from 1 to 65535. The game also reserves the next port.	Indica un puerto del 1 al 65535. El juego también reserva el siguiente.	请输入 1 到 65535 之间的端口。游戏还会占用下一个端口。
+Укажи адрес сервера в формате IPv4 или DNS. Порты вводятся отдельно.	Вкажи адресу сервера у форматі IPv4 або DNS. Порти вводяться окремо.	Use IPv4 or DNS for the server address. Enter ports separately.	Indica una dirección IPv4 o DNS. Introduce los puertos por separado.	请输入 IPv4 或域名。端口需单独填写。
+Недопустимый адрес сервера.	Неприпустима адреса сервера.	Invalid server address.	Dirección de servidor no válida.	服务器地址无效。
+Проверь IP-адрес сервера.	Перевір IP-адресу сервера.	Check the server IP address.	Revisa la IP del servidor.	请检查服务器 IP 地址。
+Для названия используй до 60 букв, цифры, пробелы, скобки или дефис.	Назва — до 60 літер, цифр, пробілів, дужок або дефісів.	Use up to 60 letters, numbers, spaces, brackets or hyphens.	Usa hasta 60 letras, números, espacios, paréntesis o guiones.	名称最多 60 个字符，可用字母、数字、空格、括号或连字符。
+Слишком много модов. Поддерживается до 200 ID.	Забагато модів. Підтримується до 200 ID.	Too many mods. Up to 200 IDs are supported.	Demasiados mods. Máximo 200 ID.	模组过多，最多支持 200 个 ID。
+Укажи числовые ID модов через запятую.	Вкажи числові ID модів через кому.	Enter comma-separated numeric mod IDs.	Escribe ID numéricos separados por comas.	请用英文逗号分隔模组数字 ID。
+Файл слишком большой.	Файл завеликий.	File too large.	Archivo demasiado grande.	文件过大。
+Не удалось прочитать данные ARK Lite. Проверь формат и версию файла.	Не вдалося прочитати дані ARK Lite. Перевір формат і версію файла.	Could not read ARK Lite data. Check file format and version.	Error al leer los datos de ARK Lite. Revisa formato y versión.	无法读取 ARK Lite 数据。请检查文件格式和版本。
+Проверь версию профиля, ветку игры, карту и список модов.	Перевір версію профілю, гілку, карту та моди.	Check profile version, game branch, map and mod list.	Revisa versión del perfil, rama, mapa y mods.	请检查配置版本、游戏分支、地图和模组列表。
+Порт запроса должен отличаться от двух игровых портов.	Порт запиту не має збігатися з двома ігровими портами.	Query port must differ from both game ports.	El puerto de consulta debe diferir de los dos de juego.	查询端口不能与两个游戏端口重复。
+Мой сервер	Мій сервер	My server	Mi servidor	我的服务器
+Выбери расширение .arklite.	Вибери розширення .arklite.	Use the .arklite extension.	Usa la extensión .arklite.	请使用 .arklite 扩展名。
+Опыт	Досвід	XP	Experiencia	经验
+Приручение	Приручення	Taming	Domesticación	驯服
+Сбор ресурсов	Збір ресурсів	Harvesting	Recolección	资源采集
+Инкубация	Інкубація	Hatching	Incubación	孵化
+Взросление	Дорослішання	Maturation	Maduración	成长
+Интервал спаривания	Інтервал спарювання	Mating interval	Intervalo de apareamiento	交配间隔
+Множитель должен быть от 0,000001 до 10 000.	Множник має бути від 0,000001 до 10 000.	Use a multiplier from 0.000001 to 10000.	Usa un multiplicador entre 0,000001 y 10 000.	倍率范围为 0.000001 到 10000。
+Проверь число мест от 1 до 250 и отдельный порт RCON.	Перевір число місць від 1 до 250 й окремий порт RCON.	Choose 1 to 250 slots and a separate RCON port.	Indica entre 1 y 250 plazas y otro puerto para RCON.	请设置 1 到 250 个位置和独立的 RCON 端口。
+Некорректные настройки сервера.	Некоректні параметри сервера.	Invalid server settings.	Ajustes de servidor no válidos.	服务器参数无效。
+Укажи отдельную папку серверного мира без пробелов. Папки одиночной игры и профилей недоступны.	Вкажи окрему папку сервера без пробілів. Папки одиночної гри й профілів недоступні.	Use a separate server folder without spaces. Single player and profile folders are protected.	Usa una carpeta del servidor sin espacios. Las carpetas de un jugador y perfiles están protegidas.	请使用不含空格的独立服务器文件夹。单人存档和角色目录受保护。
+Видеокарта не определена	Відеокарту не визначено	GPU not detected	GPU no detectada	未检测到显卡
+Больше FPS	Більше FPS	Higher FPS	Más FPS	高帧率
+Низкие тени и эффекты, масштаб 75%	Низькі тіні та ефекти, масштаб 75%	Low shadows and effects, 75% scale	Sombras y efectos bajos, escala 75 %	低阴影、低特效，缩放 75%
+Средняя детализация, масштаб 90%	Середня деталізація, масштаб 90%	Medium detail, 90% scale	Detalle medio, escala 90 %	中等细节，缩放 90%
+Качество	Якість	Quality	Calidad	高画质
+Полное разрешение и высокая детализация	Повна роздільність і висока деталізація	Full resolution and high detail	Resolución completa y detalle alto	原始分辨率和高细节
+Сначала закрой ARK.	Спочатку закрий ARK.	Close ARK first.	Cierra ARK primero.	请先关闭 ARK。
+Запусти ARK хотя бы раз, сохрани настройки графики и выйди из игры.	Запусти ARK хоча б раз, збережи параметри графіки та вийди.	Run ARK once, save graphics settings and exit.	Abre ARK una vez, guarda los gráficos y sal.	请至少启动一次 ARK，保存画质设置后退出。
+Нет резервной копии настроек графики.	Немає копії параметрів графіки.	No graphics backup available.	No hay copia de los ajustes gráficos.	没有画质备份。
+Процессор · 8 потоков	Процесор · 8 потоків	Processor · 8 threads	Procesador · 8 hilos	处理器 · 8 线程
+Видеокарта · 8 ГиБ	Відеокарта · 8 ГіБ	GPU · 8 GiB	GPU · 8 GiB	显卡 · 8 GiB
+Остров друзей	Острів друзів	Friends Island	Isla de amigos	好友岛
+На севере	На півночі	Up North	Al norte	北方
+Игорь	Ігор	Igor	Igor	伊戈尔
+Саша	Саша	Sasha	Sasha	萨沙
+Аня	Аня	Anna	Ana	安娜
+Серверный мод	Серверний мод	Server mod	Mod del servidor	服务器模组
+Пример игры	Приклад гри	Sample game	Juego de ejemplo	示例游戏
+Каталог Steam требует авторизации.	Каталог Steam потребує входу.	Steam directory requires sign-in.	El catálogo de Steam requiere iniciar sesión.	Steam 目录需要登录。
+Каталог Steam недоступен (	Каталог Steam недоступний (	Steam directory unavailable (	Catálogo de Steam no disponible (	Steam 目录不可用 (
+). Открой список в клиенте или добавь адрес вручную.	). Відкрий список у Steam або додай адресу вручну.	). Open the list in Steam or add an address manually.	). Abre la lista en Steam o añade la dirección manualmente.	)。请在 Steam 中打开列表或手动添加地址。
+Неполный ответ игрового сервера.	Неповна відповідь ігрового сервера.	Incomplete game server response.	Respuesta incompleta del servidor.	游戏服务器响应不完整。
+Неизвестный ответ игрового сервера.	Невідома відповідь ігрового сервера.	Unknown game server response.	Respuesta desconocida del servidor.	未知的游戏服务器响应。
+Сервер сжимает ответ со списком игроков.	Сервер стискає відповідь зі списком гравців.	The server compresses its player list response.	El servidor comprime la lista de jugadores.	服务器返回了压缩的玩家列表。
+Сервер не вернул данные ARK.	Сервер не надав даних ARK.	The server returned no ARK data.	El servidor no devolvió datos de ARK.	服务器未返回 ARK 数据。
+Сервер не поддерживает этот формат.	Сервер не підтримує цей формат.	Unsupported format on this server.	El servidor no admite este formato.	服务器不支持此格式。
+Этот сервер не представился сервером ARK.	Сервер не представився як сервер ARK.	This server did not identify itself as ARK.	El servidor no se identificó como servidor de ARK.	目标未标识为 ARK 服务器。
+Нет адреса IPv4.	Немає адреси IPv4.	No IPv4 address.	No hay dirección IPv4.	无 IPv4 地址。
+Нет ответа ARK. Проверь адрес, порт запроса и доступность сервера. Некоторые серверы закрывают запросы.	ARK не відповідає. Перевір адресу, порт запиту й доступність сервера. Деякі сервери блокують запити.	No ARK reply. Check the address, query port and server availability. Some servers block queries.	ARK no responde. Revisa dirección, puerto de consulta y disponibilidad. Algunos servidores bloquean consultas.	ARK 没有响应。请核对地址、查询端口和服务器状态。部分服务器会阻止查询。
+Из этой папки работает несколько серверов. Для управления оставь один.	З цієї папки працює кілька серверів. Для керування залиш один.	Multiple servers run from this folder. Leave one running for management.	Hay varios servidores en esta carpeta. Deja solo uno activo para gestionarlo.	此目录运行了多个服务器。管理前请仅保留一个。
+Сервер уже сменился. Обнови статус.	Сервер змінився. Онови стан.	The server changed. Refresh status.	El servidor cambió. Actualiza el estado.	服务器已改变。请刷新状态。
+Не найден ShooterGameServer.exe. Выбери папку сервера.	Не знайдено ShooterGameServer.exe. Вибери папку сервера.	ShooterGameServer.exe not found. Choose the server folder.	No se encontró ShooterGameServer.exe. Elige la carpeta del servidor.	找不到 ShooterGameServer.exe。请选择服务器目录。
+Выбран другой сервер.	Вибрано інший сервер.	Another server is selected.	Hay otro servidor seleccionado.	选择了其他服务器。
+Состояние серверов изменилось. Обнови статус.	Стан серверів змінився. Онови дані.	Server state changed. Refresh status.	El estado de los servidores cambió. Actualiza los datos.	服务器状态已改变，请刷新。
+Сервер уже запущен. Второй экземпляр не создаётся.	Сервер уже працює. Другий екземпляр не створюється.	Server is already running. A second instance will not start.	Ya hay un servidor en ejecución. No se iniciará otro.	服务器已运行，不会启动第二个实例。
+В настройках были неизвестные множители. Открой «Рейты и разведение», проверь значения и сохрани их.	Знайдено невідомі множники. У розділі «Рейти та розведення» звір значення й збережи їх.	Unknown multipliers found. Review and save them under Rates and breeding.	Multiplicadores desconocidos. Revísalos y guárdalos en Multiplicadores y cría.	发现未知倍率。请在倍率和繁育中核对并保存。
+В батнике есть пароль администратора. Задай его локально в настройках защиты.	У BAT є пароль адміністратора. Вкажи його локально в розділі «Захист».	The BAT includes an admin password. Set it locally under Security.	El BAT incluye contraseña de administrador. Defínela localmente en Seguridad.	BAT 包含管理员密码。请在本地安全设置中单独填写。
+В батнике был пароль входа. Укажи его локально в настройках защиты.	У BAT був пароль входу. Вкажи його локально в розділі «Захист».	The BAT included a join password. Set it locally under Security.	El BAT tenía clave de acceso. Defínela localmente en Seguridad.	BAT 中有加入密码。请在本地安全设置中填写。
+У включённой консоли нет пароля администратора. Проверь раздел «Защита».	Консоль увімкнена без пароля адміністратора. Перевір «Захист».	Console enabled without admin password. Check Security.	Consola activada sin clave de administrador. Revisa Seguridad.	控制台已开启但没有管理员密码。请检查安全设置。
+Не удалось запустить сервер.	Не вдалося запустити сервер.	Could not start server.	No se pudo iniciar el servidor.	无法启动服务器。
+Недопустимая команда.	Недопустима команда.	Invalid command.	Comando no válido.	无效命令。
+Доступны ListPlayers, SaveWorld, GetChat, GetGameLog, Broadcast и ServerChat. Для завершения есть отдельная кнопка.	Доступні ListPlayers, SaveWorld, GetChat, GetGameLog, Broadcast і ServerChat. Для зупинки є окрема кнопка.	Use ListPlayers, SaveWorld, GetChat, GetGameLog, Broadcast or ServerChat. Stop has a separate button.	Usa ListPlayers, SaveWorld, GetChat, GetGameLog, Broadcast o ServerChat. Hay otro botón para detener.	可用 ListPlayers、SaveWorld、GetChat、GetGameLog、Broadcast 和 ServerChat。停止服务器请使用专门按钮。
+Сообщение слишком длинное.	Повідомлення задовге.	Message too long.	Mensaje demasiado largo.	消息过长。
+Неизвестная длина ответа RCON.	Невідома довжина відповіді RCON.	Invalid RCON response length.	Longitud de respuesta RCON no válida.	RCON 响应长度无效。
+Неизвестный ответ RCON.	Невідома відповідь RCON.	Unrecognized RCON response.	Respuesta RCON desconocida.	未知 RCON 响应。
+Нужен пароль RCON этого локального сервера.	Потрібен пароль RCON цього локального сервера.	Enter the local server’s RCON password.	Introduce la contraseña RCON del servidor local.	请输入此本地服务器的 RCON 密码。
+Сервер не подтвердил вход RCON.	Сервер не підтвердив вхід RCON.	Server did not confirm RCON login.	El servidor no confirmó el acceso RCON.	服务器未确认 RCON 登录。
+Неожиданный ответ сервера.	Неочікувана відповідь сервера.	Unexpected server response.	Respuesta inesperada del servidor.	意外的服务器响应。
+Этот локальный сервер не слушает указанный порт RCON. Проверь настройки или дождись запуска.	Цей сервер не слухає вказаний порт RCON. Перевір параметри чи дочекайся запуску.	This local server is not listening on the RCON port. Check settings or wait for startup.	El servidor local no escucha en el puerto RCON indicado. Comprueba ajustes o espera al inicio.	本地服务器未监听指定的 RCON 端口。请检查设置或等待启动。
+Локальный сервер уже остановлен.	Локальний сервер уже зупинено.	Local server already stopped.	El servidor local ya se detuvo.	本地服务器已停止。
+Истекло время ожидания ответа RCON. Проверь сервер перед повтором команды.	Час очікування RCON минув. Перевір сервер перед повтором команди.	RCON timed out. Check the server before repeating the command.	RCON agotó el tiempo de espera. Revisa el servidor antes de repetir el comando.	RCON 超时。重复命令前请先检查服务器。
+Нет соединения с RCON на этом компьютере.	Немає з’єднання з RCON на цьому ПК.	Cannot connect to local RCON.	No se puede conectar a RCON local.	无法连接本机 RCON。
+Для сервера, открытого вне ARK Lite, используй RCON или его собственное окно.	Якщо сервер запущено поза ARK Lite, скористайся RCON або його вікном.	For servers started outside ARK Lite, use RCON or the server window.	Para servidores iniciados fuera de ARK Lite, usa RCON o su ventana.	对于从 ARK Lite 之外启动的服务器，请使用 RCON 或服务器自身窗口。
+У сервера нет отдельной консоли. Останови его через RCON или штатное окно.	Немає окремої консолі. Зупини сервер через RCON або його вікно.	No separate console. Stop through RCON or the server window.	No hay consola independiente. Detén por RCON o en la ventana del servidor.	没有独立控制台。请通过 RCON 或服务器窗口停止。
+Консоль используется другой программой. Останови сервер из его окна.	Консоль використовує інша програма. Зупини сервер із його вікна.	Another program uses the console. Stop the server from its own window.	Otro programa usa la consola. Detén el servidor desde su ventana.	其他程序正在使用控制台。请从服务器窗口停止。
+Не получилось отправить сигнал закрытия.	Не вдалося надіслати сигнал закриття.	Could not send the close signal.	No se pudo enviar la señal de cierre.	无法发送关闭信号。
+Сохраняю мир	Зберігаю світ	Saving world	Guardando mundo	正在保存世界
+Ожидаю ответ локальной консоли.	Очікую на відповідь локальної консолі.	Waiting for the local console.	Esperando la respuesta de la consola local.	正在等待本地控制台响应。
+Останавливаю сервер	Зупиняю сервер	Stopping server	Deteniendo servidor	正在停止服务器
+Дожидаюсь штатного выхода. Принудительного завершения не будет.	Очікую штатного виходу. Примусового завершення не буде.	Waiting for normal exit. No forced termination.	Esperando el cierre normal. No se forzará la salida.	等待正常退出，不会强制结束进程。
+Проверь состояние игры в Steam.	Перевір стан гри у Steam.	Check game status in Steam.	Revisa el estado del juego en Steam.	请在 Steam 检查游戏状态。
+Анализирую ресурсы Steam	Аналізую ресурси Steam	Scanning Steam assets	Analizando recursos de Steam	正在分析 Steam 资源
+Закрой игру и полностью выйди из Steam на время изменения ресурсов другой игры.	Закрий гру та повністю вийди зі Steam на час зміни ресурсів іншої гри.	Close the game and fully exit Steam before changing another game’s assets.	Cierra el juego y sal de Steam por completo antes de cambiar recursos de otro juego.	修改其他游戏的资源前请关闭游戏并完全退出 Steam。
+Steam изменил установку. Повтори анализ.	Steam змінив установку. Повтори аналіз.	Steam changed the installation. Scan again.	Steam cambió la instalación. Repite el análisis.	Steam 更改了安装内容，请重新扫描。
+Обновление игры не завершено.	Оновлення гри не завершено.	Game update incomplete.	Actualización incompleta.	游戏更新尚未完成。
+Закрой игру перед обработкой.	Перед обробкою закрий гру.	Close the game before processing.	Cierra el juego antes de procesar.	处理前请关闭游戏。
+Нет подходящих ресурсов.	Немає сумісних ресурсів.	No eligible assets.	No hay recursos aptos.	没有符合条件的资源。
+Файл изменился. Повтори анализ.	Файл змінився. Повтори аналіз.	File changed. Scan again.	El archivo cambió. Vuelve a analizar.	文件已更改，请重新扫描。
+Снимаю сжатие	Знімаю стиснення	Decompressing	Descomprimiendo	正在解压
+Сжимаю ресурсы Steam	Стискаю ресурси Steam	Compressing Steam assets	Comprimiendo recursos de Steam	正在压缩 Steam 资源
+Для очистки закрой игру и сервер.	Для очищення закрий гру та сервер.	Close game and server before cleanup.	Cierra el juego y el servidor para limpiar.	清理前请关闭游戏和服务器。
+Набор старых журналов изменился. Повтори анализ.	Список старих журналів змінився. Повтори аналіз.	Old logs changed. Scan again.	Los registros antiguos cambiaron. Repite el análisis.	旧日志列表已改变，请重新扫描。
+Журнал изменился.	Журнал змінився.	Log changed.	El registro cambió.	日志已更改。
+Сначала заверши установку поддерживаемой версии в Steam.	Спочатку встанови підтримувану версію в Steam.	Finish installing a supported version in Steam first.	Completa la instalación de una versión compatible en Steam.	请先在 Steam 中完成支持版本的安装。
+Проверяю файлы	Перевіряю файли	Checking files	Verificando archivos	正在检查文件
+Подсчёт места на диске	Обчислюю місце на диску	Calculating disk usage	Calculando espacio en disco	正在计算磁盘占用
+Проверено ресурсов  ·  ~	Перевірено ресурсів · ~	Assets checked · ~	Recursos revisados · ~	已检查资源 · ~
+Эта ветка не поддерживается.	Ця гілка не підтримується.	Unsupported branch.	Rama no compatible.	不支持此分支。
+Сжимаю файлы ·	Стискаю файли ·	Compressing files ·	Comprimiendo archivos ·	正在压缩文件 ·
+Проверка места и файлов	Перевірка місця та файлів	Checking space and files	Revisando espacio y archivos	检查空间和文件
+Windows не даёт изменить файлы.	Windows не дозволяє змінити файли.	Windows blocked file changes.	Windows impide modificar los archivos.	Windows 不允许更改文件。
+~ из ~  ·  ~	~ з ~ · ~	~ of ~ · ~	~ de ~ · ~	~ / ~ · ~
+Небезопасный путь в списке файлов.	Небезпечний шлях у списку файлів.	Unsafe path in file list.	Ruta no segura en la lista de archivos.	文件列表中有不安全的路径。
+Недопустимый компонент пути.	Неприпустимий елемент шляху.	Invalid path component.	Elemento de ruta no válido.	路径包含无效部分。
+Зарезервированное имя файла.	Зарезервоване ім’я файла.	Reserved file name.	Nombre de archivo reservado.	文件名为保留名称。
+Выход за пределы папки игры.	Вихід за межі папки гри.	Path outside game folder.	Ruta fuera de la carpeta del juego.	路径超出游戏目录。
+Выбери локальный диск NTFS с буквой.	Вибери локальний диск NTFS із літерою.	Choose a local NTFS drive with a drive letter.	Elige una unidad NTFS local con letra.	请选择有盘符的本地 NTFS 磁盘。
+В пути есть ссылка или точка подключения. Выбери обычную папку на локальном диске.	Шлях містить посилання або точку монтування. Вибери звичайну локальну папку.	Path contains a link or mount point. Choose a regular local folder.	La ruta contiene un enlace o punto de montaje. Elige una carpeta local normal.	路径包含链接或挂载点。请选择普通本地目录。
+Для сжатия нужен локальный диск NTFS.	Для стиснення потрібен локальний диск NTFS.	Compression requires a local NTFS drive.	La compresión requiere una unidad NTFS local.	压缩需要本地 NTFS 磁盘。
+ARK Lite уже открыт. Переключись в окно лаунчера.	ARK Lite уже відкрито. Перейди до вікна лаунчера.	ARK Lite is already open. Switch to its window.	ARK Lite ya está abierto. Cambia a su ventana.	ARK Lite 已打开，请切换至启动器窗口。
+Не удалось открыть ARK Lite.	Не вдалося відкрити ARK Lite.	Could not open ARK Lite.	No se pudo abrir ARK Lite.	无法打开 ARK Lite。
+Windows не разрешила доступ. Выбери в Steam библиотеку с правом записи или проверь разрешения папки.	Windows відмовила в доступі. Вибери бібліотеку Steam із правом запису або перевір дозволи папки.	Windows denied access. Choose a writable Steam library or check folder permissions.	Windows denegó el acceso. Elige una biblioteca con escritura o revisa los permisos.	Windows 拒绝访问。请选择可写的 Steam 库或检查文件夹权限。
+Steam не ответил вовремя. Проверь подключение и попробуй ещё раз.	Steam не відповів вчасно. Перевір мережу й повтори.	Steam timed out. Check the connection and retry.	Steam no respondió a tiempo. Revisa la conexión y reintenta.	Steam 响应超时。请检查连接并重试。
+Операция прервана. При необходимости продолжи её с теми же настройками.	Операцію перервано. За потреби продовж із тими ж параметрами.	Operation interrupted. Resume with the same settings if needed.	Operación interrumpida. Si hace falta, continúa con los mismos ajustes.	操作已中断。如有需要请使用原设置继续。
+Не удалось завершить запрос к Steam. Проверь сеть и доступ к игре или используй установку через клиент Steam.	Запит до Steam не вдався. Перевір мережу й доступ до гри або встанови через клієнт Steam.	Steam request failed. Check connectivity and game access or install using Steam.	Falló la consulta a Steam. Revisa la red y el acceso al juego o instala mediante Steam.	Steam 请求失败。请检查网络与游戏权限，或通过 Steam 客户端安装。
+Компонент сжатия Windows недоступен. Нужна Windows 10 или 11 x64 с NTFS.	Стиснення Windows недоступне. Потрібна Windows 10 або 11 x64 із NTFS.	Windows compression unavailable. Use Windows 10 or 11 x64 with NTFS.	Compresión de Windows no disponible. Se requiere Windows 10 u 11 x64 con NTFS.	Windows 压缩不可用。需要 Windows 10 或 11 x64 和 NTFS。
+Произошла ошибка (	Сталася помилка (	Error (	Error (	出现错误 (
+). Закрой игру, дождись завершения загрузок Steam и повтори попытку.	). Закрий гру, дочекайся завершення завантажень Steam і повтори.	). Close the game, wait for Steam downloads to finish and retry.	). Cierra el juego, espera a que terminen las descargas de Steam y reintenta.	)。请关闭游戏，等待 Steam 下载完成后重试。
+Неподдерживаемая папка сохранений.	Непідтримувана папка збережень.	Unsupported save folder.	Carpeta de partidas no compatible.	不支持此存档目录。
+Слишком много файлов или в папке есть ссылки.	Забагато файлів або в папці є посилання.	Too many files or links in the folder.	Demasiados archivos o enlaces en la carpeta.	文件过多或目录中包含链接。
+В папке уже есть другие файлы. Выбери папку сохранений сервера или пустую папку.	У папці є сторонні файли. Вибери папку світу сервера чи порожню папку.	Other files already exist. Choose a server save folder or an empty folder.	Ya hay otros archivos. Elige una carpeta de partidas del servidor o una vacía.	目录中已有其他文件。请选择服务器存档目录或空目录。
+В этом каталоге есть сохранение другой карты. Проверь карту и папку мира или создай отдельный каталог.	Тут є збереження іншої карти. Звір карту й папку або створи окрему папку.	This folder has another map’s save. Check the map and folder or create a separate folder.	Hay una partida de otro mapa. Revisa mapa y carpeta o crea otra carpeta.	此目录已有其他地图的存档。请核对地图和目录或新建独立目录。
+Размер файла изменился.	Розмір файла змінився.	File size changed.	El tamaño del archivo cambió.	文件大小已改变。
+Файл записан не полностью.	Файл записано не повністю.	File write incomplete.	Escritura incompleta.	文件写入不完整。
+Не найдена опись архива.	Не знайдено опис архіву.	Archive manifest missing.	Falta el índice de la copia.	找不到备份清单。
+Неизвестный формат копии.	Невідомий формат копії.	Unknown backup format.	Formato de copia desconocido.	未知备份格式。
+Проверь имена и размеры файлов резервной копии.	Перевір назви та розміри файлів у копії.	Check backup file names and sizes.	Comprueba nombres y tamaños de la copia.	请检查备份中的文件名和大小。
+В выбранной папке ещё нет сохранений.	У вибраній папці немає збережень.	Selected folder contains no saves.	La carpeta elegida no contiene partidas.	所选目录中没有存档。
+Копия не должна находиться в мире.	Копію не можна зберігати в папці світу.	Store the backup outside the world folder.	Guarda la copia fuera de la carpeta del mundo.	备份不能放在世界目录内。
+Копирую мир	Копіюю світ	Backing up world	Copiando mundo	正在备份世界
+Проверяю копию	Перевіряю копію	Verifying backup	Verificando copia	正在验证备份
+Не совпала контрольная сумма резервной копии.	Контрольна сума копії не збігається.	Backup checksum mismatch.	La suma de comprobación de la copia no coincide.	备份校验和不匹配。
+Пока создавалась копия, мир изменился. Повтори после записи сохранений.	Під час копіювання світ змінився. Повтори, коли гра завершить запис.	World changed during backup. Retry after saving finishes.	El mundo cambió durante la copia. Reintenta cuando termine de guardarse.	备份时世界发生更改。请在存档写入完成后重试。
+Закрой игру и сервер перед восстановлением.	Перед відновленням закрий гру й сервер.	Close game and server before restoring.	Cierra el juego y el servidor antes de restaurar.	恢复前请关闭游戏和服务器。
+Архив изменился.	Архів змінився.	Archive changed.	El archivo de copia cambió.	备份包已更改。
+В целевой папке найдены посторонние файлы.	У цільовій папці є сторонні файли.	Unrelated files found in the target folder.	Se encontraron otros archivos en el destino.	目标目录中发现无关文件。
+Имя временной папки занято.	Назва тимчасової папки вже зайнята.	Temporary folder name already in use.	Nombre de carpeta temporal ya en uso.	临时目录名称已被占用。
+Восстанавливаю сохранение	Відновлюю збереження	Restoring save	Restaurando partida	正在恢复存档
+Архив изменён. Текущий мир не затронут.	Архів змінено. Поточний світ не зачеплено.	Archive modified. The current world is untouched.	La copia cambió. El mundo actual sigue intacto.	备份已改变，当前世界未受影响。
+Запущена игра или мир изменился. Восстановление остановлено.	Гру запущено або світ змінено. Відновлення зупинено.	Game started or world changed. Restore stopped.	Se abrió el juego o cambió el mundo. Restauración detenida.	游戏已启动或世界发生变化，已停止恢复。
+Слишком большой INI-файл.	Файл INI завеликий.	INI file too large.	Archivo INI demasiado grande.	INI 文件过大。
+Неизвестная кодировка INI.	Невідоме кодування INI.	Unknown INI encoding.	Codificación INI desconocida.	未知 INI 编码。
+Ошибка параметра INI.	Помилка параметра INI.	Invalid INI setting.	Ajuste INI no válido.	INI 参数错误。
+Символы не поддерживаются кодировкой INI.	Кодування INI не підтримує ці символи.	INI encoding does not support these characters.	La codificación INI no admite esos caracteres.	INI 编码不支持这些字符。
+INI изменился. Повтори настройку.	INI змінився. Повтори налаштування.	INI changed. Reapply settings.	El INI cambió. Vuelve a configurar.	INI 已更改。请重新设置。
+Ошибка проверки записи INI.	Помилка перевірки запису INI.	INI write verification failed.	Falló la verificación de escritura INI.	INI 写入验证失败。
+Сначала останови выделенный сервер.	Спочатку зупини виділений сервер.	Stop the dedicated server first.	Detén primero el servidor dedicado.	请先停止专用服务器。
+Укажи от 8 до 64 латинских букв, цифр или знаков ! @ # $ % _ + . ~ -	Введи від 8 до 64 латинських букв, цифр або знаків ! @ # $ % _ + . ~ -	Use 8 to 64 Latin letters, digits or symbols ! @ # $ % _ + . ~ -	Usa de 8 a 64 letras latinas, dígitos o signos ! @ # $ % _ + . ~ -	请输入 8 到 64 个英文字母、数字或以下符号 ! @ # $ % _ + . ~ -
+Для RCON задай пароль администратора.	Для RCON задай пароль адміністратора.	Set an admin password for RCON.	Define una contraseña de administrador para RCON.	请为 RCON 设置管理员密码。
+Проверь и сохрани рейты. В INI есть неподдерживаемые значения.	Перевір і збережи рейти. В INI є невідомі значення.	Review and save rates. Unsupported INI values found.	Revisa y guarda los multiplicadores. Hay valores INI no admitidos.	请检查并保存倍率。INI 中有不支持的值。
+Сначала задай ServerAdminPassword локально в GameUserSettings.ini сервера.	Спочатку вкажи ServerAdminPassword у локальному GameUserSettings.ini сервера.	First set ServerAdminPassword in the local server GameUserSettings.ini.	Define ServerAdminPassword en el GameUserSettings.ini local del servidor.	请先在本地服务器的 GameUserSettings.ini 中设置 ServerAdminPassword。
+Батник слишком большой.	Файл BAT завеликий.	Batch file too large.	Archivo BAT demasiado grande.	批处理文件过大。
+В батнике несколько команд запуска. Выбери карту вручную.	У BAT кілька команд запуску. Вибери карту вручну.	Multiple launch commands in BAT. Choose the map manually.	El BAT contiene varias órdenes de inicio. Elige el mapa manualmente.	BAT 中有多条启动命令。请手动选择地图。
+В батнике не найдена однозначная команда запуска знакомой карты. Настрой сервер вручную.	У BAT немає однозначної команди запуску знайомої карти. Налаштуй сервер вручну.	No clear launch command for a supported map in the BAT. Set up the server manually.	No se identificó un comando claro para un mapa compatible. Configura el servidor manualmente.	未在 BAT 中找到明确的受支持地图启动命令。请手动配置服务器。
+Сначала добавь диск в Steam → Настройки → Хранилище.	Додай диск у Steam → Налаштування → Сховище.	First add the drive in Steam → Settings → Storage.	Añade el disco en Steam → Parámetros → Almacenamiento.	请先在 Steam → 设置 → 存储空间中添加磁盘。
+В этой библиотеке уже есть ARK или её загрузка. Для существующей игры используй режим Steam.	У цій бібліотеці вже є ARK або його завантаження. Для наявної гри скористайся Steam.	This library already contains ARK or a pending download. Use Steam for the existing installation.	Esta biblioteca ya contiene ARK o una descarga. Usa Steam para la instalación existente.	此库已有 ARK 或下载任务。已有安装请使用 Steam。
+Steam указал нестандартную папку приложения 346110. Проверь установку ARK в Steam.	Steam вказав нестандартну папку програми 346110. Перевір ARK у Steam.	Steam reports a custom folder for app 346110. Check ARK in Steam.	Steam indica una carpeta inusual para la aplicación 346110. Verifica ARK en Steam.	Steam 为应用 346110 指定了非标准目录。请在 Steam 中检查 ARK。
+Слишком большой файл настроек Steam.	Файл параметрів Steam завеликий.	Steam settings file too large.	Archivo de ajustes de Steam demasiado grande.	Steam 设置文件过大。
+Steam обновляет список игр. Повтори через несколько секунд.	Steam оновлює список ігор. Повтори за кілька секунд.	Steam is updating the game list. Retry in a few seconds.	Steam está actualizando la lista de juegos. Reintenta en unos segundos.	Steam 正在更新游戏列表，请稍后重试。
+Закрой ARK и локальный сервер на время сжатия.	На час стиснення закрий ARK і локальний сервер.	Close ARK and the local server during compression.	Cierra ARK y el servidor local durante la compresión.	压缩期间请关闭 ARK 和本地服务器。
+Steam изменил состояние установки. Дождись завершения обновления и продолжи.	Steam змінив стан установки. Дочекайся завершення оновлення й продовж.	Steam changed the installation state. Wait for updates to finish, then resume.	Steam cambió el estado de la instalación. Espera a que termine la actualización y continúa.	Steam 更改了安装状态。请等更新完成后继续。
+Для установки по частям выйди из настольного Steam через меню Steam → Выход и закрой ARK. Повтори попытку.	Для завантаження частинами закрий Steam на ПК через Steam → Вихід, закрий ARK і повтори.	For staged installation, exit desktop Steam via Steam → Exit, close ARK and try again.	Para instalar por partes, cierra Steam en el PC desde Steam → Salir, cierra ARK y reintenta.	分批安装请先在电脑客户端选择 Steam → 退出，关闭 ARK 后重试。
+Steam больше не видит эту библиотеку.	Steam більше не бачить цю бібліотеку.	Steam no longer sees this library.	Steam ya no detecta esta biblioteca.	Steam 无法再识别此库。
+Steam уже устанавливает ARK или игра найдена. Продолжи через обычный Steam.	Steam уже встановлює ARK або знайшов гру. Продовж через Steam.	Steam is already installing ARK or the game was found. Continue in Steam.	Steam ya instala ARK o encontró el juego. Continúa en Steam.	Steam 正在安装 ARK 或已找到游戏。请在 Steam 中继续。
+Соединение со Steam прервалось. Возобнови установку, готовые файлы сохранятся.	Зв’язок зі Steam перервався. Віднови встановлення, готові файли збережуться.	Steam disconnected. Resume installation to keep completed files.	Se perdió la conexión con Steam. Reanuda la instalación para conservar los archivos completos.	Steam 连接中断。请继续安装，已完成的文件会保留。
+Подключаюсь к Steam…	Підключаюся до Steam…	Connecting to Steam…	Conectando a Steam…	正在连接 Steam…
+Повторное подключение к Steam  ·  ~ из 3	Знову підключаюся до Steam · ~ із 3	Reconnecting to Steam · ~ of 3	Reconectando a Steam · ~ de 3	正在重新连接 Steam · ~ / 3
+Steam вернул неизвестный формат QR-кода. Используй установку через клиент.	Steam повернув невідомий формат QR-коду. Встанови через клієнт.	Unexpected Steam QR format. Install through the Steam client.	Formato QR de Steam desconocido. Instala desde el cliente.	Steam 返回未知二维码格式。请通过客户端安装。
+Сеанс входа завершён. Получи новый QR-код.	Сеанс входу завершено. Отримай новий QR-код.	Sign-in expired. Get a new QR code.	Sesión de acceso caducada. Solicita otro QR.	登录会话已结束，请获取新二维码。
+Steam не разрешил вход (~). Попробуй через обычный клиент.	Steam не дозволив вхід (~). Спробуй через клієнт.	Steam denied sign-in (~). Use the Steam client.	Steam rechazó el acceso (~). Usa el cliente de Steam.	Steam 未批准登录 (~)。请使用 Steam 客户端。
+Steam не вернул доступные защищённые серверы загрузки. Повтори позже или используй клиент Steam.	Steam не надав доступних захищених серверів. Повтори пізніше або скористайся клієнтом.	Steam provided no available secure download servers. Retry later or use Steam.	Steam no ofreció servidores seguros disponibles. Reintenta más tarde o usa el cliente.	Steam 未返回可用的安全下载服务器。请稍后重试或使用客户端。
+Steam не вернул данные ARK. Проверь доступ к игре.	Steam не повернув дані ARK. Перевір доступ до гри.	Steam returned no ARK data. Check game access.	Steam no devolvió datos de ARK. Revisa el acceso al juego.	Steam 未返回 ARK 信息。请检查游戏权限。
+сейчас недоступна в Steam.	зараз недоступна у Steam.	is currently unavailable in Steam.	no está disponible en Steam.	目前在 Steam 中不可用。
+Нет файлов ~ для ветки ~. Сними выбор этой карты или смени версию.	Немає файлів ~ для гілки ~. Прибери карту чи зміни версію.	No files for ~ on branch ~. Deselect the map or change version.	No hay archivos de ~ en la rama ~. Desmarca el mapa o cambia de versión.	找不到 ~ 在分支 ~ 上的文件。请取消此地图或更改版本。
+Изменился состав дополнения ~. Воспользуйся установкой через Steam.	Вміст доповнення ~ змінився. Встанови через Steam.	The contents of ~ changed. Install through Steam.	Cambió el contenido de ~. Instala mediante Steam.	扩展包 ~ 的内容已改变。请通过 Steam 安装。
+Требуется вход в Steam.	Потрібен вхід у Steam.	Steam sign-in required.	Debes iniciar sesión en Steam.	需要登录 Steam。
+Проверяю доступ ·	Перевіряю доступ ·	Checking access ·	Comprobando acceso ·	正在检查权限 ·
+Steam не подтвердил доступ к ARK: Survival Evolved. Проверь лицензию на этом аккаунте.	Steam не підтвердив доступ до ARK: Survival Evolved. Перевір ліцензію на цьому акаунті.	Steam did not confirm ARK: Survival Evolved access. Check the license on this account.	Steam no confirmó el acceso a ARK: Survival Evolved. Revisa la licencia de tu cuenta.	Steam 未确认 ARK: Survival Evolved 访问权限。请检查此账号的许可。
+Steam не дал доступ к ~. Добавь DLC в библиотеку или убери карту из списка.	Steam не надав доступу до ~. Додай DLC у бібліотеку або зніми вибір карти.	Steam denied access to ~. Add the DLC to your library or deselect this map.	Steam denegó el acceso a ~. Añade el DLC a tu biblioteca o desmarca el mapa.	Steam 未授权访问 ~。请将 DLC 添加到库或取消勾选此地图。
+Получаю список файлов ·	Отримую список файлів ·	Getting file list ·	Obteniendo lista de archivos ·	正在获取文件列表 ·
+Steam не разрешил загрузку ~ для этой версии.	Steam не дозволив завантаження ~ для цієї версії.	Steam did not authorize the download of ~ for this version.	Steam no autorizó la descarga de ~ para esta versión.	Steam 未允许此版本下载 ~。
+Steam прислал другой список файлов. Повтори попытку.	Steam надіслав інший список файлів. Повтори.	Steam returned a different file list. Try again.	Steam envió otra lista de archivos. Reintenta.	Steam 返回了不同的文件列表。请重试。
+Нет доступа к выбранным файлам.	Немає доступу до вибраних файлів.	No access to selected files.	Sin acceso a los archivos seleccionados.	无权访问所选文件。
+Не удалось получить данные с серверов Steam. Проверь соединение и возобнови загрузку.	Не вдалося отримати дані зі Steam. Перевір мережу й віднови завантаження.	Could not get data from Steam. Check the connection and resume.	No se pudieron obtener datos de Steam. Revisa la conexión y reanuda.	无法从 Steam 获取数据。请检查网络并继续下载。
+Не удалось проверить путь файла.	Не вдалося перевірити шлях файла.	Could not verify file path.	No se pudo verificar la ruta.	无法验证文件路径。
+Файл находится по другому пути. Ссылки не поддерживаются.	Файл в іншому місці. Посилання не підтримуються.	File resolved to another path. Links are unsupported.	El archivo apunta a otra ruta. No se admiten enlaces.	文件实际路径不同。不支持链接。
+Файл имеет несколько жёстких ссылок.	Файл має кілька жорстких посилань.	File has multiple hard links.	El archivo tiene varios enlaces físicos.	文件包含多个硬链接。
+Не удалось проверить сжатие Windows (0x~).	Не вдалося перевірити стиснення Windows (0x~).	Windows compression check failed (0x~).	Error al verificar la compresión de Windows (0x~).	无法检查 Windows 压缩 (0x~)。
+Неизвестный тип хранения файла.	Невідомий тип зберігання файла.	Unknown file storage type.	Tipo de almacenamiento desconocido.	未知文件存储类型。
+Сжатие Windows (0x~).	Стиснення Windows (0x~).	Windows compression (0x~).	Compresión de Windows (0x~).	Windows 压缩 (0x~)。
+Мало места на ~. Нужно ещё место для текущего файла и резерв ~ ГиБ. Освободи место и продолжи.	Мало місця на ~. Потрібне місце для поточного файла та запас ~ ГіБ. Звільни місце й продовж.	Low space on ~. Allow for the current file plus ~ GiB reserve. Free space and resume.	Falta espacio en ~. Se necesita espacio para el archivo y una reserva de ~ GiB. Libera espacio y continúa.	~ 空间不足。需容纳当前文件并预留 ~ GiB。请释放空间后继续。
+Загрузка и сжатие ·	Завантаження та стиснення ·	Download and compression ·	Descarga y compresión ·	下载并压缩 ·
+Подготовка загрузки	Підготовка завантаження	Preparing download	Preparando descarga	准备下载
+Не все файлы прошли проверку.	Не всі файли пройшли перевірку.	Some files failed verification.	Algunos archivos no pasaron la verificación.	部分文件未通过验证。
+Файлы проверены	Файли перевірено	Files verified	Archivos verificados	文件已验证
+Загрузка завершена	Завантаження завершено	Download complete	Descarga completa	下载完成
+Контрольная сумма блока Steam не совпала. Возобнови загрузку.	Контрольна сума блока Steam не збігається. Віднови завантаження.	Steam chunk checksum mismatch. Resume download.	Suma de bloque de Steam incorrecta. Reanuda la descarga.	Steam 数据块校验和不匹配。请继续下载。
+Готовый файл изменён. Перемести его из временной папки и повтори загрузку. Файл —	Готовий файл змінено. Перемісти його з тимчасової папки й повтори завантаження. Файл —	Completed file changed. Move it out of the temporary folder and retry. File —	El archivo descargado cambió. Sácalo de la carpeta temporal y reintenta. Archivo —	已完成文件被更改。请移出临时目录后重试。文件 —
+Неверный размер временного файла.	Хибний розмір тимчасового файла.	Wrong temporary file size.	Tamaño temporal incorrecto.	临时文件大小错误。
+Содержимое временного файла изменилось.	Вміст тимчасового файла змінився.	Temporary file contents changed.	Cambió el contenido del archivo temporal.	临时文件内容已改变。
+Временный файл был изменён.	Тимчасовий файл змінено.	Temporary file was modified.	Se modificó el archivo temporal.	临时文件已被修改。
+Steam вернул неполный блок.	Steam повернув неповний блок.	Steam returned an incomplete chunk.	Steam devolvió un bloque incompleto.	Steam 返回的数据块不完整。
+Ошибка проверки загрузки файла	Помилка перевірки завантаженого файла	Download verification failed for	Error de verificación de la descarga	下载文件验证失败
+Размер сохранённого файла изменился.	Розмір збереженого файла змінився.	Saved file size changed.	Cambió el tamaño del archivo guardado.	已保存文件大小改变。
+Состав пакетов Steam изменился.	Склад пакетів Steam змінився.	Steam package contents changed.	Cambió el contenido de los paquetes de Steam.	Steam 软件包内容已更改。
+Сбой проверки списка файлов.	Збій перевірки списку файлів.	File list verification failed.	Error al verificar la lista de archivos.	文件列表验证失败。
+Ссылки в пакете не поддерживаются.	Посилання в пакеті не підтримуються.	Package links are unsupported.	No se admiten enlaces en el paquete.	不支持包中的链接。
+Обнаружены сохранения в составе игры.	У складі гри виявлено збереження.	Save data detected in game package.	Se detectaron partidas en el paquete del juego.	在游戏包中发现存档。
+Отсутствует контрольная сумма Steam.	Немає контрольної суми Steam.	Steam checksum missing.	Falta la suma de comprobación de Steam.	缺少 Steam 校验和。
+В списке Steam обнаружен разрыв или некорректный блок.	У списку Steam є розрив або некоректний блок.	Gap or invalid chunk in Steam file list.	Hueco o bloque no válido en la lista de Steam.	Steam 列表中存在间断或无效数据块。
+Суммарная длина блоков Steam неверна.	Сумарна довжина блоків Steam некоректна.	Invalid total Steam chunk length.	Longitud total de bloques incorrecta.	Steam 数据块总长度不正确。
+Два дополнения содержат конфликтующие файлы.	Два доповнення мають конфліктні файли.	Two DLCs contain conflicting files.	Dos DLC contienen archivos en conflicto.	两个 DLC 中存在冲突文件。
+Размер пакета не совпадает со списком Steam.	Розмір пакета не відповідає списку Steam.	Package size differs from Steam’s file list.	El tamaño no coincide con la lista de Steam.	包大小与 Steam 文件列表不符。
+В базовом наборе нет клиента ARK для Windows.	У базовому наборі немає клієнта ARK для Windows.	Base package lacks the ARK Windows client.	El paquete base no contiene ARK para Windows.	基础包中缺少 ARK Windows 客户端。
+Совпадают имена папок и файлов.	Збіг назв папок і файлів.	Folder and file names conflict.	Conflicto entre nombres de carpetas y archivos.	文件名和目录名冲突。
+Журнал загрузки повреждён.	Журнал завантаження пошкоджено.	Download log corrupted.	Registro de descarga dañado.	下载日志已损坏。
+Не удалось прочитать параметры загрузки.	Не вдалося прочитати параметри завантаження.	Could not read download settings.	No se pudieron leer los ajustes de descarga.	无法读取下载设置。
+В этой библиотеке начата другая загрузка. Выбери прежнюю ветку, карты и режим. Если Steam обновил сборку, выбери другую чистую библиотеку.	У цій бібліотеці є інше завантаження. Поверни попередні гілку, карти й режим. Якщо Steam змінив збірку, вибери іншу чисту бібліотеку.	Another download exists in this library. Use the previous branch, maps and mode. If Steam updated the build, choose a different clean library.	Ya hay otra descarga en la biblioteca. Usa la rama, mapas y modo anteriores. Si Steam cambió la compilación, elige otra biblioteca limpia.	此库已有其他下载。请选择原分支、地图和模式。如果 Steam 已更新构建，请改用其他空库。
+Обнаружена незнакомая временная папка ARK Lite. Выбери другую библиотеку.	Невідома тимчасова папка ARK Lite. Вибери іншу бібліотеку.	Unrecognized ARK Lite temporary folder. Choose another library.	Carpeta temporal de ARK Lite desconocida. Elige otra biblioteca.	发现无法识别的 ARK Lite 临时目录，请选择其他库。
+Нет сведений о владельце или сборке.	Немає відомостей про власника або збірку.	Owner or build information missing.	Faltan datos del propietario o compilación.	缺少所有者或构建信息。
+Установка пока не завершена.	Встановлення ще триває.	Installation still incomplete.	Instalación sin terminar.	安装尚未完成。
+В папке установки появилась ссылка.	У папці встановлення з’явилося посилання.	A link appeared in the installation folder.	Apareció un enlace en la carpeta de instalación.	安装目录中出现链接。
+В папке загрузки найден посторонний файл. Перенос остановлен.	У папці завантаження знайдено сторонній файл. Перенесення зупинено.	Unrelated file found in download folder. Transfer stopped.	Archivo ajeno en la carpeta de descarga. Transferencia detenida.	下载目录中存在无关文件。已停止转移。
+Готовый файл изменился. Повтори проверку.	Готовий файл змінився. Повтори перевірку.	Completed file changed. Verify again.	El archivo terminado cambió. Verifica de nuevo.	已完成文件发生变化。请重新验证。
+Проверяю установку	Перевіряю встановлення	Verifying installation	Verificando instalación	正在验证安装
+Есть недостающие файлы. Возобнови установку.	Бракує файлів. Віднови встановлення.	Files missing. Resume installation.	Faltan archivos. Reanuda la instalación.	缺少文件，请继续安装。
+Steam начал установку ARK.	Steam почав установку ARK.	Steam started installing ARK.	Steam empezó a instalar ARK.	Steam 已开始安装 ARK。
+Проверяю Мастерскую	Перевіряю Майстерню	Checking Workshop	Consultando Workshop	正在检查创意工坊
+Steam не вернул описания модов. Можно открыть их страницы вручную.	Steam не надав описів модів. Можна відкрити їхні сторінки вручну.	Steam returned no mod descriptions. Open the mod pages manually.	Steam no devolvió descripciones de mods. Puedes abrir sus páginas manualmente.	Steam 未返回模组说明。可手动打开模组页面。
+Проверка ARK	Перевірка ARK	Checking ARK	Comprobando ARK	检查 ARK
+Снятие сжатия	Зняття стиснення	Decompression	Descompresión	解压缩
+Сжатие файлов	Стиснення файлів	Compressing files	Compresión de archivos	压缩文件
+Ожидание Steam	Очікування Steam	Waiting for Steam	Esperando a Steam	等待 Steam
+Запуск сервера	Запуск сервера	Starting server	Inicio del servidor	启动服务器
+Прекратить ожидание	Припинити очікування	Stop waiting	Dejar de esperar	停止等待
+Остановить сжатие	Зупинити стиснення	Stop compression	Detener compresión	停止压缩
+Остановить проверку	Зупинити перевірку	Stop checking	Detener revisión	停止检查
+Сжатие остановлено	Стиснення зупинено	Compression stopped	Compresión detenida	已停止压缩
+Сжатые файлы остались на диске. При следующем запуске обработаю только оставшиеся файлы.	Стиснуті файли залишилися на диску. Наступного разу буде оброблено лише решту файлів.	Compressed files are still on disk. The next run will process only the remaining files.	Los archivos comprimidos se conservan. La próxima vez se procesarán solo los pendientes.	已压缩的文件仍保存在磁盘上。下次只处理剩余文件。
+Проверка остановлена	Перевірку зупинено	Check stopped	Comprobación detenida	已停止检查
+Проверка не меняет файлы игры.	Перевірка не змінює файли гри.	This check does not modify game files.	La revisión no modifica los archivos del juego.	检查不会更改游戏文件。
+Распаковка остановлена	Розпакування зупинено	Decompression stopped	Descompresión detenida	已停止解压
+Уже распакованные файлы остались без сжатия.	Уже розпаковані файли залишилися без стиснення.	Files already decompressed remain uncompressed.	Los archivos ya descomprimidos siguen sin comprimir.	已解压的文件会保持未压缩状态。
+Ожидание завершено	Очікування завершено	Stopped waiting	Espera finalizada	已停止等待
+Загрузкой управляет Steam. Поставить её на паузу можно в разделе «Загрузки».	Завантаженням керує Steam. Його можна призупинити в розділі «Завантаження».	Steam controls the download. You can pause it in Downloads.	Steam controla la descarga. Puedes pausarla en Descargas.	下载由 Steam 控制。可在“下载”中暂停。
+Установка остановлена	Встановлення зупинено	Installation stopped	Instalación detenida	已停止安装
+Готовые файлы сохранены. Чтобы продолжить, выбери те же карты и режим.	Готові файли збережено. Щоб продовжити, обери ті самі мапи й режим.	Completed files are saved. Resume with the same maps and mode.	Se guardaron los archivos completos. Elige los mismos mapas y modo para continuar.	已保存完成的文件。请使用相同的地图和模式继续。
+Запущенный сервер продолжит работу. Подключиться можно на странице сервера.	Запущений сервер продовжить роботу. Приєднатися можна на сторінці сервера.	The server will keep running. Join from the server page.	El servidor seguirá activo. Entra desde su página.	服务器将继续运行。可从服务器页面加入。
+Показать прогресс	Показати перебіг	Show progress	Ver progreso	显示进度
+Распаковка	Розпакування	Unpacking	Descompresión	解压
+Сжатие	Стиснення	Compressing	Compresión	压缩
+Одинаковые названия. Выбери сервер в избранном.	Однакові назви. Вибери сервер в обраному.	More than one match. Pick a server in Favorites.	Hay nombres repetidos. Elige un servidor en Favoritos.	名称重复。请从收藏夹中选择服务器。
+Вставь приглашение ARK1 или адрес вида 26.0.0.1:7779:27016.	Встав запрошення ARK1 або адресу на зразок 26.0.0.1:7779:27016.	Paste an ARK1 invite or an address like 26.0.0.1:7779:27016.	Pega una invitación ARK1 o una dirección como 26.0.0.1:7779:27016.	粘贴 ARK1 邀请码或类似 26.0.0.1:7779:27016 的地址。
+Выбери папку мира вручную.	Вибери папку світу вручну.	Choose the world folder manually.	Selecciona la carpeta del mundo manualmente.	请手动选择世界文件夹。
+Открыть мир для друзей	Відкрити світ для друзів	Host a world for friends	Abre un mundo para tus amigos	为好友开放世界
+К другу	До друга	Join a friend	Unirme a un amigo	加入好友
+По приглашению или адресу	За запрошенням або адресою	Use an invite or address	Con invitación o dirección	使用邀请码或地址
+Обработка в фоне	Обробка у фоні	Running in background	En segundo plano	正在后台处理
+Все параметры	Усі параметри	All settings	Todos los ajustes	全部设置
+Продолжить сжатие	Продовжити стиснення	Resume compression	Continuar compresión	继续压缩
+свободно	вільно	free	libres	可用
+Войти в мир	Увійти у світ	Join world	Entrar al mundo	进入世界
+Запустить и играть	Запустити й грати	Host and play	Iniciar y jugar	开服并游玩
+Остановить сервер	Зупинити сервер	Stop server	Detener servidor	停止服务器
+Сменить мир	Змінити світ	Change world	Cambiar mundo	切换世界
+Мест — ~    ·    Модов — ~	Місць — ~    ·    Модів — ~	~ slots    ·    ~ mods	~ plazas    ·    ~ mods	~ 个位置    ·    ~ 个模组
+Рейты	Рейти	Rates	Multiplicadores	倍率
+Моды, защита и консоль	Моди, захист і консоль	Mods, security and console	Mods, seguridad y consola	模组、安全和控制台
+Пригласить друга	Запросити друга	Invite a friend	Invitar a un amigo	邀请好友
+Используй приглашение хоста или выбери знакомый сервер.	Скористайся запрошенням хоста або обери знайомий сервер.	Use the host's invite or pick a server you know.	Usa la invitación del anfitrión o elige un servidor conocido.	使用房主的邀请码或选择熟悉的服务器。
+Приглашение, адрес или имя из избранного	Запрошення, адреса чи назва з обраного	Invite, address or favorite name	Invitación, dirección o nombre de favorito	邀请码、地址或收藏名称
+Здесь появятся серверы, к которым ты подключался по приглашению.	Тут з’являться сервери, до яких ти приєднався за запрошенням.	Servers you join by invitation will appear here.	Aquí verás los servidores a los que entres por invitación.	通过邀请加入的服务器将显示在此处。
+Все серверы	Усі сервери	All servers	Todos los servidores	全部服务器
+Адаптер активен	Адаптер активний	Adapter active	Adaptador activo	适配器已启用
+Нет подключения	Немає з’єднання	Disconnected	Sin conexión	未连接
+Адаптер не найден	Адаптер не знайдено	Adapter not found	No se detectó el adaptador	未找到适配器
+Если вы в разных сетях, обоим нужен Radmin VPN.	Якщо ви в різних мережах, обом потрібен Radmin VPN.	On separate networks, both of you need Radmin VPN.	Si usáis redes distintas, ambos necesitáis Radmin VPN.	如果你们不在同一网络，双方都需要 Radmin VPN。
+Как настроить	Як налаштувати	Set up	Cómo configurar	设置指南
+Скачать Radmin VPN	Завантажити Radmin VPN	Get Radmin VPN	Descargar Radmin VPN	下载 Radmin VPN
+Игра через Radmin VPN	Гра через Radmin VPN	Play over Radmin VPN	Jugar con Radmin VPN	通过 Radmin VPN 联机
+Установите Radmin VPN	Встановіть Radmin VPN	Install Radmin VPN	Instalad Radmin VPN	安装 Radmin VPN
+Скачайте приложение с официального сайта и включите его на обоих ПК. В общей домашней сети можно использовать адрес локальной сети.	Завантажте програму з офіційного сайту та увімкніть її на обох ПК. У спільній домашній мережі можна ввести локальну адресу.	Get it from the official website and run it on both PCs. If you share a home network, you can use the local IP.	Descargad la aplicación oficial y activadla en los dos equipos. Si compartís red doméstica, podéis usar la IP local.	请从官方网站下载并在两台电脑上开启应用。如果双方在同一个家庭网络中，可使用局域网地址。
+Войдите в одну сеть	Увійдіть до однієї мережі	Join the same network	Entrad en la misma red	加入同一个网络
+Хост создаёт сеть в Radmin VPN, друг выбирает «Присоединиться к сети». Имя сети и пароль передайте лично.	Хост створює мережу в Radmin VPN, друг обирає «Приєднатися до мережі». Назву мережі та пароль передайте приватно.	The host creates a network in Radmin VPN. The friend selects Join Network. Share the network name and password privately.	El anfitrión crea una red en Radmin VPN. Su amigo elige unirse a la red. Compartid el nombre y la contraseña en privado.	房主在 Radmin VPN 中创建网络，好友选择“加入网络”。请私下分享网络名称和密码。
+Запустите мир	Запустіть світ	Start your world	Iniciad el mundo	启动世界
+Хост нажимает «Запустить и играть» и отправляет приглашение. Друг вставляет его во вкладке «Вместе». Версия игры и моды должны совпадать.	Хост натискає «Запустити й грати» та надсилає запрошення. Друг вставляє його на вкладці «Разом». Версія гри й моди мають збігатися.	The host selects Host and play and shares an invite. The friend pastes it in Together. Game versions and mods must match.	El anfitrión elige Iniciar y jugar y envía una invitación. Su amigo la pega en Juntos. La versión y los mods deben coincidir.	房主选择“开服并游玩”并发送邀请码。好友在“联机”中粘贴。游戏版本和模组必须一致。
+Статус адаптера не подтверждает, что друг уже в вашей сети.	Статус адаптера не підтверджує, що друг уже у вашій мережі.	Adapter status cannot tell whether your friend joined your network.	El estado del adaptador no confirma que tu amigo esté en la red.	适配器状态无法确认好友是否已加入同一网络。
+Адрес хоста в Radmin VPN или локальной сети	Адреса хоста в Radmin VPN чи локальній мережі	Host address in Radmin VPN or on your LAN	Dirección del anfitrión en Radmin VPN o en la red local	房主的 Radmin VPN 或局域网地址
+Адрес найден автоматически. Проверь его в Radmin VPN.	Адресу знайдено автоматично. Перевір її в Radmin VPN.	Address detected automatically. Verify it in Radmin VPN.	Dirección detectada. Compruébala en Radmin VPN.	已自动检测到地址，请在 Radmin VPN 中核对。
+Найдено несколько адресов. Вставь свой адрес из Radmin VPN.	Знайдено кілька адрес. Встав свою адресу з Radmin VPN.	Multiple addresses detected. Paste yours from Radmin VPN.	Se detectaron varias direcciones. Pega la tuya de Radmin VPN.	检测到多个地址。请粘贴自己的 Radmin VPN 地址。
+Включи Radmin VPN или введи свой адрес вручную.	Увімкни Radmin VPN або введи свою адресу вручну.	Turn on Radmin VPN or enter your address manually.	Activa Radmin VPN o introduce tu dirección manualmente.	请开启 Radmin VPN 或手动输入地址。
+Отправь код другу лично. В нём есть адрес, порты, карта, версия и моды. Пароли сети и сервера в код не входят.	Надішли код другу приватно. Він містить адресу, порти, мапу, версію та моди. Паролів мережі й сервера в ньому немає.	Send the code privately. It includes the address, ports, map, version and mods. It excludes network and server passwords.	Envía el código en privado. Incluye dirección, puertos, mapa, versión y mods. No contiene las contraseñas de red ni del servidor.	请私下发送邀请码。其中包含地址、端口、地图、版本和模组，不含网络和服务器密码。
+Код скопирован. Вставь его в поле «Вместе» на втором ПК.	Код скопійовано. Встав його в поле «Разом» на другому ПК.	Code copied. Paste it in Together on the other PC.	Código copiado. Pégalo en Juntos en el otro equipo.	已复制邀请码。在另一台电脑的“联机”页面粘贴。
+Команда для консоли	Команда для консолі	Console command	Comando de consola	控制台命令
+Скопировать приглашение	Копіювати запрошення	Copy invite	Copiar invitación	复制邀请
+Как настроить Radmin VPN	Як налаштувати Radmin VPN	How to set up Radmin VPN	Cómo configurar Radmin VPN	如何设置 Radmin VPN
+Комфорт	Комфорт	Relaxed	Cómodo	休闲
+Быстрый рост	Швидкий ріст	Fast growth	Crecimiento rápido	快速成长
+Свой набор	Власний набір	Custom	Personalizado	自定义
+6 рейтов	6 рейтів	6 rates	6 valores	6 项倍率
+Набор меняет только эти шесть значений. Чем меньше интервал, тем чаще спаривание.	Набір змінює лише ці шість значень. Менший інтервал означає частіше спарювання.	Presets affect only these six values. A shorter interval allows more frequent mating.	Los ajustes solo afectan a estos seis valores. Un intervalo menor permite aparearse más a menudo.	预设只更改这六项。间隔越短，交配越频繁。
+Меньший интервал заботы означает более частые просьбы детёнышей.	Що менший інтервал турботи, то частіше малеча просить уваги.	Shorter care intervals mean babies ask for attention more often.	Un intervalo de cuidados más corto hace que las crías pidan atención más a menudo.	照料间隔越短，幼崽请求照料的频率越高。
+Входящий урон ниже 1 уменьшает получаемый урон.	Вхідна шкода нижче 1 зменшує отриману шкоду.	Set incoming damage below 1 to take less damage.	Pon el daño recibido por debajo de 1 para recibir menos daño.	将受到的伤害设为低于 1 可减少所受伤害。
+Скорость выше 1 сокращает фазу суток. Предел сложности 0 оставляет выбор игре.	Швидкість понад 1 скорочує фазу доби. Межа складності 0 залишає вибір грі.	Speeds above 1 shorten the day or night. A difficulty override of 0 uses game defaults.	La velocidad superior a 1 acorta la fase. El límite de dificultad 0 usa el valor del juego.	速度大于 1 会缩短相应时段。难度覆盖值为 0 时使用游戏默认值。
+Прибавка за одно очко уровня. Значения для приручённых дино могут отличаться от 1.	Приріст за одне очко рівня. Значення для приручених дино можуть відрізнятися від 1.	Gain per level point. Default values for tamed dinos may differ from 1.	Aumento por punto de nivel. Los valores para dinos domesticados pueden ser distintos de 1.	每个升级点的属性增量。驯服生物的默认倍率可能不是 1。
+Бонусы одиночной игры	Бонуси одиночної гри	Single-player bonuses	Bonificaciones de un jugador	单人游戏加成
+Бонусы соло	Бонуси соло	Solo bonuses	Bonos en solitario	单人加成
+Бонусы одиночной игры дополнительно меняют часть множителей.	Бонуси одиночної гри додатково змінюють частину множників.	Single-player bonuses also affect some of these rates.	Los bonos de un jugador afectan a algunos multiplicadores.	单人游戏加成会额外影响部分倍率。
+Сервер работает. Изменения вступят в силу после перезапуска.	Сервер працює. Зміни набудуть чинності після перезапуску.	Server running. Changes take effect after restart.	Servidor activo. Los cambios se aplicarán al reiniciar.	服务器正在运行。更改在重启后生效。
+Применится при следующем запуске	Застосується під час наступного запуску	Applies on next start	Se aplicará al volver a iniciar	下次启动时生效
+Допустимо от ~ до ~.	Допустимо від ~ до ~.	Enter a value from ~ to ~.	Introduce un valor entre ~ y ~.	请输入 ~ 到 ~ 之间的值。
+Основные	Основні	Basic	Básicos	基础
+Разведение	Розведення	Breeding	Crianza	繁育
+Персонаж	Персонаж	Player	Personaje	玩家
+Динозавры	Динозаври	Dinosaurs	Dinosaurios	恐龙
+Мир	Світ	World	Mundo	世界
+Уровни игрока	Рівні гравця	Player levels	Niveles del jugador	玩家升级
+Уровни дино	Рівні дино	Dino levels	Niveles de dinos	恐龙升级
+Интервал заботы	Інтервал турботи	Care interval	Intervalo de cuidados	照料间隔
+Голод детёнышей	Голод малечі	Baby hunger	Hambre de crías	幼崽饥饿
+Прирост привязанности	Приріст прив’язаності	Imprint gain	Aumento de impronta	留痕增长
+Бонус привязанности	Бонус прив’язаності	Imprint bonus	Bono de impronta	留痕加成
+Запас времени на заботу	Запас часу на турботу	Care grace period	Margen de cuidados	照料宽限期
+Потеря привязанности	Втрата прив’язаності	Imprint loss	Pérdida de impronta	留痕损失
+Наносимый урон	Завдана шкода	Damage dealt	Daño infligido	造成的伤害
+Входящий урон	Отримана шкода	Damage taken	Daño recibido	受到的伤害
+Голод	Голод	Hunger	Hambre	饥饿
+Жажда	Спрага	Thirst	Sed	口渴
+Расход выносливости	Витрата витривалості	Stamina drain	Consumo de aguante	耐力消耗
+Восстановление здоровья	Відновлення здоров’я	Health recovery	Recuperación de salud	生命恢复
+Численность дино	Кількість дино	Dino population	Población de dinos	恐龙数量
+Скорость суток	Швидкість доби	Day cycle speed	Velocidad del ciclo	昼夜循环速度
+Скорость дня	Швидкість дня	Daytime speed	Velocidad del día	白天速度
+Скорость ночи	Швидкість ночі	Nighttime speed	Velocidad de la noche	夜晚速度
+Возврат ресурсов	Відновлення ресурсів	Resource respawn interval	Intervalo de recursos	资源刷新间隔
+Сложность	Складність	Difficulty	Dificultad	难度
+Предел сложности	Межа складності	Difficulty override	Límite de dificultad	难度覆盖值
+Здоровье	Здоров’я	Health	Salud	生命值
+Выносливость	Витривалість	Stamina	Aguante	耐力
+Вес	Вага	Weight	Peso	负重
+Урон в ближнем бою	Шкода зблизька	Melee damage	Daño cuerpo a cuerpo	近战伤害
+Скорость движения	Швидкість руху	Movement speed	Velocidad de movimiento	移动速度
+Стойкость	Стійкість	Fortitude	Fortaleza	抗性
+Пища	Їжа	Food	Comida	食物
+В BAT есть пароли. Задай их один раз в настройках защиты. Лаунчер не переносит пароли из BAT.	У BAT є паролі. Задай їх один раз у налаштуваннях захисту. Лаунчер не переносить паролі з BAT.	The BAT contains passwords. Enter them once in security settings. The launcher does not copy passwords from BAT files.	El BAT contiene contraseñas. Introdúcelas una vez en seguridad. El lanzador no copia las contraseñas del BAT.	BAT 包含密码。请在安全设置中输入一次，启动器不会从 BAT 复制密码。
+В клиенте не хватает модов.	У клієнті бракує модів.	Missing client mods.	Faltan mods del cliente.	客户端缺少模组。
+Мир загружается	Світ завантажується	Loading world	Cargando mundo	正在加载世界
+Жду ответа ARK. Когда карта будет готова, открою подключение в Steam.	Чекаю на відповідь ARK. Коли мапа буде готова, відкрию підключення у Steam.	Waiting for ARK to respond. Steam will open the connection when the map is ready.	Esperando la respuesta de ARK. Steam abrirá la conexión cuando el mapa esté listo.	正在等待 ARK 响应。地图就绪后将通过 Steam 连接。
+Сервер ещё не ответил. Дождись загрузки карты.	Сервер ще не відповів. Дочекайся завантаження мапи.	No response yet. Wait for the map to load.	El servidor aún no responde. Espera a que cargue el mapa.	服务器尚未响应，请等待地图加载。
+Запустить и запомнить	Запустити й запам’ятати	Start and remember	Iniciar y recordar	启动并记住
+Подключение откроется через Steam. Сервер может быть виден другим игрокам. Для закрытой игры задай пароль в «Защите».	Підключення відкриється через Steam. Сервер можуть бачити інші гравці. Для приватної гри задай пароль у розділі «Захист».	Steam will open the connection. Others may see your server. For private play, set a password in Security.	Steam abrirá la conexión. Otros jugadores pueden ver el servidor. Para una partida privada, añade una contraseña en Seguridad.	将通过 Steam 连接。其他玩家可能会看到服务器。如果只想与好友游玩，请在安全设置中设置密码。
+В фон	У фон	Background	Segundo plano	转入后台
+До запуска уже обработано ~. Это учтено в общем прогрессе.	До запуску вже оброблено ~. Це враховано в загальному прогресі.	~ was already processed. Overall progress includes it.	Ya se procesaron ~. El progreso total los incluye.	此前已处理 ~，已计入总进度。
+«В фон» откроет меню. «Пауза» сохранит текущий этап.	«У фон» відкриє меню. «Пауза» збереже поточний етап.	Background opens the menu. Pause holds your place.	Segundo plano abre el menú. Pausa mantiene el paso actual.	“转入后台”可打开菜单。“暂停”会保留当前进度。
+Продолжить сжатие?	Продовжити стиснення?	Resume compression?	¿Continuar la compresión?	继续压缩？
+Уже обработано ~. Осталось проверить и сжать ~. Режим «~» применяется только к оставшимся файлам.	Уже оброблено ~. Залишилося перевірити й стиснути ~. Режим «~» застосовується лише до решти файлів.	Already processed ~. Still to check and compress ~. The “~” mode only applies to remaining files.	Ya se procesaron ~. Faltan ~ por revisar y comprimir. El modo «~» solo se aplicará a los archivos restantes.	已处理 ~，还需检查并压缩 ~。“~”模式只会应用于剩余文件。
+Новое в 2.1	Нове у 2.1	New in 2.1	Nuevo en 2.1	2.1 新功能
+Что умеет ARK Lite 2.1	Можливості ARK Lite 2.1	What ARK Lite 2.1 can do	Funciones de ARK Lite 2.1	ARK Lite 2.1 功能
+Сохраню копии мира и изменяемых INI, применю рейты и моды. Запущу EXE напрямую. Из BAT учитываются только знакомые параметры.	Збережу копії світу й змінюваних INI, застосую рейти й моди. Запущу EXE напряму. З BAT беру лише відомі параметри.	I’ll back up the world and changed INIs, apply rates and mods, then start the EXE directly. Only recognized BAT settings are used.	Haré una copia del mundo y de los INI modificados, aplicaré los ajustes y mods e iniciaré el EXE. Solo se usan parámetros conocidos del BAT.	我将备份世界及需要更改的 INI，应用倍率和模组并直接启动 EXE。仅使用 BAT 中可识别的参数。
+Сверяю, что уже сжато на диске. Готовые файлы пропущу.	Перевіряю, що вже стиснуто на диску. Готові файли пропущу.	Checking what is already compressed. Finished files will be skipped.	Revisando qué archivos ya están comprimidos para omitirlos.	正在检查磁盘上已压缩的文件。完成的文件将被跳过。
+Войдите в одну сеть Radmin VPN. Хост открывает «Пригласить друга», а друг вставляет код во вкладке «Вместе». Для общей домашней сети подойдёт локальный адрес.	Увійдіть до однієї мережі Radmin VPN. Хост відкриває «Запросити друга», а друг вставляє код у вкладці «Разом». Для спільної домашньої мережі підійде локальна адреса.	Join the same Radmin VPN network. The host selects Invite a friend. The friend pastes the code in Together. You can also use a local IP on the same home network.	Entrad en la misma red de Radmin VPN. El anfitrión elige Invitar a un amigo. Su amigo pega el código en Juntos. En la misma red doméstica podéis usar una IP local.	双方加入同一个 Radmin VPN 网络。房主选择“邀请好友”，好友将邀请码粘贴到“联机”中。在同一家庭网络时可使用局域网地址。
+Выбери мир и рейты. Перед первым запуском проверь папку и нажми «Запустить и запомнить». Порты, моды и защита находятся в «Все параметры».	Вибери світ і рейти. Перевір папку й натисни «Запустити й запам’ятати». Порти, моди та захист доступні в розділі «Усі параметри».	Pick a world and rates. Verify the folder and select Start and remember on first launch. Ports, mods and security are under All settings.	Elige el mundo y los ajustes. Verifica la carpeta y pulsa Iniciar y recordar. Los puertos, mods y seguridad están en Todos los ajustes.	选择世界和倍率。首次启动时请核对文件夹并选择“启动并记住”。端口、模组和安全选项位于“全部设置”。
+«В фон» позволяет смотреть другие разделы. Нажми процент слева вверху, чтобы вернуться. После остановки лаунчер заново проверит файлы и учтёт готовые.	«У фон» дозволяє оглядати інші розділи. Натисни відсоток угорі ліворуч, щоб повернутися. Після зупинки лаунчер перевірить файли й врахує готові.	Select Background to browse other sections. Click the percentage at the top left to return. After a stop, the launcher checks the files again and counts completed work.	Usa Segundo plano para explorar otras secciones. Pulsa el porcentaje superior izquierdo para volver. Tras detenerse, el lanzador revisará y contará los archivos completos.	选择“转入后台”即可查看其他页面。点击左上角百分比返回。停止后再次启动时，启动器会重新检查文件并计入已完成部分。
+Для этого режима новых файлов нет. Готовые файлы и ресурсы без экономии пропущены.	Для цього режиму нових файлів немає. Готові файли й ресурси без економії пропущено.	Nothing new for this mode. Finished files and files without space savings were skipped.	No hay archivos nuevos para este modo. Se omiten los ya listos y los que no ahorran espacio.	此模式没有新文件。已跳过完成的文件和无法节省空间的资源。
+Введи имя до 24 символов. Используй буквы, цифры, пробелы, скобки, точки, дефис или подчёркивание.	Введи ім’я до 24 символів. Можна використовувати літери, цифри, пробіли, дужки, крапки, дефіс і підкреслення.	Enter up to 24 characters. Use letters, numbers, spaces, brackets, dots, hyphens or underscores.	Usa hasta 24 caracteres con letras, números, espacios, paréntesis, corchetes, puntos o guiones altos y bajos.	请输入不超过 24 个字符的昵称。可用文字、数字、空格、括号、英文句点、连字符或下划线。
+Список друзей заполнен. Удали старый контакт.	Список друзів заповнений. Видали старий контакт.	Your friends list is full. Remove a contact first.	Tu lista de amigos está llena. Elimina un contacto.	好友列表已满。请先删除一位好友。
+Проверь код друга. Он начинается с AF2- и содержит 34 символа.	Перевір код друга. Він починається з AF2- і містить 34 символи.	Check the friend code. It starts with AF2- and has 34 characters.	Revisa el código de amigo. Empieza por AF2- y tiene 34 caracteres.	请检查好友码。好友码以 AF2- 开头，共 34 个字符。
+Для друзей включи Radmin VPN.	Для спілкування з друзями ввімкни Radmin VPN.	Turn on Radmin VPN to use Friends.	Activa Radmin VPN para usar Amigos.	请开启 Radmin VPN 以使用好友功能。
+Друзья	Друзі	Friends	Amigos	好友
+Не удалось сохранить список друзей. Проверь свободное место и права доступа.	Не вдалося зберегти список друзів. Перевір вільне місце та права доступу.	Could not save your friends list. Check disk space and permissions.	No se pudo guardar la lista de amigos. Revisa el espacio y los permisos.	无法保存好友列表。请检查磁盘空间和访问权限。
+Ошибка сохранения	Помилка збереження	Could not save	Error al guardar	保存出错
+Видимость выключена	Видимість вимкнена	Visibility off	Visibilidad desactivada	已隐藏在线状态
+Порт друзей недоступен	Порт друзів недоступний	Friends port unavailable	Puerto no disponible	好友端口不可用
+Нет связи с Radmin VPN	Немає зв’язку з Radmin VPN	Radmin VPN offline	Sin conexión a Radmin VPN	未连接 Radmin VPN
+В сети	У мережі	Online	En línea	在线
+Играет в ARK	Грає в ARK	Playing ARK	Jugando a ARK	正在玩 ARK
+В лаунчере	У лаунчері	In the launcher	En el lanzador	已打开启动器
+Не в сети	Не в мережі	Offline	Sin conexión	离线
+Был в сети	Востаннє в мережі	Last seen	Última vez	上次在线
+Жду ответа. Проверьте, что вы в одной сети Radmin VPN.	Чекаю на відповідь. Перевірте, чи ви в одній мережі Radmin VPN.	Waiting for a reply. Make sure you’re on the same Radmin VPN network.	En espera. Comprueben que estén en la misma red de Radmin VPN.	等待回复。请确认你们已加入同一 Radmin VPN 网络。
+Заявка доставлена. Друг должен её принять.	Запит доставлено. Друг має його прийняти.	Request delivered. Waiting for your friend to accept.	Solicitud entregada. Esperando a que tu amigo la acepte.	好友请求已送达，正在等待对方接受。
+Друг добавлен.	Друга додано.	Friend added.	Amigo añadido.	已添加好友。
+Заявка отклонена.	Запит відхилено.	Request declined.	Solicitud rechazada.	已拒绝请求。
+Время истекло. Обменяйтесь новым кодом.	Час вийшов. Обміняйтеся новим кодом.	Time’s up. Share a new code.	Se acabó el tiempo. Compartan otro código.	已超时。请重新分享好友码。
+Заявка отменена.	Запит скасовано.	Request cancelled.	Solicitud cancelada.	请求已取消。
+Контакт удалён.	Контакт видалено.	Contact removed.	Contacto eliminado.	已移除好友。
+Статус виден, пока у обоих открыт ARK Lite.	Статус видно, доки в обох відкрито ARK Lite.	Status is visible while both of you have ARK Lite open.	Para ver el estado, ambos deben tener ARK Lite abierto.	双方都打开 ARK Lite 时才能看到在线状态。
+Не удалось открыть friends-v1.dat. Проверь учётную запись Windows. Файл оставлен без изменений.	Не вдалося відкрити friends-v1.dat. Перевір обліковий запис Windows. Файл не змінено.	Could not open friends-v1.dat. Check your Windows account. The file hasn’t been changed.	No se pudo abrir friends-v1.dat. Revisa tu cuenta de Windows. El archivo sigue intacto.	无法打开 friends-v1.dat。请检查 Windows 账户。文件未更改。
+Новая заявка	Новий запит	New friend request	Nueva solicitud	新的好友请求
+Посмотреть заявку	Переглянути запит	View request	Ver solicitud	查看请求
+Друзья в ARK Lite	Друзі в ARK Lite	ARK Lite friends	Amigos en ARK Lite	ARK Lite 好友
+Обменяйтесь кодом в одной сети Radmin VPN.	Обміняйтеся кодом в одній мережі Radmin VPN.	Share a code on the same Radmin VPN network.	Intercambien un código en la misma red de Radmin VPN.	加入同一 Radmin VPN 网络后，分享好友码。
+Мои заявки	Мої запити	My requests	Mis solicitudes	我的请求
+Мой код и друзья	Мій код і друзі	My code and friends	Mi código y amigos	我的好友码和好友
+Все друзья	Усі друзі	All friends	Ver amigos	全部好友
+В сети ~ из ~	У мережі ~ з ~	~ of ~ online	~ de ~ en línea	~ / ~ 在线
+Настройки друзей	Налаштування друзів	Friend settings	Ajustes de amigos	好友设置
+Твоё имя для друзей	Твоє ім’я для друзів	Your display name	Tu nombre para amigos	好友看到的昵称
+Статус видят только добавленные друзья в одной сети Radmin VPN. Оба лаунчера должны быть открыты. При следующем запуске связь восстановится автоматически.	Твій статус бачать лише додані друзі у спільній мережі Radmin VPN. Обидва лаунчери мають бути відкриті. Зв’язок відновиться під час наступного запуску.	Only friends you’ve added on the same Radmin VPN network can see your status. Both launchers must be open. They reconnect on the next launch.	Solo tus amigos en la misma red de Radmin VPN verán tu estado. Ambos deben tener el lanzador abierto. La conexión se restablece al volver a abrirlo.	只有同一 Radmin VPN 网络中已添加的好友能看到你的状态。双方都要打开启动器，下次启动时会自动重新连接。
+Показывать мой сервер	Показувати мій сервер	Show my server	Mostrar mi servidor	显示我的服务器
+Друзья увидят карту и порты сервера, запущенного здесь.	Друзі бачитимуть карту й порти запущеного тут сервера.	Share the map and ports of the server started here.	Comparte el mapa y los puertos del servidor iniciado aquí.	向好友显示从这里启动的服务器的地图和端口。
+Выключи видимость, чтобы прекратить обмен статусами. Список друзей сохранится на этом ПК.	Вимкни видимість, щоб припинити обмін статусами. Список друзів залишиться на цьому ПК.	Turn off visibility to stop exchanging status updates. Your list stays on this PC.	Desactiva la visibilidad para dejar de compartir estados. La lista se conservará en este PC.	关闭在线状态后会停止互相发送状态。好友列表仍保存在此电脑上。
+Выключить видимость	Вимкнути видимість	Turn off visibility	Ocultar estado	隐藏在线状态
+Сохранить	Зберегти	Save	Guardar	保存
+Включить друзей	Увімкнути друзів	Enable friends	Activar amigos	开启好友功能
+Мой код	Мій код	My code	Mi código	我的好友码
+Добавить друга	Додати друга	Add friend	Añadir amigo	添加好友
+Отклонить	Відхилити	Decline	Rechazar	拒绝
+Принять	Прийняти	Accept	Aceptar	接受
+Проверь порт UDP 34862 и доступ ARK Lite к сети Radmin.	Перевір порт UDP 34862 і доступ ARK Lite до мережі Radmin.	Check UDP port 34862 and ARK Lite access to Radmin VPN.	Comprueba el puerto UDP 34862 y el acceso de ARK Lite a Radmin VPN.	请检查 UDP 端口 34862，并确认 ARK Lite 可访问 Radmin VPN 网络。
+Включи Radmin VPN и войди в одну сеть с другом. Лаунчер проверит связь автоматически.	Увімкни Radmin VPN і приєднайся до мережі друга. Лаунчер перевірить зв’язок автоматично.	Turn on Radmin VPN and join your friend’s network. The launcher checks the connection automatically.	Activa Radmin VPN y únete a la red de tu amigo. El lanzador comprobará la conexión.	开启 Radmin VPN 并加入好友所在的网络。启动器将自动检查连接。
+Отменить заявку	Скасувати запит	Withdraw	Cancelar envío	撤回请求
+Добавь первого друга	Додай першого друга	Add your first friend	Añade tu primer amigo	添加你的第一位好友
+Отправь свой код другу или введи его код.	Надішли свій код другу або введи його код.	Share your code with a friend or enter theirs.	Envía tu código a un amigo o introduce el suyo.	将你的好友码发给朋友，或输入对方的好友码。
+Код друга	Код друга	Friend code	Código de amigo	好友码
+После подтверждения вы будете видеть статусы друг друга. Отправляй заявки только знакомым людям.	Після підтвердження ви бачитимете статуси одне одного. Надсилай запити лише знайомим людям.	Once accepted, you’ll see each other’s status. Send requests only to people you know.	Tras la aceptación, ambos verán el estado del otro. Envía solicitudes solo a personas que conozcas.	对方同意后，你们将能看到彼此的状态。请只向认识的人发送请求。
+Отправить заявку	Надіслати запит	Send request	Enviar solicitud	发送请求
+Отправь этот код лично одному другу. Он содержит твой адрес Radmin и действует 10 минут. Когда придёт заявка, проверь имя и нажми «Принять».	Надішли цей код особисто одному другу. Він містить твою адресу Radmin і діє 10 хвилин. Коли надійде запит, перевір ім’я та натисни «Прийняти».	Share this code privately with one friend. It includes your Radmin address and expires in 10 minutes. Check the name on the request before selecting Accept.	Envía este código en privado a un solo amigo. Incluye tu dirección de Radmin y caduca en 10 minutos. Cuando recibas la solicitud, revisa el nombre antes de pulsar Aceptar.	请私下将好友码发送给一位好友。它包含你的 Radmin 地址，10 分钟内有效。收到请求后，请核对昵称，再点击“接受”。
+Отозвать код	Відкликати код	Revoke code	Anular código	撤销好友码
+Копировать код	Скопіювати код	Copy code	Copiar código	复制好友码
+Друг	Друг	Friend	Amigo	好友
+К списку друзей	До списку друзів	Back to friends	Volver a amigos	返回好友列表
+Удалить друга	Видалити друга	Remove friend	Eliminar amigo	删除好友
+Удалить друга?	Видалити друга?	Remove friend?	¿Eliminar amigo?	删除好友？
+Обмен статусами прекратится. Чтобы снова добавить друга, понадобится новый код.	Обмін статусами припиниться. Щоб знову додати друга, потрібен новий код.	Status sharing will stop. You’ll need a new code to add this friend again.	Dejarán de compartir estados. Para añadir de nuevo a este amigo, necesitarás otro código.	你们将停止共享状态。重新添加好友需要新的好友码。
+Добавляй друзей по коду или заходи на сервер по приглашению.	Додавай друзів за кодом або заходь на сервер за запрошенням.	Add friends by code or join a server with an invite.	Añade amigos por código o entra en un servidor con una invitación.	通过好友码添加好友，或使用邀请加入服务器。
+Код друга, приглашение или адрес	Код друга, запрошення або адреса	Friend code, invite or address	Código de amigo, invitación o dirección	好友码、邀请或地址
+Новое в 2.2	Нове у 2.2	New in 2.2	Novedades de 2.2	2.2 版新功能
+Что умеет ARK Lite 2.2	Що вміє ARK Lite 2.2	What ARK Lite 2.2 can do	Qué ofrece ARK Lite 2.2	ARK Lite 2.2 的功能
+Сначала ответь на текущую заявку или отмени её.	Спочатку відповідай на поточний запит або скасуй його.	Respond to the current request or withdraw it first.	Responde a la solicitud actual o cancélala primero.	请先处理或取消当前请求。
+Это твой адрес. Вставь код друга.	Це твоя адреса. Встав код друга.	That’s your address. Paste your friend’s code.	Esa es tu dirección. Pega el código de tu amigo.	这是你自己的地址。请粘贴对方的好友码。
+Адрес друга вне твоей сети Radmin VPN.	Адреса друга поза твоєю мережею Radmin VPN.	Your friend’s address is outside your Radmin VPN network.	La dirección de tu amigo está fuera de tu red de Radmin VPN.	对方的地址不在你的 Radmin VPN 网络内。
+Этот друг уже в списке. Для новой связи удали старый контакт.	Цей друг уже у списку. Для нового підключення видали старий контакт.	This friend is already on your list. Remove the old contact to pair again.	Este amigo ya está en la lista. Elimina el contacto anterior para volver a vincularlo.	该好友已在列表中。要重新配对，请先删除旧联系人。
+Заменить контакт с этим адресом?	Замінити контакт із цією адресою?	Replace the contact at this address?	¿Reemplazar el contacto de esta dirección?	替换此地址对应的好友？
+Обмен статусами выключен. Можно просмотреть список или удалить друга.	Обмін статусами вимкнено. Можна переглянути список або видалити друга.	Status sharing is off. You can still view the list or remove friends.	No se comparten estados. Puedes ver la lista o eliminar amigos.	状态共享已关闭。你仍能查看列表或删除好友。
+Буфер обмена занят. Попробуй скопировать код ещё раз.	Буфер обміну зайнятий. Спробуй скопіювати код ще раз.	The clipboard is busy. Try copying the code again.	El portapapeles está ocupado. Intenta copiar el código de nuevo.	剪贴板正忙，请重试复制好友码。
+В одной сети Radmin VPN откройте «Вместе» → «Мой код и друзья». Поделись кодом AF2- и прими заявку. Для входа на сервер можно вставить приглашение ARK1/.	У спільній мережі Radmin VPN відкрий «Разом» → «Мій код і друзі». Поділися кодом AF2- і прийми запит. Для входу на сервер встав запрошення ARK1/.	On the same Radmin VPN network, open Together → My code and friends. Share your AF2- code and accept the request. Use an ARK1/ invite to join a server.	En la misma red de Radmin VPN, abre Juntos → Mi código y amigos. Comparte tu código AF2- y acepta la solicitud. Usa una invitación ARK1/ para el servidor.	加入同一 Radmin VPN 网络，打开“联机”→“我的好友码和好友”。分享 AF2- 好友码并接受请求。使用 ARK1/ 邀请即可加入服务器。
+Видимость выключена на этот сеанс. Не удалось сохранить настройку. Проверь место на диске и права доступа.	Видимість вимкнено на цей сеанс. Не вдалося зберегти налаштування. Перевір місце на диску й права доступу.	Visibility is off for this session. Your preference could not be saved. Check disk space and permissions.	La visibilidad está desactivada en esta sesión. No se pudo guardar el ajuste. Revisa el espacio y los permisos.	本次使用期间已关闭在线状态。设置未能保存，请检查磁盘空间和访问权限。
+Полное сжатие	Повне стиснення	Full compression	Compresión completa	完整压缩
+Экспресс	Експрес	Express	Exprés	快速处理
+От ~ МиБ	Від ~ МіБ	~ MiB and up	Desde ~ MiB	至少 ~ MiB
+К обработке	До обробки	To process	Por procesar	待处理
+Для этого порога новых файлов нет. Выбери меньший порог или полное сжатие.	Для цього порога нових файлів немає. Зменш поріг або вибери повне стиснення.	No new files at this size. Choose a smaller minimum or full compression.	No hay archivos nuevos de este tamaño. Reduce el mínimo o elige la compresión completa.	没有符合条件的新文件。请选择更小的阈值或完整压缩。
+XPRESS4K. Отложу ~ мелких файлов (~). Позже их можно сжать в полном режиме.	XPRESS4K. Пропущу ~ малих файлів (~). Пізніше їх можна стиснути в повному режимі.	XPRESS4K. Skips ~ small files (~). You can compress them later in full mode.	XPRESS4K. Se omitirán ~ archivos pequeños (~). Podrás comprimirlos más tarde en el modo completo.	XPRESS4K。将跳过 ~ 个小文件（~）。以后可在完整模式下压缩它们。
+Уже сжатые файлы останутся как есть. Для экономии времени выбери «Экспресс», чтобы обработать только крупные файлы.	Уже стиснуті файли залишаться без змін. Щоб заощадити час, вибери «Експрес» для великих файлів.	Already compressed files will stay as they are. Choose Express to save time by working on large files only.	Se conservarán los archivos ya comprimidos. Elige Exprés para ahorrar tiempo procesando solo los grandes.	已压缩文件将保持不变。选择“快速处理”可仅压缩大文件，节省时间。
+Уже обработано ~. Текущий режим будет применён только к оставшимся файлам.	Уже оброблено ~. Поточний режим застосуємо лише до решти файлів.	Already processed ~. The current mode applies only to the remaining files.	Ya se han procesado ~. El modo actual se aplicará solo a los archivos restantes.	已处理 ~。当前模式仅适用于剩余文件。
+Остались небольшие файлы. Уже сжатые файлы останутся без изменений.	Залишилися невеликі файли. Стиснуті файли залишаться без змін.	Only small files remain. Already compressed files will stay as they are.	Solo quedan archivos pequeños. Los ya comprimidos no se modificarán.	仅剩小文件。已压缩文件将保持不变。
+Запустить экспресс	Запустити експрес	Start Express	Iniciar Exprés	开始快速处理
+Экспресс завершён	Експрес завершено	Express complete	Exprés finalizado	快速处理完成
+В полном режиме можно обработать ещё ~ мелких файлов (~).	У повному режимі можна обробити ще ~ малих файлів (~).	Full mode can process ~ more small files (~).	El modo completo permite procesar otros ~ archivos pequeños (~).	完整模式还可处理 ~ 个小文件（~）。
+Экспресс · от ~ МиБ	Експрес · від ~ МіБ	Express · ~ MiB and up	Exprés · desde ~ MiB	快速处理 · 至少 ~ MiB
+Новое в 2.3	Нове у 2.3	New in 2.3	Novedades de 2.3	2.3 版新功能
+Что умеет ARK Lite 2.3	Що вміє ARK Lite 2.3	What ARK Lite 2.3 can do	Qué ofrece ARK Lite 2.3	ARK Lite 2.3 的功能
+После проверки выбери «Экспресс» для крупных файлов или полное сжатие. После остановки лаунчер учтёт готовые файлы и запомнит выбранный порог.	Після перевірки вибери «Експрес» для великих файлів або повне стиснення. Лаунчер запам’ятає поріг і врахує готові файли після зупинки.	After scanning, choose Express for large files or full compression. If stopped, the launcher remembers the minimum size and accounts for completed files.	Tras el análisis, elige Exprés para archivos grandes o compresión completa. Si paras, se recordarán el tamaño mínimo y los archivos ya procesados.	扫描后可选“快速处理”以压缩大文件，或选择完整压缩。停止后，启动器会记住大小阈值和已处理的文件。
+ГБ	ГБ	GB	GB	GB
+МБ	МБ	MB	MB	MB
+Меньше 1 МБ	Менше ніж 1 МБ	Under 1 MB	Menos de 1 MB	小于 1 MB
+Игра по последней проверке	Гра за останньою перевіркою	Game size at last check	Tamaño en la última revisión	上次检查的游戏大小
+Экономия ~ · ~%	Заощаджено ~ · ~%	Saved ~ · ~%	Ahorro de ~ · ~%	节省 ~ · ~%
+Измерить папку	Виміряти папку	Measure folder	Medir carpeta	测量文件夹
+Основная версия игры	Основна версія гри	Current game version	Versión actual del juego	当前正式版
+Экспериментальная загрузка игры и DLC. Подтверди вход по QR-коду в Steam Guard.	Експериментальне завантаження гри й DLC. Підтвердь вхід за QR-кодом у Steam Guard.	Experimental game and DLC download. Scan the QR code in Steam Guard to sign in.	Descarga experimental del juego y sus DLC. Escanea el código QR en Steam Guard para iniciar sesión.	游戏和 DLC 分批下载尚在试验中。请用 Steam 令牌扫描二维码登录。
+Больше файлов	Більше файлів	More files	Más archivos	更多文件
+Крупные файлы	Великі файли	Large files	Archivos grandes	大文件
+Самые крупные	Найбільші	Largest files	Los más grandes	最大文件
+Пропустим небольшие файлы — ~ (~). Позже их можно сжать в полном режиме.	Пропустимо невеликі файли — ~ (~). Згодом їх можна стиснути в повному режимі.	Skip ~ smaller files (~). You can compress them later with Full compression.	Se omitirán ~ archivos pequeños (~). Puedes usar la compresión completa más tarde.	将跳过 ~ 个较小的文件（~）。之后可以用完整压缩处理。
+Таких файлов не осталось. Выбери больше файлов или полное сжатие.	Таких файлів не залишилося. Вибери більше файлів або повне стиснення.	No matching files left. Select more files or use Full compression.	No quedan archivos de este tamaño. Elige más archivos o la compresión completa.	没有符合条件的文件。请选择更多文件或完整压缩。
+Измеряю папку ARK	Вимірюю папку ARK	Measuring the ARK folder	Midiendo la carpeta de ARK	正在测量 ARK 文件夹
+Проверено файлов — ~	Перевірено файлів — ~	Files checked · ~	Archivos revisados · ~	已检查 ~ 个文件
+Вся папка ARK	Уся папка ARK	Entire ARK folder	Carpeta completa de ARK	整个 ARK 文件夹
+Без сжатия · оценка	Без стиснення · оцінка	Estimated uncompressed size	Sin comprimir · estimación	未压缩大小（估算）
+Здесь учтена вся папка, включая моды и сохранения. На главном экране оценка по данным Steam. Файлы не изменялись.	Тут враховано всю папку, зокрема моди та збереження. На головному екрані оцінка за даними Steam. Файли не змінено.	This includes everything in the folder, even mods and saves. The home screen uses Steam’s game size. No files were changed.	Se incluye toda la carpeta, incluso mods y partidas. La pantalla principal usa el tamaño del juego según Steam. No se modificó ningún archivo.	这里统计整个文件夹，包括模组和存档。主页的游戏大小根据 Steam 的数据估算。没有修改任何文件。
+Неполный замер. Пропущено файлов или папок — ~. Файлы не изменялись.	Неповний вимір. Пропущено файлів або папок — ~. Файли не змінено.	Partial result. Files or folders skipped · ~. No files were changed.	Resultado parcial. Archivos o carpetas omitidos · ~. No se modificó ningún archivo.	测量不完整。已跳过 ~ 个文件或文件夹。没有修改任何文件。
+Для сервера вход не нужен. Для игры используй свой клиент Steam.	Для сервера вхід не потрібен. Для гри використовуй клієнт Steam.	Hosting needs no sign-in. Use the Steam client to play.	No necesitas iniciar sesión para alojar el servidor. Para jugar, usa Steam.	开服无需登录。请使用 Steam 客户端进入游戏。
+Для сжатия и запуска локального сервера вход в Steam не нужен.	Для стиснення та запуску локального сервера вхід у Steam не потрібен.	No Steam sign-in needed to compress files or host a local server.	No necesitas iniciar sesión en Steam para comprimir archivos ni alojar un servidor local.	压缩文件和启动本地服务器无需登录 Steam。
+Когда нужен вход?	Коли потрібен вхід?	When do I sign in?	¿Cuándo inicio sesión?	何时需要登录？
+Без входа в ARK Lite	Без входу в ARK Lite	No sign-in in ARK Lite	Sin iniciar sesión en ARK Lite	无需在 ARK Lite 登录
+Сжимай установленную игру, измеряй папку и запускай локальный сервер без входа в Steam.	Стискай установлену гру, вимірюй папку та запускай локальний сервер без входу в Steam.	You can compress an installed game, measure its folder and host a local server without signing in to Steam.	Puedes comprimir el juego instalado, medir su carpeta y alojar un servidor local sin iniciar sesión en Steam.	压缩已安装的游戏、测量文件夹和启动本地服务器均无需登录 Steam。
+Через клиент Steam	Через клієнт Steam	In the Steam client	En el cliente de Steam	在 Steam 客户端登录
+Для установки через Steam и запуска самой игры войди в свой аккаунт в клиенте Steam.	Для встановлення через Steam і запуску самої гри увійди в обліковий запис у клієнті Steam.	Sign in to your usual Steam account in the Steam client to install or play ARK.	Inicia sesión en tu cuenta en el cliente de Steam para instalar ARK o jugar.	通过 Steam 安装或运行 ARK 时，请在 Steam 客户端登录自己的账号。
+Через Steam Guard	Через Steam Guard	With Steam Guard	Con Steam Guard	通过 Steam 令牌
+QR-код нужен для экспериментальной загрузки игры и DLC по частям и для встроенного каталога серверов. Пароль в ARK Lite вводить не нужно.	QR-код потрібен для експериментального завантаження гри та DLC частинами й для вбудованого каталогу серверів. Пароль в ARK Lite вводити не потрібно.	The experimental staged game and DLC download and the built-in server directory use a QR code. ARK Lite never asks for your Steam password.	La descarga experimental por partes del juego y los DLC y el catálogo de servidores usan un código QR. ARK Lite no pide tu contraseña de Steam.	试验性游戏与 DLC 分批下载及内置服务器目录需要扫码。ARK Lite 不会要求输入 Steam 密码。

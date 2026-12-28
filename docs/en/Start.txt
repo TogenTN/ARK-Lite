@@ -1,0 +1,29 @@
+ARK Lite 2.3.1   |   Windows 10/11 x64   |   Local NTFS drive
+
+Extract all files outside your game folder, then open ArkLite.exe.
+Ctrl + L changes the language. F1 opens Help. This test build is unsigned.
+Keep Windows security enabled. The game and DLC are sold separately.
+
+Already have ARK: Survival Evolved?
+1. Close ARK and the local server. Wait for any Steam updates to finish.
+2. Under My game, select Measure folder to check the actual space on disk.
+   This also counts mods and saves. It does not compress or change anything.
+3. Choose Check and compress > Express > More files. Review the file count
+   and press Start Express. To finish a stopped job, use Resume compression.
+4. Measure the same folder again. Close ARK Lite and play through Steam.
+
+Saves and settings are skipped during compression. Keep a separate copy of
+any important world. Keep steamapps\ArkLite-346110\compression-v1.tsv for
+All settings > Decompress. You will need space to expand the files again.
+
+Steam and servers
+No Steam sign-in is needed for compression, folder measurement or starting
+a local server. In Server, select your map, rates and password. Host and play
+also opens the game, which uses your usual Steam client and account.
+Install a fresh copy via Steam. Select The Island and match your server's
+branch, maps and mods. Optional staged game and DLC downloads and the built-in
+server directory use a Steam Guard QR code. Never share your code or password.
+
+The source is included in ArkLite-Source.zip. See BUILD.md to rebuild it.
+SHA256SUMS.txt lists this build's hashes. Share feedback without private logs.
+https://github.com/TogenTN/ARK-Lite

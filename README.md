@@ -1,50 +1,53 @@
 # ARK Lite
 
-**English** · [Русский](README.ru.md)
+**English** · [Русский](README.ru.md)　[![Windows build](https://github.com/TogenTN/ARK-Lite/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/TogenTN/ARK-Lite/actions/workflows/build.yml)
 
-Free up disk space on your **ARK: Survival Evolved** installation and host a local dedicated server for friends. Windows reads the compressed files as you play, so you can close ARK Lite and launch the game through Steam.
+Save disk space in **ARK: Survival Evolved** and host a local dedicated server for friends. After compression you can close ARK Lite and launch the game from Steam.
 
-[**Download 2.3 Beta 1 for Windows x64**][download] · [Release notes][release] · [Checksums](SHA256SUMS.txt) · [Test results](TESTS.md)
+[**Download 2.3 Beta 1 for Windows x64**][download] · [Release notes][release] · [Checksums](SHA256SUMS.txt) · [2.3.1 builds](https://github.com/TogenTN/ARK-Lite/actions/workflows/build.yml?query=branch%3Amain+event%3Apush) · [Source](ArkLite/) · [Build it yourself](BUILD.md)
 
-Windows 10 or 11 x64 · Local NTFS drive · Steam license for Survival Evolved · 87.6 MB (83.6 MiB)
+Windows 10 or 11 x64 · Local NTFS drive · Steam license for Survival Evolved
 
-**English instructions** · Open `Quick Start (English).html` in the extracted folder for an offline guide with screenshots. You can also [read the text guide here](docs/en/Quick-Start.txt) or open `START HERE - English.txt` in the ZIP.
+> **No Steam sign-in is required to compress an installed game, measure its folder or start a local server.** To play or install through Steam, sign in as usual in the Steam client. ARK Lite uses a Steam Guard QR code for the experimental staged download of the game and DLC, and for the optional built-in Steam server directory. ARK Lite never asks for your Steam password. [See the sign-in guide](docs/en/steam.png).
 
-> **Unsigned beta.** Keep Windows security enabled. Compression skips `ShooterGame\Saved`. If it holds your only copy of a local world, consider backing it up before testing. The download contains the launcher and its source code. It does not include the game or DLC. ARK: Survival Ascended is unsupported.
+## How much space can you save?
 
-![ARK Lite in English with Play, My server, Join a friend and the compression controls](docs/en/home.png)
+On one large installation the **ARK folder used 242.0 GB on disk**. We estimate the same files would use 468.4 GB uncompressed. That saved **226.4 GB (48.3%)**. The launcher’s Steam-based figure rounds to 49%. Your result depends on the maps, mods and compression mode.
 
-*The screenshots show demo data. Your disk usage and savings will depend on your installation.*
+We expect similar FPS in a loaded, GPU-limited scene. Map loading can take more or less time depending on your drive and CPU. We have no paired gameplay measurements yet. [See the exact numbers, method and FPS notes](TESTS.md).
+
+![ARK Lite 2.3.1 showing the Steam-based size estimate, savings, folder measurement and Steam sign-in help](docs/en/home.png)
+
+*The screenshots preview 2.3.1. Choose a successful main build in [GitHub Actions](https://github.com/TogenTN/ARK-Lite/actions/workflows/build.yml?query=branch%3Amain+event%3Apush) to try it. The older Beta 1 download has different Express labels. Both versions are unsigned. Keep Windows security enabled.*
 
 ❤️ **Enjoying ARK Lite?** [Leave a comment](https://github.com/TogenTN/ARK-Lite/issues/1) and tell me what helped. Even a quick “thanks” means a lot to me and keeps me motivated to improve the launcher.
 
 ## Compress an existing Steam installation
 
-1. Extract `ARK-Lite-2.3-Windows-x64.zip` outside your ARK folder. Close any older copy of ARK Lite and open `ArkLite.exe`. Press **Ctrl + L** to switch between English, Русский, Українська, Español and 简体中文.
-2. Close ARK and the local server. Let Steam finish any updates. If you want to measure savings, record **Size on disk** in the ARK folder’s Windows properties.
-3. Select **My game → Check and compress → Express → 2 MiB and up**. Review the file count and size, then select **Start Express**. Compressing an existing installation requires no new Steam sign-in.
-4. When it finishes, close the launcher and start ARK in Steam. Check **Size on disk** again. If you tested it, [share your result][results].
+1. Extract the ZIP outside your ARK folder. Open `ArkLite.exe` and press **Ctrl + L** to switch between English, Русский, Українська, Español and 简体中文.
+2. Close ARK and the server. Let Steam finish any updates. Choose **My game → Measure folder** in 2.3.1 or record **Size on disk** in the folder’s Windows properties. Measuring the folder changes no files.
+3. Choose **Check and compress → Express → More files**. In 2.3 Beta 1 this preset is called **2 MiB and up**. Check the file count and select **Start Express**.
+4. Measure the same folder again, then launch ARK in Steam. [Share your result][results] if you like.
 
-**Installing for the first time?** Use **Via Steam** to select the branch and maps you own. The alternative QR sign-in and staged download are experimental. A complete fresh installation through that path still needs testing.
+Saves, settings and executables are excluded from compression. Keep a separate backup if `ShooterGame\Saved` holds your only copy of a world. To undo compression, keep `steamapps\ArkLite-346110\compression-v1.tsv` and make room for the expanded files. Choose **All settings → Decompress**. Steam updates can replace compressed files.
 
-## Which files should I compress?
+**Installing for the first time?** Choose **Via Steam** and select the branch and maps you own. The experimental QR installation still needs a full end-to-end test. The download includes no game files or DLC. ARK: Survival Ascended is unsupported.
 
-| Mode | What it does |
-| --- | --- |
-| **Express · 2 MiB and up** | Starts with larger assets and leaves small files alone. A good first pass. |
-| **Express · 8 or 32 MiB and up** | Processes fewer files. You may save less space. |
-| **Full compression** | Processes the remaining eligible files, including smaller assets. Already compressed files are skipped. |
-
-Express uses XPRESS4K. The threshold applies to each file’s original size. Saves, settings and executables are excluded. For reference, 1 GiB is about 1.074 GB.
+[2.3.1 quick start](docs/en/Start.txt) · [Beta 1 text guide](docs/en/Quick-Start.txt) · [Русская инструкция](docs/ru/Start.txt)
 
 <details>
-<summary><strong>Preview Express, resume a job or undo compression</strong></summary>
+<summary><strong>Which compression mode should I use?</strong></summary>
 
-![Express showing size thresholds, file count and deferred files](docs/en/express.png)
+| 2.3.1 preset | Files processed |
+| --- | --- |
+| **Express → More files** | Files at least 2 MiB in size. A good first pass. |
+| **Express → Large files** | At least 8 MiB. Fewer files to process. |
+| **Express → Largest files** | At least 32 MiB. Leaves more files for later. |
+| **Full compression** | All remaining eligible files, including smaller ones. |
 
-**Pause** keeps a job open. After **Stop compression**, choose **Resume compression** to check what remains on disk. You can switch to a lower threshold or run a full pass later.
+![The Express dialog showing three presets and their file count](docs/en/express.png)
 
-Keep `steamapps\ArkLite-346110\compression-v1.tsv` if you want to undo compression. Make room for the expanded files before choosing **All settings → Decompress**. Steam updates may replace compressed files.
+Express uses XPRESS4K. Hover over a preset for its precise threshold. **Pause** keeps a job open. After **Stop compression**, choose **Resume compression** to check the files on disk. Already compressed files are skipped.
 
 </details>
 
@@ -63,16 +66,22 @@ The two-client test ran on one PC. A real connection between two PCs through Rad
 
 </details>
 
-<details>
-<summary><strong>Verify the download and find the source code</strong></summary>
+## Inspect the code and build
 
-From the download folder, run this in PowerShell and compare the result with [SHA256SUMS.txt](SHA256SUMS.txt).
+Browse the [C# launcher](ArkLite/), [tests](Tests/), [third-party notices](ArkLite/Notices.txt) and [GitHub Actions workflow](.github/workflows/build.yml). A push to `main` runs tests and builds a self-contained `ArkLite.exe` on a GitHub-hosted Windows runner. [Follow the steps to build locally](BUILD.md).
+
+For a recent build, open a successful [main run](https://github.com/TogenTN/ARK-Lite/actions/workflows/build.yml?query=branch%3Amain+event%3Apush), sign in to GitHub and download the **ARK-Lite-Windows-x64** artifact. Compare the executable’s SHA-256 with the run summary. The artifact also contains the source and two quick-start guides.
+
+<details>
+<summary><strong>Verify the original 2.3 Beta 1 ZIP</strong></summary>
+
+From your download folder, run this in PowerShell and compare the result with [SHA256SUMS.txt](SHA256SUMS.txt).
 
 ```powershell
 Get-FileHash -LiteralPath '.\ARK-Lite-2.3-Windows-x64.zip' -Algorithm SHA256
 ```
 
-The Windows ZIP contains `ArkLite-Source.zip` with the .NET 10 project, build instructions, tests, SteamKit2 source and third-party notices in `ArkLite/Notices.txt`. GitHub’s automatic **Source code** archives for this release contain the project page and screenshots. The buildable launcher is inside the **Windows ZIP**.
+The original release predates the source import. Its matching code is inside `ArkLite-Source.zip` in the Windows download. The automatic source downloads for that older tag contain only the documentation and screenshots.
 
 </details>
 

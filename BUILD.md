@@ -1,0 +1,42 @@
+# Build ARK Lite for Windows
+
+[Launcher source](ArkLite/) · [Tests](Tests/) · [Workflow](.github/workflows/build.yml) · [Build script](scripts/build.ps1) · [Component notices](ArkLite/Notices.txt)
+
+## Build locally
+
+Use Windows 10 or 11 x64, a local NTFS folder, PowerShell 7.2 or newer and the x64 [.NET SDK](https://dotnet.microsoft.com/download/dotnet/10.0) version in [global.json](global.json). Extract the source into its own folder. Close any running game or local ARK server for the compression fixture. The tests need no game installation or Steam account.
+
+From the source root, run
+
+```powershell
+pwsh -NoProfile -File .\scripts\build.ps1
+```
+
+The script restores NuGet packages in locked mode and runs the compression, interaction and localization suites against temporary files and preview data. It then publishes a self-contained, single-file x64 Windows application, runs `ArkLite.exe --self-check` and packages the result in `artifacts/Windows-x64/`. Intermediate output and test screenshots stay under `artifacts/work/`. A fresh run creates a separate work directory.
+
+The workflow uses the same script. It has read-only repository access, checks out the triggering revision, pins the actions to commits and does not publish releases. Open a successful [main build](https://github.com/TogenTN/ARK-Lite/actions/workflows/build.yml?query=branch%3Amain+event%3Apush) and check that the commit matches the revision you want. Sign in to GitHub to download the **ARK-Lite-Windows-x64** artifact. The retention period is 30 days. Use a build from the project’s main branch, since a pull request can contain changes that have not been reviewed.
+
+## Check your download
+
+In the extracted artifact folder, compare the following result with the **ArkLite.exe** hash in the workflow summary and `SHA256SUMS.txt`.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\ArkLite.exe
+```
+
+The checksum applies to that executable. The GitHub download archive has a separate digest. Changing the SDK, source revision, build path or packaging may change a local hash. This project does not claim bit-for-bit reproducibility or ship an Authenticode signature.
+
+## Inspect the code
+
+- [File selection](ArkLite/PathRules.cs), [compression and restore](ArkLite/Maintenance.cs), [Windows file operations](ArkLite/Storage.cs).
+- [Read-only space report and Steam explanations](ArkLite/SpaceReport.cs), [home screen](ArkLite/Simple.cs).
+- [Optional QR session](ArkLite/SteamSession.cs), [staged install](ArkLite/Operations.cs), [server directory](ArkLite/FriendsPanel.cs), [local server](ArkLite/HostOperations.cs).
+- [Locked dependencies](ArkLite/packages.lock.json), [test dependencies](Tests/packages.lock.json) and [NuGet sources](NuGet.Config).
+
+The application uses the unmodified SteamKit2 NuGet package. [SteamKit source](third-party/SteamKit-source.zip) is a separate archive of the [upstream revision](https://github.com/SteamRE/SteamKit/tree/49387aec55c24104946af7a7b160148358e538b4) for redistribution. To relink with a modified compatible version, build SteamKit2 separately, replace its package reference in `ArkLite/ArkLite.csproj` with a reference to that project or your local package, and review the NuGet lock file changes after `dotnet restore Tests/Tests.csproj --force-evaluate`. Then rerun the build script. See [Notices.txt](ArkLite/Notices.txt) for the third-party terms.
+
+## Сборка на русском
+
+На Windows x64 установи PowerShell 7 и версию .NET SDK из `global.json`. Распакуй исходники в отдельную папку на NTFS. Из неё запусти `pwsh -NoProfile -File .\scripts\build.ps1`. Игра и аккаунт Steam для сборки не нужны. Тесты работают на временных файлах, игру и локальный сервер на время проверки лучше закрыть.
+
+Готовая программа, исходники, инструкции и контрольные суммы появятся в `artifacts/Windows-x64/`. В GitHub Actions выбери успешный запуск для ветки `main`. Внизу страницы скачай архив из **Artifacts** и сверь SHA-256 файла `ArkLite.exe` с результатом сборки. Для скачивания артефакта нужен вход в GitHub. Сборки из запросов на слияние могут содержать непроверенные изменения.

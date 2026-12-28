@@ -1,0 +1,137 @@
+namespace ArkLite;
+internal sealed partial class Launcher
+{
+    internal const int ExampleCount=72;
+    // The preview reproduces the anonymized example in TESTS.md. Production always scans the selected folder.
+    static SpaceReport ExampleSpace => new(130040, 468374859776, 241997144064, 0);
+    ulong[] previewMods=[];
+    bool previewServer;
+    void ResetExample2()
+    {
+        contacts.Dispose();contacts=new(ContactBook.Empty,_=>{});demoPeople=null;seeFavorites=false;
+        paintFriends=paintFriendDialog=friendCountdown=null;
+        friendNetworkError=friendStorageError=contactSavedError=false;paintedRevision=-1;
+        interruptedFloor=0;demoNoVpn=false;scriptHint=null;addressDraft="";folded=false;summaryNotice=null;operation=Operation.Other;packTarget=null;page=Deck.Game;settings=new();Ui.Accent=0;customRoot=null;
+        hostPlan=null;configuredRoot=null;worlds.Clear();friends.Clear();directory.Clear();pinged.Clear();friend=null;
+        pickedWorld=null;previewServer=false;modList=[];descriptions.Clear();useFriendMods=false;modsRead=false;
+        machine=null;load=null;history.Clear();other.Clear();
+    }
+    void Example2(int screen)
+    {
+        var dummy=new Library(@"D:\SteamLibrary");library=dummy;client=@"C:\Steam";libraries.Clear();libraries.Add(dummy);
+        installed=new Installed(dummy,"preaquatica",19239750,4,Catalog.Packs[0].LegacySize,new(){{346111,1}},"358.25");
+        home=true;selection.Clear();selection.Add(Catalog.Base);branch=Branch.PreAquatica;staged=false;
+        mode=PackMode.Smart;quiet=false;scan=null;measured=null;latest=null;waitingSteam=false;
+        classic=screen is 15 or 24 or 28;
+        previewServer=screen==28;
+        machine=new(L.S("Процессор · 8 потоков"),8,32L<<30,new(L.S("Видеокарта · 8 ГиБ"),8L<<30));
+        var rng=new Random(47);
+        for(int n=0;n<42;n++){
+            load=new(36+rng.Next(-12,13),69+rng.Next(-11,12),13390000000+rng.Next(0,994000000),32L<<30,4242000000L,screen==15?0:4910000000L,screen==15?null:17,screen==15?0:1);
+            history.Enqueue(load);
+        }
+        var p=Together.Create("ark.example.org") with{Name=L.S("Остров друзей"),GamePort=7779,QueryPort=27016,Build=19239750,Mods=[731604991,1404697612]};
+        hostPlan=new(p,"TheIsland_NEW_01",8,27020,true,new(3,3,2,22,14,.5m),[]);
+        worlds.Add(hostPlan);configuredRoot=dummy.Game;
+        friend=p;friends.Add(p);friends.Add(p with {Name=L.S("На севере"),Address="north.example.org",Map="Fjordur",Mods=[]});
+        pinged[p.AddressKey]=new(p.Name,"TheIsland",3,8,27,"358.25",[L.S("Игорь"),L.S("Саша"),L.S("Аня")],false);
+        previewMods=p.Mods;
+        modList=[new(731604991,"Structures Plus (S+)",true,128000000,60998180,1,true),new(1404697612,L.S("Серверный мод"),true,310000000,130000000,1,true)];
+        foreach(var m in modList)descriptions[m.Id]=new(m.Id,m.Title,Catalog.App,1,m.CacheBytes,[],false,true);
+        other=[new(dummy,999,L.S("Пример игры"),"Example",1,87000000000)];
+        if(screen==19){friend=null;friends.Clear();}
+        if(screen==29){Ui.Accent=1;settings=settings with{Accent=1,Audio=true};}
+        if(screen==30){Ui.Accent=2;settings=settings with{Accent=2};}
+        page=screen switch{14 or 18 or 19 or 20 or 31=>Deck.Friends,15 or 17 or 24 or 27 or 28 or 32=>Deck.Host,16 or 29 or 30=>Deck.Game,_=>Deck.Tools};
+        if(screen>=34){
+            page=screen switch{35 or 38 or 40 or 41 or 43=>Deck.Host,36 or 39=>Deck.Friends,_=>Deck.Game};
+            if(screen>=44)page=screen>=70?Deck.Game:Deck.Host;
+            if(screen==50){page=Deck.Friends;demoNoVpn=true;friends.Clear();friend=null;}
+            if(screen==51){page=Deck.Game;packTarget=Target(installed!);}
+            if(screen==37){home=false;installed=null;mode=PackMode.Max;}
+            if(screen==40)previewServer=true;
+            if(screen is 34 or 70 or 71){
+                installed=installed! with {
+                    Raw=465405461158,
+                    Depots=Catalog.Packs.Where(p=>p.Supports(Branch.PreAquatica)).ToDictionary(p=>p.Depot,p=>1UL)
+                };
+                measured=new(dummy.Root,installed.Mark,installed.Raw-ExampleSpace.Saved,0);
+            }
+            if(screen==39){demoNoVpn=true;friends.Clear();friend=null;}
+            if(screen==41)scriptHint="ARK_TheIsland.bat";
+        }
+        if(screen is >=52 and <=64){
+            page=Deck.Friends;
+            if(screen!=56){
+                contacts.Configure("Nova",true,false);
+                var line=new PreviewLine();
+                if(screen==59)demoNoVpn=true;else contacts.Attach(line);
+                if(screen is not (59 or 60 or 62))
+                    demoPeople=[new("192.0.2.18","Raptor",Mood.Playing,0,null),
+                        new("192.0.2.19","Sky",Mood.Hosting,0,new("TheIsland",7779,27016)),
+                        new("192.0.2.20","Mira",Mood.Here,0,null),
+                        new("192.0.2.21","Alex",Mood.Away,1798137000,null)];
+                if(screen==63){contacts.Dispose();contacts=new(new("Nova",false,false,[new("192.0.2.18","Raptor",new byte[32],1798137000)]),_=>{});}
+                if(screen==57){
+                    contacts.Issue();
+                    var temporary=FriendCode.Parse(contacts.Code!);
+                    line.Offer=FriendPackets.Seal(System.Net.IPAddress.Parse("192.0.2.43"),line.Link.Address,
+                        FriendAction.Offer,new(Guid.NewGuid(),"Tara",RandomNumberGenerator.GetBytes(32)),temporary.Token);
+                    contacts.Tick();
+                }
+                if(screen==60)contacts.Request(FriendCode.Create(System.Net.IPAddress.Parse("192.0.2.43")).Encode());
+            }
+        }
+        if(screen is >=65 and <=69){
+            page=Deck.Game;mode=PackMode.Fast;
+            var example=new List<Candidate>();
+            void Group(int count,long bytes,PackMode? prior=null){
+                for(int i=0;i<count;i++)example.Add(new($@"ShooterGame\Content\Assets\Preview{example.Count}.uasset",bytes,prior.HasValue?bytes/2:bytes,prior,null));
+            }
+            Group(1000,128L<<10);Group(720,1L<<20);Group(440,5L<<20);
+            if(screen!=69){Group(152,16L<<20);Group(72,64L<<20);}
+            if(screen==68){Group(15,96L<<20,PackMode.Fast);interruptedFloor=8;packTarget=Target(installed!);}
+            scan=new(installed!,example,0);
+        }
+        Draw();
+        switch(screen){
+            case 70:MeasureFolder(installed!);break;
+            case 71:SteamSignInHelp();break;
+            case 65:case 68:ConfirmMaintenance(false);break;
+            case 66:ShowPackOptions(scan!,2);break;
+            case 67:case 69:ShowPackOptions(scan!,32);break;
+            case 53:case 57:case 59:case 60:case 62:case 63:OpenContacts();break;
+            case 64:HelpTwo();break;
+            case 54:MyFriendCode();break;
+            case 55:AddContact();break;
+            case 56:case 61:SocialSettings();break;
+            case 58:ContactDetails("192.0.2.19");break;
+            case 16:Maps();break;
+            case 17:ServerProfiles();break;
+            case 18:ManualInvite(p,true);break;
+            case 20:Browse(0,false);break;
+            case 21:Graphics();break;
+            case 22:ModRows(0);break;
+            case 23:Backups();break;
+            case 24:HostEdit(hostPlan);break;
+            case 25:GameRows(0);break;
+            case 26:MetricsWindow();break;
+            case 27:RateEditor(hostPlan);break;
+            case 29:Options();break;
+            case 31:AskJoin(p.Address,p.GamePort,p.QueryPort,p.Name);break;
+            case 32:SecurityDialog();break;
+            case 33:Languages();break;
+            case 38:QuickInvite(hostPlan);break;
+            case >=44 and <=49:RateEditor(hostPlan with{SinglePlayer=screen==44},screen-43);break;
+            case 39:VpnHelp();break;
+            case 41:QuickStart();break;
+            case 42:
+            case 43:
+                operation=Operation.Compress;
+                ProgressView();
+                ShowMeter(new(L.S("Сжимаю файлы · ")+"LZX","12 084 / 27 849  ·  Island_Coast.uasset",54000000000,105000000000,26000000000,12084,
+                    Speed:45380000,SecondsLeft:1124,Prior:41000000000));
+                if(screen==43)FoldJob();break;
+        }
+    }
+}

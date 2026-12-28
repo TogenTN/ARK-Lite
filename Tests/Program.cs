@@ -1,0 +1,92 @@
+using ArkLite;
+using System.IO;
+using System.Security.Cryptography;
+using SteamKit2;
+
+internal static partial class Program {
+    [STAThread]
+    static int Main(string[] args) {
+        try {
+            var root = Path.GetFullPath("trial");
+            Directory.CreateDirectory(root);
+            if(args.FirstOrDefault()=="suite23"){PlanChecks23(root).GetAwaiter().GetResult();return 0;}
+            if(args.FirstOrDefault()=="speed23"){Speed23(root,args).GetAwaiter().GetResult();return 0;}
+            if(args.FirstOrDefault()=="modmeta"){
+                var info=SteamSession.DescribeModsAsync([731604991UL],CancellationToken.None).GetAwaiter().GetResult();
+                Assert(info.TryGetValue(731604991UL,out var mod)&&mod.Found&&mod.App==346110&&mod.Title.Length>0,"public workshop");
+                Console.WriteLine("PASS Workshop meta app "+mod!.App+" mod "+mod.Id+" title "+mod.Title+" bytes "+mod.Size);
+                return 0;
+            }
+            if(args.FirstOrDefault()=="suite22"){Friends22(root);return 0;}
+            if(args.FirstOrDefault()=="suite21"){Check21(root).GetAwaiter().GetResult();return 0;}
+            if(args.FirstOrDefault()=="read21"){RealRead21(args[1]);return 0;}
+            if(args.FirstOrDefault()=="loop"){NetworkSample().GetAwaiter().GetResult();return 0;}
+            if(args.FirstOrDefault()=="tools"){ToolsSuite(root);return 0;}
+            if(args.FirstOrDefault()=="suite2"){Suite2(root);return 0;}
+            if(args.FirstOrDefault()=="readonly2"){ReadOnlyData(args[1]);return 0;}
+            if(args.FirstOrDefault()=="improvements"){Improvements(root).GetAwaiter().GetResult();return 0;}
+            if(args.FirstOrDefault()=="index"){CheckIndex(root);return 0;}
+            if(args.FirstOrDefault()=="benchmark"){Benchmark(root,int.Parse(args.ElementAtOrDefault(1)??"3"));return 0;}
+            if(args.FirstOrDefault()=="server"){ProbeServer().GetAwaiter().GetResult();return 0;}
+            if(args.FirstOrDefault()=="lang"){LanguageTests(args.Skip(1).ToArray());return 0;}
+            if(args.FirstOrDefault()=="ui"){ExerciseScreen();return 0;}
+            if(args.FirstOrDefault()=="handshake"){CheckHandshake().GetAwaiter().GetResult();return 0;}
+            if(args.FirstOrDefault()=="preview"){Preview();return 0;}
+            if(args.FirstOrDefault()=="scenario"){Scenario(root,args.ElementAtOrDefault(1)).GetAwaiter().GetResult();return 0;}
+            if(args.FirstOrDefault()=="analyze") {
+                var app=SteamFiles.Libraries(SteamFiles.Root()).Select(Installed.Read).First(i=>i?.Complete==true)!;
+                using var job=new Job(_=>{});
+                var scan=Maintenance.Analyze(app,job);
+                Console.WriteLine($"Analyze: {scan.Files.Count} files, eligible {scan.ToPack}, used {scan.Used}, saved {scan.Saved}, skipped {scan.Inaccessible}, owned {scan.Owned}");
+                return 0;
+            }
+            if(args.FirstOrDefault()=="inventory"){Inspect(args[1]);return 0;}
+            if(args.FirstOrDefault()=="public") { CheckPublic().GetAwaiter().GetResult(); return 0; }
+            if(args.FirstOrDefault()=="detect") {
+                var client=SteamFiles.Root();Console.WriteLine(client??"No Steam");
+                foreach(var lib in SteamFiles.Libraries(client)) {
+                    var installed=Installed.Read(lib);Console.WriteLine($"{lib.Signature} {installed?.BranchId} {installed?.Version} {installed?.Complete} {lib.IsTransferring} {installed?.Depots.Count}");
+                }
+                Console.WriteLine(string.Join(",",Enum.GetNames<EDepotFileFlag>()));
+                foreach(var p in typeof(SteamKit2.Authentication.QrAuthSession).GetProperties()) Console.WriteLine(p.Name+":"+p.PropertyType.Name);
+                foreach(var p in typeof(SteamKit2.CDN.Client).GetMethods().Where(x=>x.Name.StartsWith("Download")))Console.WriteLine(p);
+                return 0;
+            }
+            if(args.Length>0 && args[0]=="sample") {Sample(args[1],root,int.Parse(args[2]));return 0;}
+            if(args.Length>0 && args[0]=="manifest")
+            {
+                using var data=File.OpenRead(args[1]);
+                var m=DepotManifest.Deserialize(data);
+                Console.WriteLine($"{m.DepotID} / {m.ManifestGID} Files={m.Files?.Count} U={m.TotalUncompressedSize} D={m.TotalCompressedSize} encrypted={m.FilenamesEncrypted}");
+                if(!m.FilenamesEncrypted) {
+                    foreach(var g in m.Files!.GroupBy(f=>Path.GetExtension(f.FileName).ToLowerInvariant()).OrderByDescending(g=>g.Sum(f=>(long)f.TotalSize)).Take(15))
+                        Console.WriteLine($"{g.Key} : {g.Count()}   {g.Sum(f=>(long)f.TotalSize):N0}   {g.Max(f=>f.TotalSize):N0}");
+                    foreach(var g in m.Files!.GroupBy(f=>string.Join("/",f.FileName.Split('\\','/').Take(2))).OrderByDescending(g=>g.Sum(f=>(long)f.TotalSize)).Take(12))
+                        Console.WriteLine($"{g.Key} : {g.Count()}   {g.Sum(f=>(long)f.TotalSize):N0}");
+                    Console.WriteLine("Dirs="+m.Files!.Count(f=>f.Flags.HasFlag(EDepotFileFlag.Directory))+" null names="+m.Files!.Count(f=>string.IsNullOrEmpty(f.FileName)));
+                }
+                return 0;
+            }
+            foreach(var kind in new[]{PackMode.Fast, PackMode.Balanced,PackMode.Dense,PackMode.Max}) {
+                string f=Path.Combine(root,"storage-"+Guid.NewGuid().ToString("N")+".dat");
+                var contents=new byte[1<<20];new Random(12).NextBytes(contents.AsSpan(0,50000));
+                File.WriteAllBytes(f,contents);
+                using(var stream=File.Open(f,FileMode.Open,FileAccess.Read,FileShare.Read)) {
+                    Storage.EnsureLocation(stream.SafeFileHandle,f);
+                    Console.WriteLine($"{Storage.Identify(stream.SafeFileHandle)} mode={Storage.Mode(f)} attr={File.GetAttributes(f)} alloc={Storage.Allocated(f)}");
+                    Console.WriteLine("pack "+Storage.Pack(stream.SafeFileHandle,kind));
+                    Console.WriteLine($"{Storage.Identify(stream.SafeFileHandle)} mode={Storage.Mode(f)} attr={File.GetAttributes(f)} alloc={Storage.Allocated(f)}");
+                }
+                if(Storage.Mode(f)!=kind || !File.ReadAllBytes(f).SequenceEqual(contents)) throw new Exception("read mismatch");
+                using(var stream=File.Open(f,FileMode.Open,FileAccess.Read,FileShare.Read)) {
+                    Console.WriteLine("Prior to restore: "+Storage.Mode(f));
+                    Storage.Restore(stream.SafeFileHandle);
+                    Console.WriteLine($"{Storage.Identify(stream.SafeFileHandle)} mode={Storage.Mode(f)} attr={File.GetAttributes(f)} alloc={Storage.Allocated(f)}");
+                }
+                if(Storage.Mode(f)!=null || !File.ReadAllBytes(f).SequenceEqual(contents)) throw new Exception("restore mismatch");
+                File.Delete(f);
+            }
+            return 0;
+        } catch(Exception e) {Console.WriteLine(e);return 1;}
+    }
+}

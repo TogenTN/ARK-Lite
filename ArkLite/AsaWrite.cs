@@ -16,12 +16,22 @@ internal sealed record AsaWrite(string PathName,AsaPackage Package,FileIdentity?
     internal bool Accept(string path,string relative,long size)=>Small(relative,size)&&
         string.Equals(PathName,path,StringComparison.OrdinalIgnoreCase)&&Package.Length==size&&
         string.Equals(Package.Name,Path.GetFileName(relative),StringComparison.OrdinalIgnoreCase);
-    internal void Validate(FileStream file,FileIdentity id,bool restore,CancellationToken ct)
+    internal byte[] BeforeChange(FileStream file,FileIdentity id,bool restore,CancellationToken ct,byte[]? transferred)
     {
-        if(Stamp.HasValue&&Stamp!=id)throw new IOException(L.S("Файл изменился. Повтори анализ."));
         // The staged stream already passed a full hash before it entered the compression queue.
-        if(!restore&&Stamp.HasValue&&(Package.Hash.Length!=20||!Hashing.Hash(file,HashAlgorithmName.SHA1,ct).AsSpan().SequenceEqual(Package.Hash)))
+        if(!Stamp.HasValue){
+            if(restore||transferred is not {Length:20}||!transferred.AsSpan().SequenceEqual(Package.Hash))
+                throw new IOException(L.S("Файл изменился. Повтори анализ."));
+            return transferred;
+        }
+        if(Stamp!=id||transferred!=null)throw new IOException(L.S("Файл изменился. Повтори анализ."));
+        // For installed files read once before the transform, computing both the
+        // Steam digest and an independent digest for the post-compression check.
+        using var steam=restore?null:IncrementalHash.CreateHash(HashAlgorithmName.SHA1);
+        var digest=Hashing.Hash(file,HashAlgorithmName.SHA256,ct,steam);
+        if(steam!=null&&(Package.Hash.Length!=20||!steam.GetHashAndReset().AsSpan().SequenceEqual(Package.Hash)))
             throw new InvalidDataException(L.S("Контрольная сумма не совпала. Выполни проверку файлов ARK в Steam."));
         Check?.Invoke();
+        return digest;
     }
 }

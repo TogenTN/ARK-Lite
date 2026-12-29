@@ -24,6 +24,11 @@ internal static partial class Program
         for(int i=1;i<=7;i++)reading=r.Observe(phase with {Done=60},8010+4000*i);
         Assert(reading.SecondsLeft==null&&reading.SpeedLabel=="—","no false countdown on stalled transfer");
         Assert(r.Observe(next with {Unit=ProgressUnit.Scan},42010).Speed==null,"skip metadata speed");
+        var scan=new Meter("inventory","",0,0,Files:100,Unit:ProgressUnit.Scan);
+        r.Observe(scan,44000);
+        var scanned=r.Observe(scan with{Files=2100,Done=400L<<30},46000);
+        Assert(scanned.Speed==1000&&scanned.Elapsed==46&&scanned.SecondsLeft==null,"scan measures files without invented ETA");
+        Assert(r.Observe(scan,50000).Speed==null,"reset metadata counts on a new pass");
         Assert((next with{SecondsLeft=3900}).Remaining=="≈ 1 ч 5 мин","hours and minutes");
         using(var running=new Job(_=>{})){
             running.Pause(true);running.Pause(true);

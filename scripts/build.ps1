@@ -51,9 +51,23 @@ try {
             Invoke-Checked $test @('suite25')
             Invoke-Checked $test @('suite26')
             Invoke-Checked $test @('asa26')
+            Invoke-Checked $test @('room26')
+            Invoke-Checked $test @('login26')
+            Invoke-Checked $test @('asa27')
+            Invoke-Checked $test @('patch27')
+            Invoke-Checked $test @('crash27')
+            Invoke-Checked $test @('safety27')
+            Invoke-Checked $test @('partial27')
+            Invoke-Checked $test @('auto27')
+            Invoke-Checked $test @('auto-cycle27')
+            Invoke-Checked $test @('auto-flow27')
+            Invoke-Checked $test @('fast27')
+            Invoke-Checked $test @('studio28')
+            Invoke-Checked $test @('save28')
+            Invoke-Checked $test @('host27')
             Invoke-Checked $test @('scenario')
         } finally { Pop-Location }
-        foreach ($suite in @('ui','lang')) { Invoke-Checked $test @($suite) }
+        foreach ($suite in @('ui','help28','lang')) { Invoke-Checked $test @($suite) }
         if ((Get-Item -LiteralPath 'locale-issues.txt').Length -gt 0) {
             Get-Content 'locale-issues.txt' -TotalCount 15
             throw 'Review the layout warnings.'
@@ -76,7 +90,7 @@ try {
         'scripts/Verify-Release.ps1','signing/ArkLite.xml','signing/README.md','SIGNING.md',
         'docs/verification/ark-lite-2.6.sigstore.json',
         '.github/workflows/build.yml','third-party/SteamKit-source.zip',
-        'docs/en/Start.txt','docs/ru/Start.txt','ArkLite/app.manifest',
+        'docs/en/Start.txt','docs/ru/Start.txt','docs/Ascended.md','docs/Performance.md','ArkLite/app.manifest',
         'ArkLite/Theme.xaml','ArkLite/Languages.tsv','ArkLite/Notices.txt',
         'ArkLite/ArkLite.csproj','Tests/Tests.csproj','Tests/packages.lock.json','ArkLite/packages.lock.json',
         'ArkLite/Assets/ARKLite.ico','ArkLite/Assets/Island.png','ArkLite/Assets/Dawn.png','ArkLite/Assets/Biomes.png')

@@ -90,7 +90,7 @@ internal sealed partial class Launcher
             if(process==null){Info(L.S("Открой ARK"),L.S("Открой главное меню ARK и вернись сюда."),()=>BenchmarkSetup(game,after,map,withFps),L.S("Назад"));return;}
             int pid=process.Id;
             WorkTask(j=>{
-                var disk=SpaceReport.Read(game.Lib.Game,j);
+                var disk=SpaceReport.Read(game.Lib.Game,j,quiet);
                 if(disk.Skipped>0)throw new IOException(L.S("Часть файлов недоступна. Проверь папку игры перед замером."));
                 return Task.FromResult<Action>(()=>ArmBenchmark(game,map,after,withFps,disk,pid));
             });

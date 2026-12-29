@@ -1,10 +1,24 @@
 # ARK Lite · Code signing policy
 
-[GitHub attestation for both files](https://github.com/TogenTN/ARK-Lite/attestations/88040149) · [Signed proof](docs/verification/ark-lite-2.6.sigstore.json) · [Проверка файлов](#проверка-файлов)
+[Verify 2.8 Beta 3](#verify-28-beta-3) · [Release files](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.8.0-beta.3) · [Privacy policy](#privacy-policy)
 
 **Windows status** · The current `ArkLite.exe` has no Windows Authenticode publisher signature. Keep Windows security enabled. If the origin or contents of your download are uncertain, stop before running it.
 
 **Для Windows** · У текущего `ArkLite.exe` нет подписи издателя Authenticode. Оставь защиту Windows включённой. Если источник или содержимое архива вызывает сомнения, не запускай приложение.
+
+## Verify 2.8 Beta 3
+
+Use the Windows ZIP and `SHA256SUMS.txt` from the [2.8 Beta 3 release](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.8.0-beta.3). Compare the ZIP’s SHA-256 with the entry for that filename. See [build provenance](#build-provenance-for-newer-builds) to check GitHub's attestation against the release commit. The source archives GitHub adds automatically do not contain the Windows executable.
+
+```powershell
+Get-FileHash .\ARK-Lite-2.8-Windows-x64.zip -Algorithm SHA256
+```
+
+**Для 2.8 Beta 3** скачай ZIP и `SHA256SUMS.txt` из одного релиза. Сверь результат команды со строкой архива. Подтверждение сборки GitHub позволяет проверить происхождение файлов. Предупреждение Windows о неизвестном издателе может сохраниться.
+
+## Earlier release only · 2.6 Beta 1
+
+The script `Verify-Release.ps1` and the following fixed hashes are specific to 2.6 Beta 1. [Historical attestation](https://github.com/TogenTN/ARK-Lite/attestations/88040149) · [Signed statement](docs/verification/ark-lite-2.6.sigstore.json)
 
 [Successful verification](https://github.com/TogenTN/ARK-Lite/actions/runs/52380584123/job/162019770439) · [Privacy policy](#privacy-policy) · [Removal](#removal) · [Release](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.6.0-beta.1) · [Original build](https://github.com/TogenTN/ARK-Lite/actions/runs/52366868418) · [Source commit](https://github.com/TogenTN/ARK-Lite/commit/0bf37c154b9c6f899477c252aa3b9fa36eba1dd0)
 
@@ -68,13 +82,24 @@ A signed candidate must pass the [Windows verification checks](signing/README.md
 
 - **Local files.** ARK Lite stores preferences and optional friend records under `%LOCALAPPDATA%\ArkLite`. Compression, folder measurements and local backups work on the PC. Keep your backup locations, game saves, server passwords and private invitations out of public issues.
 - **Updates.** By default the launcher requests the releases list from GitHub on startup. GitHub receives the connecting IP address and the launcher version in the user agent. Turn this off under **Settings → ARK Lite updates → Check at startup**. Manual checks and downloads still contact GitHub. [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
-- **Steam.** Local compression and local hosting require no Steam sign-in inside the launcher. Optional downloads, Steam metadata, Workshop and server lookup use Steam services. A requested Steam Guard QR session identifies the device with the computer name. It requests a nonpersistent session. Verify the device before approving it. [Valve privacy policy](https://store.steampowered.com/privacy_agreement/)
+- **Steam.** Local compression and local hosting require no Steam sign-in inside the launcher. Optional downloads, Steam metadata, Workshop and server lookup use Steam services. A requested Steam Guard QR session identifies the device with the computer name. Verify the device before approving it. Manual sign-ins request a nonpersistent session. [Valve privacy policy](https://store.steampowered.com/privacy_agreement/)
+- **2.8 features.** Opening News requests the selected app's announcements from Steam, exposing the IP address, app ID and ARK Lite user agent to Steam. News is cached in memory. The **Copy link** button copies a Steam URL to the clipboard only when clicked. The local activity history records event times, game builds and space measurements. A local fingerprint tracks changes to each installation. Enabling Ascended auto-compression stores a fingerprint of the selected installation, account and maps. None of these files contain login tokens. Friends online notifications use the existing opted-in connection.
+- **2.8 Beta 3.** ASA auto-update is off by default. When enabled, an anonymous Steam version check runs at startup and periodically while the launcher is open. Only the automatic installation option requests explicit permission for a persistent Steam Guard session. The account name, Steam ID and refresh token are encrypted locally with Windows DPAPI for the current profile. Anyone able to run programs in that profile may be able to use the session. Do not share or back up `%LOCALAPPDATA%\ArkLite\ascended-auto-v1.dat`. Use **Turn off and forget sign-in** to remove ARK Lite’s saved session, then restore the previous Steam setting if desired. To revoke access at Steam, use Steam Guard’s authorized devices.
+- **Save on stop.** Opting in during an Ascended launch enables RCON. The launcher connects to the local server through loopback. The RCON listener may be reachable on other interfaces, so restrict access and never forward its port publicly. The INI and its backups may contain plaintext passwords. Protect them. ARK Lite stores non-secret launch details in `steamapps/ArkLite-2430930/save-session-v1.json` and does not include credentials in this file or in the game invitation.
 - **Multiplayer.** Friends are off by default. When enabled, peers communicate over the selected private network. Contacts can see presence, and sharing a world or lobby may expose its map, ports and mod choices. Network peers can see each other's network addresses. Disable the friends feature to stop presence updates. Server status requests go to the selected server. Radmin VPN is a separate optional service with its own [privacy policy](https://www.radmin-vpn.com/privacy/).
 - **Verification.** The companion verification script reads the selected download locally. Online mode queries GitHub by the known file digest. GitHub CLI may refresh signing trust data from Sigstore.
 
 **По-русски.** При запуске GitHub получает сетевой адрес и версию лаунчера. Отключить проверку можно в **Настройки → Обновления ARK Lite → Проверять при запуске**. Загрузки, Мастерская и поиск серверов используют Steam. При входе по QR Steam получает имя компьютера. Функция друзей по умолчанию отключена. При её включении контакты могут видеть сетевой адрес и статус, а при совместной игре ещё карту и список модов. Не публикуй приглашения, пароли и необработанные журналы.
 
 ## Removal
+
+In 2.8 Beta 3, finish any pending recovery first. Before removing the launcher, turn off ASA auto-update and forget the saved login. Choose whether to restore Steam’s previous per-game setting.
+
+В 2.8 Beta 3 перед удалением заверши восстановление. В **Настройки → Автообновление ASA** выбери **Выключить и забыть вход**. При желании верни прежнюю настройку Steam. Сеанс хранится только после отдельного согласия. Доступ к профилю Windows может дать доступ к нему. Не передавай файл `ascended-auto-v1.dat`. Для отзыва доступа в самом Steam проверь авторизованные устройства в Steam Guard.
+
+For 2.8 builds, finish or reverse any interrupted Ascended update before removing the launcher. Keep the recovery folder intact until completion. The low-space updater requests Steam metadata and, if you approve the QR login, licensed game data. It keeps local inventories and a user-bound recovery journal. A pending journal may contain a copy of the local Steam installation record, including the owner's Steam ID. Keep it private. Client and server world backups stay under the corresponding Steam library outside the games.
+
+В локальной 2.8 сначала заверши обновление Ascended или верни прежнюю версию. До этого сохрани папку восстановления. В ней может находиться копия записи об установке со Steam ID владельца. Не публикуй её.
 
 Stop the server and close ARK Lite. Remove the extracted launcher folder and its shortcut. To reset local preferences and friends, back up any needed data in `%LOCALAPPDATA%\ArkLite` first. Leave Steam, saves and backup folders alone. Removing the launcher leaves existing compression in place. To undo it, use the launcher's restore controls first, with enough free space. Keep the related records in `steamapps\ArkLite-346110` and `steamapps\ArkLite-2399830`.
 

@@ -6,13 +6,19 @@ namespace ArkLite;
 
 internal sealed partial class Launcher
 {
+    bool refreshAfterDialog;
     void Dismiss()
     {
-        EndShortcut();updateOpen=false;paintFriendDialog=friendCountdown=null;escape=null;modal.Children.Clear();modal.Visibility=Visibility.Collapsed;view.IsEnabled=true;
+        EndHover();RemoveToast();CancelNews();EndHostWatch();asaPassive=null;
+        EndShortcut();updateOpen=false;paintFriendDialog=friendCountdown=null;escape=null;modal.Children.Clear();modal.Visibility=Visibility.Collapsed;view.IsEnabled=true;FitStudio();
+        if(refreshAfterDialog&&current==null)Draw();
+        else UpdateMotion();
     }
     Canvas Dialog(string title,double width,double height,Action? close=null,bool locked=false)
     {
-        EndShortcut();updateOpen=false;paintFriendDialog=friendCountdown=null;modal.Children.Clear();view.IsEnabled=false;modal.Visibility=Visibility.Visible;
+        EndHover();RemoveToast();CancelNews();EndHostWatch();asaPassive=null;
+        EndShortcut();updateOpen=false;paintFriendDialog=friendCountdown=null;modal.Children.Clear();view.IsEnabled=false;modal.Visibility=Visibility.Visible;FitStudio();
+        ambient?.Enable(false);
         modal.Background=B("#BD03080E");
         var c=modal.Panel(Math.Round((W-width)/2),Math.Round((H-height)/2),width,height);
         DragSurface(c);
@@ -66,14 +72,10 @@ internal sealed partial class Launcher
             c.T(name,68,y-1,646,17,Text,650);
             c.Para(content,68,y+29,655,73,14.5);
         }
-        Row(75,"download",L.S("Через Steam"),
-            L.S("В свойствах ARK выбери ветку preaquatica и нужные DLC. Оставь лаунчер открытым. Когда Steam закончит установку, начнётся сжатие выбранным способом."));
-        Row(177,"qr",L.S("Сразу сжимать · бета"),
-            L.S("Нужны лицензия, мобильный Steam и пустая папка назначения. SteamKit2 получает файлы с серверов Steam. Проверяй название устройства при входе. Никому не отправляй QR-код."));
-        Row(287,"max",L.S("Режимы и размеры"),
-            L.S("XPRESS4K экономит время, XPRESS8K даёт баланс, LZX сильнее сжимает. Умный режим подбирает способ по размеру и типу файла. Оценки основаны на выборке preaquatica."));
-        Row(397,"game",L.S("Игра с друзьями"),
-            L.S("Сверь ветку, версию сервера, карту и моды. Кнопка «Играть» открывает Steam. Если сервер допускает запуск без BattlEye, выбери соответствующий штатный вариант в Steam."));
+        Row(75,"game","Evolved   /   Ascended",L.S("Сверху выбери игру. Стрелки рядом с языком включают компактный вид. Нажми ещё раз, чтобы вернуть все кнопки."));
+        Row(177,"disk",L.S("Измерить папку"),L.S("Уже есть игра? Измерь папку, закрой игру и сервер, дождись завершения загрузок Steam. Сжатие не требует входа через лаунчер."));
+        Row(287,"qr",L.S("Сразу сжимать · бета"),L.S("Выбери карты и диск. Для загрузки со сжатием подтверди вход в Steam Guard. SteamKit2 — библиотека для связи со Steam. Не передавай QR-код другим людям."));
+        Row(397,"settings",L.S("Настройки")+"   ·   Ctrl + ,",L.S("В «Событиях» можно включить сжатие после обновлений Steam. Для Ascended выйди из Steam. Патчи настраиваются отдельно в «Основные» → «Автообновление ASA»."));
         c.Para(L.S("Для обновлений и распаковки нужен запас места. После обновления часть файлов может снова занять больше места."),31,507,697,51,14,Gold);
         c.Rule(30,570,704);
         c.Action(L.S("О программе и лицензии"),30,592,268,43,About,"info",false,true,Sub,14);
@@ -87,11 +89,19 @@ internal sealed partial class Launcher
             c.Icon(icon,31,y,23,Mint);c.T(title,72,y-3,684,17,Text,650);
             c.Para(note,72,y+28,692,71,15,Sub);
         }
-        Item(79,"people",L.S("Игра с другом"),L.S("В одной сети Radmin VPN откройте «Вместе» → «Мой код и друзья». Поделись кодом AF2- и прими заявку. Для входа на сервер можно вставить приглашение ARK1/."));
+        if(AsaLanding){
+            Item(79,"package",L.S("Моды"),L.S("Открой «Моды», чтобы найти установленные проекты CurseForge и выбрать порядок для сервера. Устанавливай моды для игры в самой Ascended."));
+            Item(184,"save",L.S("Сохранения"),L.S("Выбери мир и сделай копию до изменения модов. Миры одиночной игры и выделенного сервера хранятся отдельно."));
+            Item(287,"refresh",L.S("Обновления"),L.S("Открой «Обновления» до начала загрузки в Steam. После сбоя нажми «Восстановление» и продолжи обновление или верни прежние файлы."));
+            Item(392,"max",L.S("Автосжатие"),L.S("После обновления сожмём заново только заменённые пакеты быстрого режима. Дождёмся закрытия игры, сервера и Steam. Большие пакеты останутся для ручной проверки."));
+            Item(497,"pulse",L.S("Диагностика"),L.S("Можно дополнительно сверить файлы игры с данными Steam. Это займёт время."));
+        }else{
+        Item(79,"people",L.S("Игра с другом"),L.S("Войдите в одну сеть Radmin VPN. Открой «К другу», поделись своим кодом лично и прими заявку. Сверь ветку игры, карту и список модов."));
         Item(184,"rack",L.S("Свой выделенный сервер"),L.S("Выбери мир и рейты. Перед первым запуском проверь папку и нажми «Запустить и запомнить». Порты, моды и защита находятся в «Все параметры»."));
         Item(287,"max",L.S("Продолжить сжатие"),L.S("После проверки выбери «Экспресс» для крупных файлов или полное сжатие. После остановки лаунчер учтёт готовые файлы и запомнит выбранный порог."));
         Item(392,"monitor",L.S("Настройка игры"),L.S("В «Инструментах» есть мониторинг, профили графики, моды и очистка. Лаунчер сохраняет прежнюю графику. Подписки и отключение DLC подтверждаются в Steam."));
         Item(497,"grid","Steam Lite",L.S("Показывает ресурсы других игр с подходящими форматами. Перед сжатием или возвратом закрой игру и Steam. Совместимость зависит от конкретной игры."));
+        }
         c.Rule(30,601,748);
         c.Action(L.S("Назад"),31,622,180,49,Help,"back");
         c.Action(L.S("Понятно"),559,622,217,49,Dismiss,"check",true);
@@ -100,7 +110,7 @@ internal sealed partial class Launcher
     {
         var c=Dialog("ARK Lite  "+ReleaseNumber.Current.Tag,684,535);
         c.Para(L.S("Независимая утилита для Windows 10 и 11 x64. Она не связана с Valve или Studio Wildcard. Игровые файлы в комплект не входят. Нужна лицензия Steam на выбранную игру и DLC."),30,78,622,95);
-        c.Para(L.S("При установке по частям и запросе каталога серверов вход через QR-код выполняет SteamKit2. Лаунчер не сохраняет пароль и токен Steam. Пароли локального сервера могут храниться в его INI и их копиях."),30,186,623,110);
+        c.Para(L.S("SteamKit2 связывает ARK Lite со Steam. Пароль не нужен. Только для автообновления ASA и с твоего согласия Windows защищает сохранённый сеанс. Пароль сервера может остаться в INI и его копиях."),30,186,623,110);
         c.Para(L.S("Используются SteamKit2 (LGPL 2.1), QRCoder, ZstdSharp и .NET (MIT), protobuf-net (Apache 2.0). Тексты лицензий и сведения об исходниках включены в программу."),30,311,624,89);
         c.T("ARK Lite  ·  © 2026 TogenTN  ·  GPL-3.0-only",30,406,624,15,Sub);
         c.Action(L.S("Лицензии"),30,453,205,48,Notices,"info");
@@ -128,7 +138,27 @@ internal sealed partial class Launcher
         if(client==null){Process.Start(new ProcessStartInfo("https://store.steampowered.com/about/"){UseShellExecute=true})?.Dispose();return;}
         if(library==null){Drives();return;}
         if(staged&&installed!=null){Info(L.S("Игра уже найдена"),L.S("Установка по частям доступна для новой копии. Открой «Моя игра», чтобы сжать установленный ARK. Для смены версии и карт выбери «Через Steam»."));return;}
+        if(!staged&&installed==null&&OfferStreaming(library,Choice))return;
         if(staged)ConfirmStaged();else SteamWizard();
+    }
+    bool OfferStreaming(Library target,Selection cfg)
+    {
+        long free=preview?FreeSelected:target.Free;
+        if(ResumeAvailable){
+            Question(L.S("Здесь уже начата загрузка"),L.S("Готовые файлы проверим и пропустим."),L.S("Продолжить загрузку"),
+                ()=>{if(!preview)ResumeSelection(target);else staged=true;Draw();ConfirmStaged();});
+            return true;
+        }
+        if(free>=cfg.Raw+Storage.Reserve)return false;
+        var room=InstallRoom.For(cfg,true,free);
+        var c=Dialog(L.S("Проверь свободное место"),710,385);
+        c.T(target.Short+"   ·   "+Catalog.SimpleSize(free)+" "+L.S("свободно"),31,77,642,21,Gold,650);
+        c.Para(L.F($"Через Steam сначала понадобится около {Catalog.SimpleSize(cfg.Raw)} без сжатия. При загрузке по QR-коду ориентир с запасом — {Catalog.SimpleSize(room.Recommended)}."),31,126,644,95,16,Text);
+        c.Para(room.Gap>0?L.F($"До ориентира не хватает {DiskRoom.Missing(room.Gap)}.")+" "+L.S("Выбери меньше карт или другой диск."):
+            L.S("Каждый готовый файл проверяется и по возможности сжимается. Вход по QR-коду Steam Guard."),31,220,645,73,15,room.Gap>0?Gold:Sub);
+        c.Action(L.S("Выбери диск"),30,303,241,52,()=>Drives(),"disk");
+        c.Action(L.S("Сразу сжимать"),286,303,394,52,()=>{staged=true;Draw();ConfirmStaged();},"qr",true);
+        return true;
     }
     void SteamWizard()
     {
@@ -156,7 +186,11 @@ internal sealed partial class Launcher
         var c=Dialog(L.S("Скачивание со сжатием"),696,570);
         var cfg=Choice;
         c.T(L.S("Экспериментальный режим  ·  ")+branch.Id(),30,69,641,16,Gold,600);
-        c.Para(L.F($"Лаунчер скачивает файлы из Steam и сжимает их по мере готовности. Прогноз — {Catalog.SimpleSize(cfg.Estimate)}. После проверки новая установка появится в библиотеке Steam."),30,112,635,105,15.5);
+        var room=InstallRoom.For(cfg,true,FreeSelected,ResumeAvailable);
+        string action=room.Resume?L.S("Готовые файлы проверим и пропустим."):
+            room.Gap>0?L.F($"До ориентира не хватает {DiskRoom.Missing(room.Gap)}."):
+            L.S("Для установки с запасом")+"  ≈ "+Catalog.SimpleSize(room.Recommended)+".";
+        c.Para(action+" "+L.S("Если места станет мало, загрузка встанет на паузу. Освободи место и нажми «Продолжить»."),30,112,635,105,15.5,room.Gap>0?Gold:Sub);
         c.Para(L.S("1. Выйди из клиента на ПК через Steam → Выход. Оставь мобильное приложение Steam открытым."),30,226,633,65);
         c.Para(L.S("2. Подтверди вход в ARK Lite через Steam Guard. Проверь имя устройства и регион. Никому не пересылай QR-код."),30,300,633,67);
         c.Para(L.S("3. После установки открой Steam на том же аккаунте. Для проверки, общих компонентов и обновлений может понадобиться ещё место."),30,373,633,83);

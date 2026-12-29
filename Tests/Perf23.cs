@@ -11,7 +11,7 @@ internal static partial class Program
     {
         if(args.Length<3)throw new ArgumentException("speed23 mix|tiny|big|warm 1|2|3|6|auto|express|express8|express32 ...");
         string kind=args[1];
-        var selected=PackPlan.Select(Safety.Standard,false,root);
+        var selected=PackPlan.Select(Safety.Standard,false,root,PackMode.Fast);
         Console.WriteLine($"Medium {PackPlan.Detect(root)} lanes={selected.Large}/{selected.Small}");
         (int Count,int KiB)[] sizes=kind switch{
             "tiny"=>[(480,48),(32,448)],

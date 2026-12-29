@@ -70,14 +70,14 @@ internal sealed partial class Launcher
         c.Action(L.S("Копии мира"),30,338,234,52,()=>{backupClient=true;pickedWorld=map.Folder;Backups();},"save");
         c.Action(L.S("Играть через Steam"),346,338,319,52,()=>{Dismiss();LaunchGame();},"play",true);
     }
-    void PlayButtons(Canvas photo)
+    void PlayButtons(Canvas photo,bool landing=false)
     {
         var last=settings.Recent;
         var plan=last?.Find(ServerRoot,worlds);
         bool solo=lastMap!=null&&lastMap.Utc.Ticks>settings.RecentUtc;
         if((!solo&&(last is not {Valid:true}||last.Root!=null&&plan==null))||details){
-            photo.Action(L.S("Играть"),40,186,167,51,LaunchGame,"play",true,fs:18);
-            photo.Action(L.S("Папка игры"),219,186,157,51,OpenFolder,"folder",false,false,Text);
+            photo.Action(L.S("Играть"),40,186,landing?220:167,landing?55:51,LaunchGame,"play",true,fs:18);
+            photo.Action(L.S("Папка игры"),landing?273:219,186,landing?169:157,landing?55:51,OpenFolder,"folder",false,false,Text);
             return;
         }
         var map=lastMap;

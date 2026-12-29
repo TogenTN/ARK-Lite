@@ -10,7 +10,7 @@ internal record Published(Pack Pack,ulong Gid,long Size,long Network,string Bran
 internal record ReleaseInfo(uint Build,Published[] Depots,uint App=Catalog.App);
 internal record Entitlement(Published Source,DepotManifest Manifest);
 
-/// <summary>Short-lived client that talks directly to Steam. No passwords, cookies, cached credentials or token files.</summary>
+/// <summary>Short-lived Steam client. Only the dedicated ASA opt-in can persist a QR session.</summary>
 internal sealed partial class SteamSession : IAsyncDisposable
 {
     readonly SteamClient client;
@@ -26,6 +26,7 @@ internal sealed partial class SteamSession : IAsyncDisposable
     readonly ConcurrentDictionary<(uint,string),SteamContent.CDNAuthToken> serviceTokens=new();
     readonly Task pump;
     Cdn.Server[] servers=[];
+    readonly ConcurrentDictionary<uint,Cdn.Server[]> routes=new();
     int nextServer;
     bool authenticated;
     uint transferApp;
@@ -79,14 +80,14 @@ internal sealed partial class SteamSession : IAsyncDisposable
             }
         }
     }
-    internal async Task ConnectAsync(Action<string?> qr,CancellationToken cancel)
+    internal async Task ConnectAsync(Action<string?> qr,CancellationToken cancel,Action<AsaGrant>? remember=null)
     {
         await ConnectTransportAsync(cancel);
         using var timeout=CancellationTokenSource.CreateLinkedTokenSource(cancel,lifetime.Token);
         timeout.CancelAfter(TimeSpan.FromMinutes(4));
         var auth=await client.Authentication.BeginAuthSessionViaQRAsync(new AuthSessionDetails{
             DeviceFriendlyName="ARK Lite · "+Environment.MachineName,
-            IsPersistentSession=false
+            IsPersistentSession=remember!=null
         }).WaitAsync(TimeSpan.FromSeconds(35),timeout.Token);
         void Present(){
             if(!Uri.TryCreate(auth.ChallengeURL,UriKind.Absolute,out var uri) ||
@@ -102,30 +103,80 @@ internal sealed partial class SteamSession : IAsyncDisposable
             qr(null);
             user.LogOn(new SteamUser.LogOnDetails{
                 Username=result.AccountName,AccessToken=result.RefreshToken,
-                ShouldRememberPassword=false,MachineName="ARK Lite",LoginID=(uint)Random.Shared.Next(100000,int.MaxValue)
+                ShouldRememberPassword=remember!=null,MachineName="ARK Lite",LoginID=(uint)Random.Shared.Next(100000,int.MaxValue)
             });
-            await FinishAsync(timeout.Token);
+            await FinishAsync(timeout.Token,remember==null);
             Owner=client.SteamID?.ConvertToUInt64()??0;
             if(Owner==0)throw Expired();
             authenticated=true;
+            if(remember!=null){
+                timeout.Token.ThrowIfCancellationRequested();
+                var grant=new AsaGrant{Owner=Owner,Account=result.AccountName,Refresh=result.RefreshToken};
+                grant.Check(Owner);remember(grant);
+            }
         }
         catch(OperationCanceledException) when(!cancel.IsCancellationRequested){throw new IOException(L.S("Сеанс входа завершён. Получи новый QR-код."));}
         finally{auth.ChallengeURLChanged=null;qr(null);}
+    }
+    // A one-time download always uses the ordinary non-persistent QR flow.
+    // Registration returns only the newly approved session to the consent screen.
+    internal static async Task<AsaGrant> EnrollAsync(Action<string?> qr,ulong owner,CancellationToken token)
+    {
+        AsaGrant? approved=null;
+        await using var session=new SteamSession(true);
+        await session.ConnectAsync(qr,token,g=>approved=g);
+        token.ThrowIfCancellationRequested();
+        if(approved==null||approved.Owner!=owner)throw new IOException(L.S("Подтверди вход с того же аккаунта Steam, на котором установлена Ascended."));
+        return approved;
+    }
+    internal static bool NeedFreshApproval(EResult result)=>result is EResult.Expired or EResult.Revoked or
+        EResult.InvalidPassword or EResult.AccountLogonDenied or EResult.AccountLoginDeniedNeedTwoFactor or
+        EResult.CachedCredentialInvalid or EResult.RequirePasswordReEntry or EResult.ExpiredLoginAuthCode or
+        EResult.InvalidLoginAuthCode or EResult.AccountLogonDeniedNoMail or EResult.InvalidSteamID or
+        EResult.AccountLogonDeniedVerifiedEmailRequired or EResult.AccountLockedDown or EResult.AccountDeleted or
+        EResult.AccountNotFound or EResult.RestrictedDevice or EResult.IPLoginRestrictionFailed or
+        EResult.AccessDenied or EResult.InvalidSignature or EResult.InvalidParam or EResult.AccountDisabled;
+    internal static async Task<SteamSession> ForAutomaticAsync(AsaGrant grant,ulong owner,CancellationToken ct)
+    {
+        grant.Check(owner);
+        var session=new SteamSession(true);
+        try{
+            using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeout.CancelAfter(TimeSpan.FromSeconds(100));
+            await session.ConnectTransportAsync(timeout.Token);
+            session.user.LogOn(new SteamUser.LogOnDetails{Username=grant.Account,AccessToken=grant.Refresh,
+                ShouldRememberPassword=true,MachineName="ARK Lite",LoginID=(uint)Random.Shared.Next(100000,int.MaxValue)});
+            await session.FinishAsync(timeout.Token,saved:true);
+            session.Owner=session.client.SteamID?.ConvertToUInt64()??0;
+            if(session.Owner==0||session.Owner!=owner)throw new AsaAuthExpired();
+            session.authenticated=true;
+            return session;
+        }catch(Exception ex){
+            await session.DisposeAsync();
+            ct.ThrowIfCancellationRequested();
+            if(ex is AsaAuthExpired)throw;
+            // Never display an exception originating from a saved login.
+            throw new IOException(L.S("Не удалось подключиться к Steam. Повторю проверку позже."));
+        }
     }
     async Task ConnectTransportAsync(CancellationToken cancel)
     {
         client.Connect();
         await connected.Task.WaitAsync(TimeSpan.FromSeconds(45),cancel);
     }
-    async Task FinishAsync(CancellationToken token)
+    async Task FinishAsync(CancellationToken token,bool includeServers=true,bool saved=false)
     {
         var login=await logged.Task.WaitAsync(TimeSpan.FromSeconds(45),token);
+        if(saved&&NeedFreshApproval(login.Result))throw new AsaAuthExpired();
         if(login.Result!=EResult.OK)throw new IOException(L.F($"Steam не разрешил вход ({login.Result}). Попробуй через обычный клиент."));
+        // Reading the public version does not depend on a CDN being available.
+        if(!includeServers)return;
         var available=await DirectoryAsync(client,content,login.CellID,token);
         servers=available.Where(s=>s.Type is "SteamCache" or "CDN" && !s.UseAsProxy &&
             !string.IsNullOrWhiteSpace(s.Host) && s.Protocol==Cdn.Server.ConnectionProtocol.HTTPS &&
-            (s.AllowedAppIds==null || !s.AllowedAppIds.Any() || s.AllowedAppIds.Contains(Catalog.App)))
-            .OrderBy(s=>s.WeightedLoad).Take(12).ToArray();
+            (s.AllowedAppIds==null || !s.AllowedAppIds.Any() || s.AllowedAppIds.Contains(Catalog.App) ||
+             s.AllowedAppIds.Contains(AsaInstall.Id) || AsaCatalog.Packs.Any(p=>p.Dlc>0&&s.AllowedAppIds.Contains(p.Dlc))))
+            .OrderBy(s=>s.WeightedLoad).ToArray();
         if(servers.Length==0)throw new IOException(L.S("Steam не вернул доступные защищённые серверы загрузки. Повтори позже или используй клиент Steam."));
     }
     internal static async Task<Cdn.Server[]> DirectoryAsync(SteamClient session,SteamContent service,uint cell,CancellationToken token)
@@ -140,53 +191,48 @@ internal sealed partial class SteamSession : IAsyncDisposable
             .WaitAsync(TimeSpan.FromSeconds(25),token);
         return backup.ToArray();
     }
-    // Public metadata only, used by the test project. Anonymous sessions cannot enter PrepareAsync.
-    internal async Task PublicInfoTestAsync(CancellationToken token)
+    // A version check needs no QR. An anonymous session cannot enter PrepareAsync.
+    internal async Task PublicInfoAsync(CancellationToken token,bool includeServers=false)
     {
         await ConnectTransportAsync(token);
         user.LogOnAnonymous();
-        await FinishAsync(token);
+        await FinishAsync(token,includeServers);
     }
     internal async Task<ReleaseInfo> ReleaseAsync(Selection sel,CancellationToken token)
     {
         sel.Validate();
         if(lifetime.IsCancellationRequested)throw Expired();
-        var root=await ProductAsync(sel.App,token);
-        if(sel.Ascended){
-            // Ascended map depots live under separate DLC products, each with its own public manifest.
-            foreach(var map in sel.Items.Where(p=>p.Dlc!=0)){
-                var product=await ProductAsync(map.Dlc,token);
-                var node=product["depots"][map.Depot.ToString(CultureInfo.InvariantCulture)];
-                if(node["dlcappid"].AsUnsignedInteger()!=map.Dlc)
-                    throw new IOException(L.F($"Изменился состав дополнения {map.Title}. Воспользуйся установкой через Steam."));
-                root["depots"].Children.RemoveAll(p=>p.Name==node.Name);
-                root["depots"].Children.Add(node);
-            }
-        }
-        return ParseRelease(sel,root);
-    }
-    internal async Task<KeyValue> ProductAsync(uint id,CancellationToken token)
-    {
-        if(id!=Catalog.App&&id!=AsaInstall.Id&&!AsaCatalog.Packs.Any(d=>d.Dlc!=0&&d.Dlc==id))
-            throw new InvalidDataException(L.S("Состав пакетов Steam изменился."));
-        var t=await apps.PICSGetAccessTokens(id,null).ToTask().WaitAsync(TimeSpan.FromSeconds(30),token);
-        t.AppTokens.TryGetValue(id,out ulong appToken);
-        var set=await apps.PICSGetProductInfo(new SteamApps.PICSRequest(id,appToken),null).ToTask()
+        // Fetch the base game and its selected DLC products in a single Steam
+        // metadata batch. Ignore unrelated records and refuse incomplete replies.
+        uint[] ids=sel.Ascended?[sel.App,..sel.Items.Where(p=>p.Dlc!=0).Select(p=>p.Dlc)]:[sel.App];
+        var tokens=await apps.PICSGetAccessTokens(ids,Array.Empty<uint>()).ToTask().WaitAsync(TimeSpan.FromSeconds(30),token);
+        var requests=ids.Select(id=>new SteamApps.PICSRequest(id,tokens.AppTokens.GetValueOrDefault(id))).ToArray();
+        var results=await apps.PICSGetProductInfo(requests,Array.Empty<SteamApps.PICSRequest>()).ToTask()
             .WaitAsync(TimeSpan.FromSeconds(45),token);
-        var data=set.Results?.SelectMany(s=>s.Apps.Values).FirstOrDefault(p=>p.ID==id);
-        if(data==null)throw new IOException(L.S("Steam не вернул данные ARK. Проверь доступ к игре."));
-        return data.KeyValues;
+        var products=new Dictionary<uint,KeyValue>();
+        if(results.Results!=null)
+            foreach(var product in results.Results.SelectMany(x=>x.Apps.Values))
+                if(ids.Contains(product.ID)&&product.KeyValues!=null&&!products.TryAdd(product.ID,product.KeyValues))
+                    throw new InvalidDataException(L.S("Состав пакетов Steam изменился."));
+        return JoinedRelease(sel,products);
     }
-    internal static ReleaseInfo ParseRelease(Selection sel,KeyValue root)
+    internal static ReleaseInfo JoinedRelease(Selection sel,IReadOnlyDictionary<uint,KeyValue> products)
     {
         sel.Validate();
+        if(!products.TryGetValue(sel.App,out var root)||root["depots"].Children.Count==0)
+            throw new IOException(L.S("Steam не вернул данные ARK. Проверь доступ к игре."));
         var depots=root["depots"];
         string branch=sel.Branch.Id();
         var build=depots["branches"][branch]["buildid"].AsUnsignedInteger();
         if(build==0)throw new IOException(L.S("Ветка ")+branch+L.S(" сейчас недоступна в Steam."));
         var result=new List<Published>();
         foreach(var pack in sel.Items){
-            var depot=depots[pack.Depot.ToString(CultureInfo.InvariantCulture)];
+            // Each Ascended DLC has its own product. Never fall back to a stale
+            // entry in the base game, or change the returned Steam data.
+            uint app=sel.Ascended&&pack.Dlc!=0?pack.Dlc:sel.App;
+            if(!products.TryGetValue(app,out var entry))
+                throw new IOException(L.F($"Нет файлов {pack.Title} для ветки {branch}. Сними выбор этой карты или смени версию."));
+            var depot=entry["depots"][pack.Depot.ToString(CultureInfo.InvariantCulture)];
             var branchInfo=depot["manifests"][branch];
             var gid=branchInfo["gid"].AsUnsignedLong();
             if(gid==0)throw new IOException(L.F($"Нет файлов {pack.Title} для ветки {branch}. Сними выбор этой карты или смени версию."));
@@ -232,10 +278,13 @@ internal sealed partial class SteamSession : IAsyncDisposable
     }
     async Task<T> FetchAsync<T>(uint id,Func<Cdn.Server,string?,Task<T>> read,CancellationToken token)
     {
+        var available=routes.GetOrAdd(id,dep=>servers.Where(s=>s.AllowedAppIds==null||!s.AllowedAppIds.Any()||
+            s.AllowedAppIds.Contains(DeliveryApp(dep))||s.AllowedAppIds.Contains(transferApp)).Take(12).ToArray());
+        if(available.Length==0)throw new IOException(L.S("Steam не вернул доступные защищённые серверы загрузки. Повтори позже или используй клиент Steam."));
         for(int attempt=0;attempt<6;attempt++){
             token.ThrowIfCancellationRequested();
             if(lifetime.IsCancellationRequested)throw Expired();
-            var server=servers[(int)((uint)Interlocked.Increment(ref nextServer)%(uint)servers.Length)];
+            var server=available[(int)((uint)Interlocked.Increment(ref nextServer)%(uint)available.Length)];
             var key=(id,server.Host!);
             string? auth=serviceTokens.TryGetValue(key,out var at) && at.Expiration>DateTime.UtcNow.AddMinutes(1) ? at.Token : null;
             try{

@@ -16,9 +16,9 @@ internal sealed partial class Launcher
         f.Box(23,30,55,55,active?Deep:Wash,14);f.Icon("online",36,43,29,active?Mint:Gold);
         f.T("Radmin VPN",98,24,157,19,Text,700);
         f.Dot(252,34,8,active?Mint:Gold);
-        f.T(active?L.S("Адаптер активен"):vpn.Found?L.S("Нет подключения"):L.S("Адаптер не найден"),270,26,302,15,active?Mint:Gold,600);
-        f.T(L.S("Если вы в разных сетях, обоим нужен Radmin VPN."),99,61,519,15,Sub);
-        f.Action(L.S("Как настроить"),625,34,174,48,VpnHelp,"help",false,true,Sub);
+        f.T(active?L.S("Адаптер активен"):vpn.Found?L.S("Нет подключения"):L.S("Адаптер не найден"),270,24,302,17,active?Mint:Gold,600);
+        f.T(L.S("Если вы в разных сетях, обоим нужен Radmin VPN."),99,60,519,17,Sub);
+        f.Action(L.S("Как настроить"),625,34,174,48,VpnHelp,"help",false,true,Sub,16).Hint(L.S("Если вы в разных сетях, обоим нужен Radmin VPN."));
         f.Action(L.S("Скачать Radmin VPN"),806,34,221,48,DownloadVpn,"external",false,false,Mint);
     }
     void VpnHelp()

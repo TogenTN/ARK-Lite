@@ -15,6 +15,15 @@ internal static class Storage
     [StructLayout(LayoutKind.Sequential)]
     private struct Compression { public uint Algorithm, Flags; }
     [StructLayout(LayoutKind.Sequential)]
+    private struct ExternalInfo { public uint Version, Provider, FileVersion, Algorithm, Flags; }
+    [StructLayout(LayoutKind.Sequential,Size=16)]
+    private struct CompressionInfo { public long CompressedFileSize; }
+    [DllImport("kernel32.dll",SetLastError=true,ExactSpelling=true)]
+    private static extern bool GetFileInformationByHandleEx(SafeFileHandle handle,int cls,out CompressionInfo info,int length);
+    [DllImport("kernel32.dll",EntryPoint="DeviceIoControl",ExactSpelling=true,SetLastError=true)]
+    private static extern bool ReadExternalBacking(SafeFileHandle handle,uint code,IntPtr input,int inputLength,
+        out ExternalInfo output,int outputLength,out int returned,IntPtr overlapped);
+    [StructLayout(LayoutKind.Sequential)]
     private struct HandleInfo
     {
         public uint Attributes, CreationLow, CreationHigh, AccessLow, AccessHigh, WriteLow, WriteHigh,
@@ -52,6 +61,24 @@ internal static class Storage
         if(!GetFileInformationByHandle(handle,out var i)) throw new Win32Exception();
         return new FileIdentity(i.Volume,((ulong)i.IndexHigh<<32)|i.IndexLow,i.Links,
             ((long)i.SizeHigh<<32)|i.SizeLow, ((long)i.WriteHigh<<32)|i.WriteLow);
+    }
+    // FILE_COMPRESSION_INFO and FSCTL_GET_EXTERNAL_BACKING refer to the open file.
+    // Some storage filters do not support those queries. Retain the original
+    // name-based calls in that case, including unknown provider handling.
+    internal static long Allocated(SafeFileHandle handle,string path)
+    {
+        const int FileCompressionInfo=8;
+        return GetFileInformationByHandleEx(handle,FileCompressionInfo,out var info,16)&&info.CompressedFileSize>=0
+            ?info.CompressedFileSize:Allocated(path);
+    }
+    internal static PackMode? Mode(SafeFileHandle handle,string path)
+    {
+        const uint GetExternalBacking=0x90310;
+        if(ReadExternalBacking(handle,GetExternalBacking,IntPtr.Zero,0,out var info,20,out int n,IntPtr.Zero)){
+            if(n==20&&info.Version==1&&info.Provider==WofProviderFile&&info.FileVersion==1&&info.Algorithm<=3)
+                return (PackMode)info.Algorithm;
+        }else if(Marshal.GetLastWin32Error()==342)return null; // ERROR_OBJECT_NOT_EXTERNALLY_BACKED
+        return Mode(path);
     }
     internal static FileIdentity EnsureLocation(SafeFileHandle handle,string path)
     {
@@ -97,6 +124,8 @@ internal static class Storage
     }
     internal static void RequireSpace(string location,long bytes,long reserve=Reserve)
     {
-        if(Free(location)<checked(bytes+reserve)) throw new IOException(L.F($"Мало места на {Path.GetPathRoot(location)}. Нужно ещё место для текущего файла и резерв {reserve/(double)GiB:0.#} ГиБ. Освободи место и продолжи."));
+        long gap=checked(bytes+reserve)-Free(location);
+        if(gap>0)throw new IOException(DiskRoom.Low(Path.GetPathRoot(location)!.TrimEnd('\\'),gap)
+            +" "+L.F($"В расчёт включён резерв {Catalog.SimpleSize(reserve)}."));
     }
 }

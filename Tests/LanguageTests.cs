@@ -31,7 +31,7 @@ internal static partial class Program
                 Layout();
                 Assert(Children<Button>(ui.Page).Any(b=>(string)b.Tag=="Language"),"globally available");
                 Assert(Children<TextBlock>(ui.Page).Any(t=>t.Text==lang.Id.ToUpperInvariant()),"indicator");
-                if(i is 34 or 37 or 65 or 66 or 67 or 70 or 71 or 85 or 86 or 91 or 92 or 93 or 98){
+                if(i is 34 or 37 or 65 or 66 or 67 or 70 or 71 or 85 or 86 or 91 or 92 or 93 or 98 or 195 or 200 or 201 or 210 or 211 or 212){
                     var text=string.Join(' ',Children<TextBlock>(ui.Page).Select(t=>t.Text));
                     Assert(!Regex.IsMatch(text,@"XPRESS|LZX|AUTO|[MG]iB|[МГ][иі]Б"),"plain language on "+lang.Id+" "+i);
                     Assert(text.Contains(L.S("Для сжатия и запуска локального сервера вход в Steam не нужен.")),"Steam notice "+lang.Id+" "+i);
@@ -48,13 +48,13 @@ internal static partial class Program
                         issues.Add($"clip {lang.Id} {i} {measure.DesiredSize.Width:0}x{measure.DesiredSize.Height:0} / {t.Width:0}x{t.Height:0} {t.Text.Replace('\n',' ').Trim()[..Math.Min(90,t.Text.Trim().Length)]}");
                 }
                 if(i>=72||i is 0 or 34 or 35 or 27 or 37 or 42 or 36 or 52 or 53 or 54 or 57 or 61 or 66 or 67 or 70 or 71||i==33&&lang.Id=="uk"||i==14&&lang.Id=="en"||i==15&&lang.Id=="es")
-                    Snap(ui.Page,(int)Ui.W,(int)Ui.H,"view-"+lang.Id+i+".png");
+                    Snap(ui.Page,(int)Ui.W,(int)ui.Page.Height,"view-"+lang.Id+i+".png");
                 if(i==5){
                     var about=Children<Button>(ui.Page).Single(b=>b.IsEnabled&&(string)b.Tag==L.S("О программе и лицензии"));
                     about.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Layout();
                     Assert(Children<TextBlock>(ui.Page).Any(t=>t.Text.Contains(ReleaseNumber.Current.Tag)),"actual version in About "+lang.Id);
-                    Snap(ui.Page,(int)Ui.W,(int)Ui.H,"view-"+lang.Id+"-about.png");
+                    Snap(ui.Page,(int)Ui.W,(int)ui.Page.Height,"view-"+lang.Id+"-about.png");
                 }
                 if(i==34)Assert(Children<TextBlock>(ui.Page).Any(t=>t.Text==ReleaseNumber.Current.Badge),"version badge "+lang.Id);
                 if(i==83){
@@ -72,7 +72,7 @@ internal static partial class Program
         File.WriteAllLines("locale-issues.txt",issues);
         Console.WriteLine("PASS "+checks+" localization assertions. "+screens+" screens. Layout notes "+issues.Count);
         void Layout(){
-            ui.Page.Measure(new Size(Ui.W,Ui.H));ui.Page.Arrange(new Rect(0,0,Ui.W,Ui.H));ui.Page.UpdateLayout();
+            ui.Page.Measure(new Size(Ui.W,ui.Page.Height));ui.Page.Arrange(new Rect(0,0,Ui.W,ui.Page.Height));ui.Page.UpdateLayout();
         }
         app.Shutdown();
     }

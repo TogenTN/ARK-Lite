@@ -159,7 +159,14 @@ internal static class HostActions
         if(local!=ours)throw new IOException(L.S("Для сервера, открытого вне ARK Lite, используй RCON или его собственное окно."));
         lock(session){
             using var process=local.Open();
-            if(!AttachConsole((uint)local.Pid))throw new IOException(L.S("У сервера нет отдельной консоли. Останови его через RCON или штатное окно."));
+            if(!AttachConsole((uint)local.Pid)){
+                // ASA can own a UE log window without a Windows console. Request a normal
+                // close only on the exact process launched here. Never kill a server.
+                if(process.HasExited)return;
+                if(Path.GetFileName(local.Exe).Equals("ArkAscendedServer.exe",StringComparison.OrdinalIgnoreCase)
+                    &&process.MainWindowHandle!=IntPtr.Zero&&process.CloseMainWindow())return;
+                throw new IOException(L.S("У сервера нет отдельной консоли. Останови его через RCON или штатное окно."));
+            }
             try{
                 uint[] members=new uint[8];uint n=GetConsoleProcessList(members,(uint)members.Length);
                 if(n!=2||!members.Contains((uint)local.Pid)||!members.Contains((uint)Environment.ProcessId)||process.HasExited)
@@ -169,14 +176,16 @@ internal static class HostActions
             }finally{FreeConsole();}
         }
     }
-    internal static async Task Stop(LocalServer host,LocalServer? ours,int port,string password,Job job)
+    internal static async Task Stop(LocalServer host,LocalServer? ours,int port,string password,Job job,string? worldPath=null)
     {
         using var process=host.Open();
         if(password.Length!=0){
             job.Report(new(L.S("Сохраняю мир"),L.S("Ожидаю ответ локальной консоли.")),true);
-            await ConsoleRcon.Send(host,port,password,"SaveWorld",job.Token);
-            await Task.Delay(1500,job.Token);
-            await ConsoleRcon.Send(host,port,password,"DoExit",job.Token,true);
+            if(worldPath==null)throw new InvalidDataException(L.S("Проверь путь к сохранению мира."));
+            await WorldWrite.SaveThenExit(worldPath,
+                ct=>ConsoleRcon.Send(host,port,password,"SaveWorld",ct),
+                ct=>ConsoleRcon.Send(host,port,password,"DoExit",ct,true),
+                ()=>job.Report(new(L.S("Сохраняю мир"),L.S("Жду, пока сервер закончит запись мира на диск.")),true),job.Token);
         }else Signal(host,ours);
         job.Report(new(L.S("Останавливаю сервер"),L.S("Дожидаюсь штатного выхода. Принудительного завершения не будет.")),true);
         await process.WaitForExitAsync(job.Token).WaitAsync(TimeSpan.FromSeconds(120),job.Token);

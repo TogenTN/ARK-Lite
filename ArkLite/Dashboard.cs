@@ -98,27 +98,28 @@ internal sealed partial class Launcher
         r.T(title,24,17,322,15,Sub,600);
         long saved=Math.Max(0,raw-projected);
         int pct=raw>0?(int)Math.Round(saved*100d/raw):0;
-        r.T((estimated?"≈ ":"")+Catalog.GiB(projected),21,40,252,37,Text,700);
+        r.T((estimated?"≈ ":"")+Catalog.SimpleSize(projected),21,40,252,37,Text,700);
         if(pct>0){
             r.Box(267,53,79,31,"#204943",8);
             r.Icon("economy",275,59,18,Mint,2.15);
             r.T("−"+pct+"%",293,57,50,15,Mint,650,TextAlignment.Center);
         }
         Bar(r,raw,projected);
-        r.T(L.S("Без сжатия ")+Catalog.GiB(raw),24,132,155,14,Sub);
-        r.T(L.S("Экономия ")+Catalog.GiB(saved),169,132,177,14,Mint,600,TextAlignment.Right);
+        r.T(L.S("Без сжатия ")+Catalog.SimpleSize(raw),24,132,155,14,Sub);
+        r.T(L.S("Экономия ")+Catalog.SimpleSize(saved),169,132,177,14,Mint,600,TextAlignment.Right);
         r.Rule(24,169,322);
         return r;
     }
-    long FreeSelected=>preview?245L*Storage.GiB:library?.Free??0;
-    bool ResumeAvailable=>!preview&&library!=null&&File.Exists(library.Recipe);
+    long FreeSelected=>preview?exampleFree??245L*Storage.GiB:library?.Free??0;
+    bool ResumeAvailable=>preview?exampleResume:library!=null&&File.Exists(library.Recipe);
     void Summary(Selection cfg)
     {
         var r=Right(view,cfg.Raw,cfg.Estimate,L.S("Прогноз после сжатия"),true);
         Pair(r,L.S("Скачать из Steam"),Catalog.GiB(cfg.Download),185);
-        long room=staged?cfg.Estimate+Math.Max(10*Storage.GiB,cfg.Estimate/6):cfg.Raw+10*Storage.GiB;
         var free=FreeSelected;var resume=ResumeAvailable;
-        Pair(r,L.S("Для установки с запасом"),"≈ "+Catalog.GiB(room),218,free<room?Gold:Text);
+        var room=InstallRoom.For(cfg,staged,free,resume&&staged);
+        if(!room.Resume&&installed==null)Pair(r,L.S("Для установки с запасом"),"≈ "+Catalog.GiB(room.Recommended),218,room.Gap>0?Gold:Text);
+        else r.T(room.Resume?L.S("Готовые файлы проверим и пропустим."):L.S("Запас для обновления определит Steam."),24,218,322,14,Sub);
         r.T(L.S("Библиотека Steam"),24,260,300,14,Sub,600);
         var button=r.Hit(L.S("Выбрать библиотеку"),24,287,322,47,()=>Drives(),Bg,Line);
         button.ToolTip=library?.Root??L.S("Выбрать библиотеку Steam");
@@ -130,20 +131,21 @@ internal sealed partial class Launcher
             installed!=null?L.S("Настроить в Steam"):L.S("Установить через Steam");
         r.Action(label,24,354,322,52,StartChoice,staged?"qr":"download",true,fs:16);
         string caption=client==null?L.S("Нужен клиент Steam для Windows"):installed!=null&&staged?L.S("Только для новой установки"):
-            free<room&&!resume&&installed==null?L.S("На этом диске может не хватить места"):staged?L.S("Экспериментальный режим  ·  QR"):L.S("Размер на диске может отличаться");
-        r.T(caption,10,415,350,13,caption.Contains(L.S("хватить"))||staged?Gold:Muted,400,TextAlignment.Center);
+            room.Gap>0&&!resume&&installed==null?L.F($"До ориентира не хватает {DiskRoom.Missing(room.Gap)}"):staged?L.S("Экспериментальный режим  ·  QR"):L.S("Размер на диске может отличаться");
+        r.T(caption,10,415,350,13,room.Gap>0||staged?Gold:Muted,400,TextAlignment.Center);
     }
     Selection InstalledSelection(Installed game)=>new(game.Branch??Branch.PreAquatica,mode,
         Catalog.Packs.Where(p=>game.Depots.ContainsKey(p.Depot)).Select(p=>p.Depot).ToArray());
     void MyGame()
     {
         var c=view;
-        if(installed==null||!preview&&!installed.Complete){
+        if(installed==null||(preview?installed.Flags!=4:!installed.Complete)){
             c.Icon("disk",531,367,58,Mint);
-            c.T(installed==null?L.S("Игра пока не установлена"):L.S("Идёт установка в Steam"),0,447,W,28,Text,650,TextAlignment.Center);
+            c.T(installed==null?L.S("Игра пока не установлена"):L.S("Загрузки Steam"),0,447,W,28,Text,650,TextAlignment.Center);
             c.T(installed==null?L.S("Выбери версию, карты и способ загрузки."):L.S("Когда все файлы будут готовы, здесь появится кнопка запуска."),0,502,W,16,Sub,400,TextAlignment.Center);
             c.Action(installed==null?L.S("К установке"):L.S("Открыть загрузки"),421,568,278,52,()=>{if(installed!=null)SteamFiles.Open("steam://open/downloads");else{home=false;Draw();}},"arrow",true);
-            c.Action(L.S("Проверить снова"),445,632,230,41,Reload,"refresh",false,true,Sub);
+            if(installed is {} loading)c.Action(L.S("Место для обновлений"),421,630,278,44,()=>UpdateForEvolved(loading),"disk",false,true,Mint);
+            c.Action(L.S("Проверить снова"),445,685,230,41,Reload,"refresh",false,true,Sub);
             return;
         }
         var state=installed;var cfg=InstalledSelection(state);
@@ -165,9 +167,14 @@ internal sealed partial class Launcher
         box.T(L.S("Сжимать новые файлы после обновлений"),0,11,565,17,Text,600);
         c.T(L.S("Пока открыт ARK Lite. Сохранения, настройки и моды останутся как есть."),36,744,641,14,Sub);
         long? last=scan?.Used??LastFor(state);
-        var r=Right(c,state.Raw,last??cfg.Estimate,scan!=null?L.S("Размер по проверке файлов"):last!=null?L.S("Последнее измерение"):L.S("Прогноз после сжатия"),last==null);
+        var measuredFolder=MeasuredFolder(state);
+        var r=measuredFolder!=null?Right(c,measuredFolder.Plain,measuredFolder.Disk,L.S("На диске")+"  ·  "+measuredFolder.Utc.ToLocalTime().ToString("g",L.Culture),false):
+            Right(c,state.Raw,last??cfg.Estimate,scan!=null?L.S("Размер по проверке файлов"):last!=null?L.S("Последнее измерение"):L.S("Прогноз после сжатия"),true);
         Pair(r,L.S("Дополнений с картами"),cfg.Items.Count(p=>p.Dlc!=0).ToString(),185);
-        Pair(r,L.S("Свободно на ")+state.Lib.Short,Catalog.GiB(preview?FreeSelected:state.Lib.Free),218);
+        var space=r.Hit(L.S("Место для обновлений"),16,213,338,41,()=>UpdateForEvolved(state),Deep).Face();
+        space.T(L.S("Место для обновлений"),9,10,183,14,Mint,600);
+        space.T(state.Lib.Short+"  "+Catalog.SimpleSize(preview?FreeSelected:state.Lib.Free),194,10,112,14,Text,600,TextAlignment.Right);
+        space.Icon("next",311,11,18,Mint);
         r.Rule(24,258,322);
         r.Para(scan==null?last!=null?L.S("После изменений в Steam проверь размер файлов повторно."):L.S("Анализ покажет текущее сжатие файлов и доступный объём для обработки."):
             L.F($"Проверено файлов — {scan.Files.Count:N0}. Доступно для сжатия {Catalog.Space(scan.Remaining(mode))}."),24,276,323,62,14);

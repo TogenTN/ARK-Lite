@@ -7,7 +7,7 @@ internal sealed partial class Launcher
     bool auto,quiet,classic;
     string autoMark="", autoRoot="";
     DateTime changedAt=DateTime.MinValue;
-    record Measurement(string Library,string Release,long Used,long JournalWrite);
+    internal sealed record Measurement(string Library,string Release,long Used,long JournalWrite);
     Measurement? measured;
     string? packTarget;
     SpaceGoal? savedGoal;
@@ -20,7 +20,15 @@ internal sealed partial class Launcher
         interruptedFloor=restore?0:floor;
         packTarget=restore?null:Target(game);SavePreferences();
     }
-    record Settings(PackMode Mode,bool Auto,string Mark,string Root,Measurement? Last,bool Quiet=false,bool Classic=false,string? Unfinished=null,int LargeMinimum=0,SpaceGoal? Goal=null,PackReading? Speed=null);
+    internal sealed record Settings(PackMode Mode,bool Auto,string Mark,string Root,Measurement? Last,bool Quiet=false,bool Classic=false,string? Unfinished=null,int LargeMinimum=0,SpaceGoal? Goal=null,PackReading? Speed=null)
+    {
+        internal bool Waiting(Installed game)=>Auto&&Root==game.Lib.Root&&Mark!=game.Mark&&Unfinished!=Target(game);
+        internal Settings Claim(Installed game)=>this with{
+            Mark=game.Mark,Unfinished=Target(game),LargeMinimum=0,Goal=null
+        };
+        internal void Save(string path)=>LocalStore.Write(path,JsonSerializer.SerializeToUtf8Bytes(this),true);
+    }
+    Settings CurrentSettings()=>new(mode,auto,autoMark,autoRoot,measured,quiet,classic,packTarget,interruptedFloor,savedGoal,readingSpeed);
     static long LogStamp(Library lib)=>File.Exists(lib.Journal)?File.GetLastWriteTimeUtc(lib.Journal).Ticks:0;
     void Remember(Installed state,long used){
         measured=new(state.Lib.Root,state.Mark,Math.Clamp(used,0L,state.Raw),LogStamp(state.Lib));
@@ -48,36 +56,49 @@ internal sealed partial class Launcher
     void SavePreferences()
     {
         if(preview)return;
-        try{
-            PathRules.CheckNoLinks(Preferences);
-            Directory.CreateDirectory(Path.GetDirectoryName(Preferences)!);
-            var tmp=Preferences+"."+Guid.NewGuid().ToString("N");
-            File.WriteAllText(tmp,JsonSerializer.Serialize(new Settings(mode,auto,autoMark,autoRoot,measured,quiet,classic,packTarget,interruptedFloor,savedGoal,readingSpeed)));
-            File.Move(tmp,Preferences,true);
-        }catch(Exception e)when(e is IOException or UnauthorizedAccessException){}
+        try{CurrentSettings().Save(Preferences);}
+        catch(Exception e)when(LocalError(e)){}
     }
-    void ToggleAuto()
+    void ClaimUpdate(Installed state)
+    {
+        // Persist the exact revision before touching the first file. After a
+        // restart the same update is offered only through the Resume button.
+        var next=CurrentSettings().Claim(state);
+        next.Save(Preferences);
+        autoMark=next.Mark;packTarget=next.Unfinished;interruptedFloor=0;savedGoal=null;
+    }
+    void ToggleAuto(){ChangeAuto();Draw();}
+    void ChangeAuto()
     {
         if(installed?.Complete!=true||installed.Branch==null)return;
-        auto=!auto;autoMark=installed.Mark;autoRoot=installed.Lib.Root;
-        SavePreferences();Draw();
+        var next=CurrentSettings() with{Auto=!auto,Mark=installed.Mark,Root=installed.Lib.Root};
+        if(!preview)next.Save(Preferences);
+        auto=next.Auto;autoMark=next.Mark;autoRoot=next.Root;
     }
     void Tick(object? sender,EventArgs args)
     {
         if(preview||current!=null||modal.Visibility==Visibility.Visible)return;
         try{
-            string? old=installed?.Mark;
+            var old=(installed?.Mark,installed?.Lib);
+            var oldAsa=(deskGame?.Mark,deskGame?.Lib,deskGame?.Present,deskRecover,deskError,deskTransfer);
             Refresh();
-            if(installed?.Mark!=old){changedAt=DateTime.UtcNow;Draw();}
+            ObserveGames();
+            if((installed?.Mark,installed?.Lib)!=old){changedAt=DateTime.UtcNow;Draw();}
+            else if(oldAsa!=(deskGame?.Mark,deskGame?.Lib,deskGame?.Present,deskRecover,deskError,deskTransfer)&&AsaLanding)Draw();
             ProbeCrashes();
-            if(auto&&installed?.Complete==true&&installed.Lib.Root==autoRoot&&installed.Mark!=autoMark&&installed.Branch!=null&&
+            CheckPacking();
+            if(current!=null)return;
+            if(auto&&installed?.Complete==true&&CurrentSettings().Waiting(installed)&&installed.Branch!=null&&
                 (DateTime.UtcNow-changedAt).TotalSeconds>=20&&!SteamFiles.GameActive()&&!installed.Lib.IsTransferring){
                 var state=installed;var chosen=mode;var policy=Safety.For(quiet);
-                TrackPack(state,false);
+                try{ClaimUpdate(state);}
+                catch(Exception e)when(LocalError(e)){
+                    auto=false;Announce("ARK Evolved",Program.SafeError(e));return;
+                }
                 RunOperation(async job=>{
                     var check=Maintenance.Analyze(state,job,policy.Parallelism==1);
                     var result=await Maintenance.ChangeAsync(check,chosen,false,job,policy);
-                    return ()=>Finished(result,false,state);
+                    return ()=>Finished(result,false,state,fromUpdate:true);
                 },kind:Operation.Compress);
             }
         }catch(Exception e)when(e is IOException or InvalidDataException or UnauthorizedAccessException or FormatException){}
@@ -96,22 +117,32 @@ internal sealed partial class Launcher
         if(preview||installed==null)return;
         if(Directory.Exists(installed.Lib.Game))Process.Start(new ProcessStartInfo(installed.Lib.Game){UseShellExecute=true})?.Dispose();
     }
-    void Analyze(bool nextRestore=false,bool nextPack=false)
+    void Analyze(bool nextRestore=false,bool nextPack=false,long? newGoal=null)
     {
         var state=installed;
         if(state==null)return;
         RunOperation(job=>{
             var result=Maintenance.Analyze(state,job,quiet);
-            return Task.FromResult<Action>(()=>{scan=result;Remember(state,result.Used);Draw();if(nextRestore||nextPack)ConfirmMaintenance(nextRestore);});
+            return Task.FromResult<Action>(()=>{
+                scan=result;Remember(state,result.Used);
+                void Open(){
+                    if(scan!=result||installed?.Lib!=state.Lib||installed.Mark!=state.Mark){
+                        Info(L.S("Проверка ARK"),L.S("Файл изменился. Повтори анализ."));return;
+                    }
+                    if(nextRestore||nextPack)ConfirmMaintenance(nextRestore,newGoal);
+                }
+                if(folded)OperationMessage(L.S("Готово"),L.F($"Проверено файлов — {result.Files.Count:N0}. Доступно для сжатия {Catalog.Space(result.Remaining(mode))}."),nextRestore||nextPack?Open:null);
+                else{Draw();Open();}
+            });
         },kind:Operation.Analyze);
     }
-    void ConfirmMaintenance(bool restore)
+    void ConfirmMaintenance(bool restore,long? newGoal=null)
     {
         if(Busy())return;
         var check=scan;if(check==null)return;
         if(restore&&check.Owned==0){Info(L.S("Нечего распаковывать"),L.S("Здесь нет сжатых файлов, которые относятся к журналу ARK Lite. Другие файлы оставлены без изменений."));return;}
         if(!restore&&check.Remaining(mode)==0){packTarget=null;savedGoal=null;SavePreferences();Info(L.S("Сжатие не требуется"),L.S("Для этого режима новых файлов нет. Готовые файлы и ресурсы без экономии пропущены."));return;}
-        if(!restore){ShowPackOptions(check);return;}
+        if(!restore){ShowPackOptions(check,newGoal:newGoal);return;}
         var c=Dialog(L.S("Вернуть исходный размер?"),644,401);
         c.T(check.Install.Lib.Game,29,74,589,15,Mint,600);
         c.Para(L.F($"Будет распаковано файлов — {check.Owned:N0}. Они займут ещё примерно {Catalog.GiB(check.RestoreNeed)}. Нужен дополнительный запас для работы."),30,116,584,103,16,Text);
@@ -119,8 +150,9 @@ internal sealed partial class Launcher
         c.Action(L.S("Назад"),29,322,178,49,Dismiss);
         c.Action(L.S("Снять сжатие"),224,322,390,49,()=>BeginPack(check,mode,true),"restore",true);
     }
-    void Finished(Outcome result,bool restore,Installed state,Scan? express=null)
+    void Finished(Outcome result,bool restore,Installed state,Scan? express=null,bool fromUpdate=false)
     {
+        AddEvent(false,restore?GameEvent.Restored:fromUpdate?GameEvent.AutoCompressed:GameEvent.Compressed,state.Build,Math.Abs(result.Saved));
         if(auto){autoMark=state.Mark;autoRoot=state.Lib.Root;}
         packTarget=null;interruptedFloor=0;savedGoal=null;Remember(state,result.Size);
         scan=null;if(!folded)home=true;Refresh();if(!folded)Draw();
@@ -157,9 +189,7 @@ internal sealed partial class Launcher
         if(installed==null){
             if(ResumeAvailable){Info(L.S("Обнаружена незаконченная загрузка"),L.S("Продолжи её в режиме «Сразу сжимать». Иначе Steam создаст ещё одну копию."));return;}
             PathRules.RequireNtfs(target.Root);
-            if(target.Free<cfg.Raw+Storage.Reserve){
-                Info(L.S("Нужно больше места"),L.F($"Для обычной установки требуется примерно {Catalog.SimpleSize(cfg.Raw+Storage.Reserve)}. Выбери другой диск, меньше карт или режим «Сразу сжимать»."));return;
-            }
+            if(OfferStreaming(target,cfg))return;
             SteamFiles.Open("steam://install/346110");
         }
         var policy=Safety.For(quiet);
@@ -213,9 +243,7 @@ internal sealed partial class Launcher
                     ()=>{ResumeSelection(target);Draw();},L.S("Вернуть прежний выбор"));return;
             }
             SteamFiles.EnsureFresh(target);
-            if(!ResumeAvailable&&target.Free<cfg.Estimate+Storage.Reserve){
-                Info(L.S("Проверь свободное место"),L.S("По прогнозу выбранный набор не поместится с резервом. Выбери меньше карт или другой диск."));return;
-            }
+            policy.Check(target.Root,64L<<20);
         }catch(Exception ex){Info(L.S("Подготовка к загрузке"),Program.SafeError(ex),ConfirmStaged,L.S("Вернуться"));return;}
         RunStaged(target,cfg,policy);
     }
@@ -234,23 +262,23 @@ internal sealed partial class Launcher
             Status(L.S("Проверяю состав и размеры пакетов…"));
             var plan=TransferPlan.BuildPlan(cfg,release,depots);
             SteamFiles.EnsureFresh(target);
-            if(!File.Exists(target.Recipe)){
-                var needed=cfg.Ascended?plan.Files.Max(f=>Transfer.Scratch(f,true)):plan.Expect;
-                policy.Check(target.Root,needed);
-            }
-            var transfer=new Transfer(target,plan,job,policy,session.ReadAsync);
+            // A catalog estimate is not a reliable hard minimum. Enforce the actual
+            // working space per file and recheck Steam after a disk-space hold.
+            var transfer=new Transfer(target,plan,job,policy,session.ReadAsync,()=>SteamFiles.EnsureFresh(target),owner:session.Owner);
             var result=await transfer.RunAsync();
             await job.WaitAsync();
             Status(L.S("Повторно сверяю версию перед передачей в Steam…"));
             var now=await session.ReleaseAsync(cfg,ct);
             if(now.Build!=release.Build||!now.Depots.SequenceEqual(release.Depots))
                 throw new IOException(L.S("Во время установки вышло обновление. Публикация приостановлена. Выбери актуальную сборку."));
-            Handover.Publish(target,plan,session.Owner,result.Receipts,job,()=>SteamFiles.EnsureFresh(target));
+            Handover.Publish(target,plan,session.Owner,result.Receipts,job,()=>SteamFiles.EnsureFresh(target,readyToRegister:true));
             if(cfg.Ascended)return ()=>{
+                AddEvent(true,GameEvent.Installed,plan.Build,result.Outcome.Saved,result.Outcome.Size);
                 Refresh();Draw();
                 Info(L.S("Файлы готовы для Steam"),L.F($"Ascended занимает {Catalog.SimpleSize(result.Outcome.Size)}. Сэкономлено {Catalog.SimpleSize(result.Outcome.Saved)}. Открой Steam на том же аккаунте и проверь выбранные DLC. На проверку и обновления может понадобиться ещё место."),Dismiss);
             };
             return ()=>{
+                AddEvent(false,GameEvent.Installed,plan.Build,result.Outcome.Saved,result.Outcome.Size);
                 home=true;scan=null;Refresh();
                 if(installed!=null)Remember(installed,result.Outcome.Size);
                 Draw();

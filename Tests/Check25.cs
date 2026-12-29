@@ -28,6 +28,12 @@ internal static partial class Program
         Assert(!File.Exists(DiskLog.Location(lib)),"incomplete scan ignored");
         var previous=DiskLog.Record(lib,Scan(0),200,52).Samples[0];
         Assert(previous.SameGame(200,52)&&!previous.SameGame(201,52)&&!previous.SameGame(200,53),"expired reading after Steam or compression");
+        var installed=new Installed(lib,"public",200,4,1024,new(){{346111,1}},"");
+        long stamp=DiskPoint.Stamp(installed,52);
+        Assert(stamp>DateTime.MaxValue.Ticks&&stamp!=DiskPoint.Stamp(installed with{BranchId="preaquatica"},52)&&
+            stamp!=DiskPoint.Stamp(installed with{Depots=new(){{346111,1},{346114,2}}},52)&&
+            stamp!=DiskPoint.Stamp(installed,53),"branch, map and compression changes invalidate the full disk measurement");
+        Assert(DiskLog.Record(lib,Scan(0),installed.Build,stamp).Samples[0].SameGame(installed.Build,stamp),"v1 stamp survives history write");
         Assert(previous.Parts.SequenceEqual([40L,40,30,10])&&previous.Saved==904,"four comparable groups");
         var next=DiskLog.Record(lib,Scan(15)).Samples[0];
         Assert(next.DeltaMaps(previous).Single()==("Lost Island",15)&&previous.DeltaMaps(next).Single().Bytes==-15,"map delta both ways");

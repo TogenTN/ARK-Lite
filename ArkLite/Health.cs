@@ -46,7 +46,7 @@ internal static class GameCrashes
         var logs=new DirectoryInfo(Path.Combine(saved,"Logs"));
         PathRules.CheckNoLinks(logs.FullName);
         if(logs.Exists){
-            foreach(var file in logs.EnumerateFiles("ShooterGame*.log").Where(f=>!f.Name.Contains("Server",StringComparison.OrdinalIgnoreCase))
+            foreach(var file in logs.EnumerateFiles("*.log").Where(f=>(f.Name.StartsWith("ShooterGame",StringComparison.OrdinalIgnoreCase)||f.Name.StartsWith("ArkAscended",StringComparison.OrdinalIgnoreCase))&&!f.Name.Contains("Server",StringComparison.OrdinalIgnoreCase))
                 .Take(1024).OrderByDescending(f=>f.LastWriteTimeUtc).Take(8))yield return(file,false);
         }
         var crashes=new DirectoryInfo(Path.Combine(saved,"Crashes"));
@@ -55,7 +55,7 @@ internal static class GameCrashes
         foreach(var dir in crashes.EnumerateDirectories().Where(d=>(d.Attributes&FileAttributes.ReparsePoint)==0)
            .Take(512).OrderByDescending(d=>d.LastWriteTimeUtc).Take(4)){
             PathRules.CheckNoLinks(dir.FullName);
-            foreach(var name in new[]{"CrashContext.runtime-xml","ShooterGame.log"}){
+            foreach(var name in new[]{"CrashContext.runtime-xml","ShooterGame.log","ArkAscended.log"}){
                 var f=new FileInfo(Path.Combine(dir.FullName,name));
                 if(f.Exists)yield return(f,true);
             }

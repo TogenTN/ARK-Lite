@@ -8,7 +8,7 @@
     <PlatformTarget>x64</PlatformTarget>
     <AssemblyName>ArkLite</AssemblyName>
     <RootNamespace>ArkLite</RootNamespace>
-    <Version>2.6.0-beta.1</Version>
+    <Version>2.8.0-beta.3</Version>
     <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
     <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
     <Product>ARK Lite</Product>

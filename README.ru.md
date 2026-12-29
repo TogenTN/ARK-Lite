@@ -1,19 +1,34 @@
 <p align="center">
-  <a href="README.md">English</a> · <strong>Русский</strong> &nbsp; / &nbsp; <a href="DOWNLOAD.md">Установка</a> · <a href="https://github.com/TogenTN/ARK-Lite/releases/tag/v2.6.0-beta.1">2.6 Beta 1</a> · <a href="https://github.com/TogenTN/ARK-Lite/issues/1">Отзывы</a>
+  <a href="README.md">English</a> · <strong>Русский</strong> &nbsp; / &nbsp; <a href="DOWNLOAD.md">Установка</a> · <a href="https://github.com/TogenTN/ARK-Lite/releases/tag/v2.8.0-beta.3">2.8 Beta 3</a> · <a href="https://github.com/TogenTN/ARK-Lite/issues/1">Отзывы</a>
 </p>
 
 # ![ARK Lite](docs/ark-lite.svg)
 
 <p align="center">
   Освободи место на диске для <strong>ARK: Survival Evolved</strong> и <strong>ARK: Survival Ascended</strong> в Steam.<br>
-  В Evolved можно собрать набор модов и запустить свой сервер для друзей.
+  Сжимай файлы игры, управляй модами и запускай локальный сервер для друзей.
 </p>
 
 <p align="center">
-  <a href="https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip"><img alt="Скачать ARK Lite 2.6 Beta 1 для Windows x64 — ZIP, 87 МБ" src="docs/ru/download.svg" width="384"></a><br>
-  <sub>Windows 10 / 11 x64 &nbsp; · &nbsp; NTFS &nbsp; · &nbsp; <a href="https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip">Прямая ссылка на ZIP</a> &nbsp; · &nbsp; Без регистрации на GitHub</sub><br>
-  <sub><a href="https://github.com/TogenTN/ARK-Lite/attestations/88040149">Подтверждение GitHub</a> &nbsp; · &nbsp; <a href="SIGNING.md#проверка-файлов">Как проверить файлы</a></sub>
+  <a href="https://github.com/TogenTN/ARK-Lite/releases/download/v2.8.0-beta.3/ARK-Lite-2.8-Windows-x64.zip"><img alt="Скачать ARK Lite 2.8 Beta 3 для Windows x64 — ZIP" src="docs/ru/download.svg" width="384"></a><br>
+  <sub>Windows 10 / 11 x64 &nbsp; · &nbsp; NTFS &nbsp; · &nbsp; <a href="https://github.com/TogenTN/ARK-Lite/releases/download/v2.8.0-beta.3/ARK-Lite-2.8-Windows-x64.zip">Прямая ссылка на ZIP</a> &nbsp; · &nbsp; Без регистрации на GitHub</sub><br>
+  <sub><a href="SIGNING.md#verify-28-beta-3">Как проверить ZIP и EXE</a> &nbsp; · &nbsp; <a href="TESTS.ru.md">Результаты проверок</a></sub>
 </p>
+
+## Сохранение мира при остановке сервера Ascended
+
+1. Открой **Ascended → Локальный сервер → Запустить сервер**. Включи **Сохранять при остановке** и запусти сервер.
+2. Дождись надписи **Можно подключаться**. В разделе **Как подключиться** скопируй команду для консоли ARK.
+3. В конце игры нажми **Остановить сервер → Сохранить и остановить**. Лаунчер проверит, что файл выбранного мира обновился. Если подтвердить запись не удастся, он оставит сервер работать.
+
+Опция включает RCON, консоль администратора сервера. ARK Lite отправляет команды на этом ПК. Не открывай порт RCON в интернет. Задай отдельный пароль администратора и не пересылай INI сервера или его копии. [Как это работает](docs/Ascended.md#save-on-stop).
+
+<details>
+<summary>Где найти переключатель</summary>
+
+![Окно запуска с включённым сохранением мира](docs/ru/save-on-stop.png)
+
+</details>
 
 ## Первый запуск
 
@@ -30,13 +45,13 @@
 
 </details>
 
-![Главное окно ARK Lite с кнопками игры, модов, локального сервера, сжатия и Ascended](docs/ru/home.png)
+![ARK Lite 2.8 на вкладке Ascended с демонстрационными данными](docs/ru/home.png)
 
 ## Выбери свою игру
 
-**Survival Evolved** · Закрой ARK и сервер. Дождись окончания обновлений Steam и нажми **Моя игра → Проверить и сжать → Экспресс → Больше файлов**. Для игры с модами открой **Моды Steam → Мастерская**.
+**Survival Evolved** · Закрой игру и сервер. Дождись обновлений Steam. Выбери **Проверить и сжать → Экспресс → Больше файлов**. Для мира с модами открой **Моды Steam**.
 
-**Survival Ascended** · Нажми **ARK Ascended** справа вверху. В разделе **Место для обновлений** можно посмотреть размер карт, а кнопка **Сжатие и восстановление** откроет проверку файлов. Сколько места понадобится при обновлении, определяет Steam.
+**Survival Ascended** · Вверху нажми **Ascended**. Кнопка **Измерить папку** покажет размер игры на диске. В разделе **Обновления** проверь версию. Автообновление по умолчанию выключено.
 
 > **Сколько места можно освободить?** На одном ПК папка Evolved заняла **242,0 ГБ**. Без сжатия те же файлы заняли бы около **468,4 ГБ**. Разница составила **48,3%**. Результат зависит от карт и модов. [Посмотреть замеры для обеих игр](TESTS.ru.md).
 
@@ -74,13 +89,13 @@
 </details>
 
 <details>
-<summary><strong>Ascended · Проверить, что изменилось после обновления Steam</strong></summary>
+<summary><strong>Ascended · Обновления и место на диске</strong></summary>
 
-Открой **ARK Ascended** и нажми **Обновить**. Чтобы освободить место, выбери **Место для обновлений → Подобрать карты** и введи, сколько ГБ не хватает. Проверь расчёт, прежде чем отключать DLC в Steam.
+В разделе **Обновления** можно проверить версию и оценить, сколько места займёт патч. Экспериментальный режим умеет повторно использовать часть установленных данных. Расчёт зависит от версии, карт и состояния файлов. До окончания обновления или отката оставь папку восстановления на месте.
 
-Если в кэше Steam есть две подходящие версии, лаунчер сравнит их и покажет объём изменившихся файлов по картам. Отключённую карту придётся скачать заново при возврате. Сохрани копии миров и проверь, какие карты им нужны.
+Режим **Только уведомлять** проверяет версию без сохранённого входа. Автоматическая установка требует отдельного согласия на сохранение сеанса Steam. Перед включением прочитай [ограничения и порядок восстановления](docs/Ascended.md).
 
-![Пример окна Ascended с размером игры и данными об обновлении](docs/ru/ascended.png)
+![Карта и настройки локального сервера Ascended](docs/ru/ascended.png)
 
 </details>
 
@@ -143,13 +158,13 @@
 <details>
 <summary><strong>Проверить архив или собрать лаунчер из исходников</strong></summary>
 
-Версия `v2.6.0-beta.1` указана в **F1 → О программе и лицензии**. Сравни SHA-256 скачанного ZIP с первой строкой [SHA256SUMS.txt][sums] в релизе. Открой PowerShell в папке с загрузкой и выполни команду
+Версия `v2.8.0-beta.3` указана в **F1 → О программе и лицензии**. Сравни SHA-256 скачанного ZIP с первой строкой [SHA256SUMS.txt][sums] в релизе. Открой PowerShell в папке с загрузкой и выполни команду
 
 ```powershell
-Get-FileHash -LiteralPath '.\ARK-Lite-2.6-Windows-x64.zip' -Algorithm SHA256
+Get-FileHash -LiteralPath '.\ARK-Lite-2.8-Windows-x64.zip' -Algorithm SHA256
 ```
 
-Файл контрольных сумм внутри ZIP относится к остальным шести файлам. [GitHub Actions собрал эту версию](https://github.com/TogenTN/ARK-Lite/actions/runs/52366868418) из [открытого кода](https://github.com/TogenTN/ARK-Lite/commit/0bf37c154b9c6f899477c252aa3b9fa36eba1dd0). [Код лаунчера](ArkLite/) · [Тесты](Tests/) · [Как собрать](BUILD.md) · [Сборка на GitHub](.github/workflows/build.yml) · [Лицензии компонентов](ArkLite/Notices.txt)
+Контрольные суммы внутри архива относятся к остальным шести файлам. См. [проверку сборки](SIGNING.md#verify-28-beta-3) и [сборку из исходников](BUILD.md). У приложения нет подписи издателя Windows.
 
 </details>
 
@@ -169,7 +184,7 @@ Get-FileHash -LiteralPath '.\ARK-Lite-2.6-Windows-x64.zip' -Algorithm SHA256
 
 <sub>Независимый проект сообщества. ARK Lite не связан с Valve, Studio Wildcard или разработчиками SteamKit.</sub>
 
-[download]: https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip
-[sums]: https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/SHA256SUMS.txt
-[bug]: https://github.com/TogenTN/ARK-Lite/issues/new?title=%5B2.6%5D%20&body=%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%BE%D1%88%D0%BB%D0%BE%20%D0%B8%20%D0%BA%D0%B0%D0%BA%20%D0%BF%D0%BE%D0%B2%D1%82%D0%BE%D1%80%D0%B8%D1%82%D1%8C%3F%0A%0A%D0%A7%D1%82%D0%BE%20%D0%BE%D0%B6%D0%B8%D0%B4%D0%B0%D0%BB%D0%BE%D1%81%D1%8C%3F%0A%0AWindows%2010%2F11%2C%20%D1%82%D0%B8%D0%BF%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B0%2C%20%D1%80%D0%B5%D0%B6%D0%B8%D0%BC%20%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F%20%D0%B8%20%D0%B2%D0%B5%D1%82%D0%BA%D0%B0%20%D0%B8%D0%B3%D1%80%D1%8B%0A%0A%D0%A1%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BE%D0%B1%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B5%20%D0%B1%D0%B5%D0%B7%20%D0%BB%D0%B8%D1%87%D0%BD%D1%8B%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%0A%0A%D0%9D%D0%B5%20%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D0%B0%D0%B4%D1%8B%D0%B2%D0%B0%D0%B9%20%D0%BF%D0%B0%D1%80%D0%BE%D0%BB%D0%B8%2C%20QR-%D0%BA%D0%BE%D0%B4%D1%8B%2C%20%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%B0%2C%20%D0%BA%D0%BE%D0%B4%D1%8B%20%D0%B4%D1%80%D1%83%D0%B7%D0%B5%D0%B9%2C%20%D0%BA%D0%BE%D0%BD%D1%84%D0%B8%D0%B3%D0%B8%20%D0%B8%D0%BB%D0%B8%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B5%20%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D1%8B.
-[results]: https://github.com/TogenTN/ARK-Lite/issues/new?title=%5B2.6%5D%20%D0%97%D0%B0%D0%BC%D0%B5%D1%80%20%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F%20%E2%80%94%20&body=Windows%20%D0%B8%20%D1%82%D0%B8%D0%BF%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B0%20%28HDD%2C%20SATA%20SSD%2C%20NVMe%29%0A%0A%D0%92%D0%B5%D1%82%D0%BA%D0%B0%20ARK%2C%20%D0%BA%D0%B0%D1%80%D1%82%D1%8B%20%D0%B8%20%D1%80%D0%B5%D0%B6%D0%B8%D0%BC%20%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F%0A%0A%D0%A0%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20%D0%BD%D0%B0%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B5%20%D0%B4%D0%BE%20%D0%B8%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%2C%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%20%D0%BF%D1%80%D0%BE%D1%85%D0%BE%D0%B4%D0%B0%0A%0A%D0%A7%D1%82%D0%BE%20%D0%B1%D1%8B%D0%BB%D0%BE%20%D1%81%D0%B6%D0%B0%D1%82%D0%BE%20%D1%80%D0%B0%D0%BD%D1%8C%D1%88%D0%B5%3F%0A%0A%D0%9F%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D0%BB%D0%BE%D1%81%D1%8C%20%D0%BB%D0%B8%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%B8%D0%B3%D1%80%D1%83%20%D0%B8%D0%B7%20Steam%3F%0A%0A%D0%A3%D0%B1%D0%B5%D1%80%D0%B8%20%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%B0%2C%20%D0%B8%D0%BC%D0%B5%D0%BD%D0%B0%20%D0%B8%20%D0%BF%D1%83%D1%82%D0%B8%20%D0%BA%20%D1%84%D0%B0%D0%B9%D0%BB%D0%B0%D0%BC%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%BE%D0%B9.
+[download]: https://github.com/TogenTN/ARK-Lite/releases/download/v2.8.0-beta.3/ARK-Lite-2.8-Windows-x64.zip
+[sums]: https://github.com/TogenTN/ARK-Lite/releases/download/v2.8.0-beta.3/SHA256SUMS.txt
+[bug]: https://github.com/TogenTN/ARK-Lite/issues/new?title=%5B2.8%5D%20&body=%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%BE%D1%88%D0%BB%D0%BE%20%D0%B8%20%D0%BA%D0%B0%D0%BA%20%D0%BF%D0%BE%D0%B2%D1%82%D0%BE%D1%80%D0%B8%D1%82%D1%8C%3F%0A%0A%D0%A7%D1%82%D0%BE%20%D0%BE%D0%B6%D0%B8%D0%B4%D0%B0%D0%BB%D0%BE%D1%81%D1%8C%3F%0A%0AWindows%2010%2F11%2C%20%D1%82%D0%B8%D0%BF%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B0%2C%20%D1%80%D0%B5%D0%B6%D0%B8%D0%BC%20%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F%20%D0%B8%20%D0%B2%D0%B5%D1%82%D0%BA%D0%B0%20%D0%B8%D0%B3%D1%80%D1%8B%0A%0A%D0%A1%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BE%D0%B1%20%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B5%20%D0%B1%D0%B5%D0%B7%20%D0%BB%D0%B8%D1%87%D0%BD%D1%8B%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%0A%0A%D0%9D%D0%B5%20%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D0%B0%D0%B4%D1%8B%D0%B2%D0%B0%D0%B9%20%D0%BF%D0%B0%D1%80%D0%BE%D0%BB%D0%B8%2C%20QR-%D0%BA%D0%BE%D0%B4%D1%8B%2C%20%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%B0%2C%20%D0%BA%D0%BE%D0%B4%D1%8B%20%D0%B4%D1%80%D1%83%D0%B7%D0%B5%D0%B9%2C%20%D0%BA%D0%BE%D0%BD%D1%84%D0%B8%D0%B3%D0%B8%20%D0%B8%D0%BB%D0%B8%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B5%20%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D1%8B.
+[results]: https://github.com/TogenTN/ARK-Lite/issues/new?title=%5B2.8%5D%20%D0%97%D0%B0%D0%BC%D0%B5%D1%80%20%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F%20%E2%80%94%20&body=Windows%20%D0%B8%20%D1%82%D0%B8%D0%BF%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B0%20%28HDD%2C%20SATA%20SSD%2C%20NVMe%29%0A%0A%D0%92%D0%B5%D1%82%D0%BA%D0%B0%20ARK%2C%20%D0%BA%D0%B0%D1%80%D1%82%D1%8B%20%D0%B8%20%D1%80%D0%B5%D0%B6%D0%B8%D0%BC%20%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F%0A%0A%D0%A0%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20%D0%BD%D0%B0%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B5%20%D0%B4%D0%BE%20%D0%B8%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%2C%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%20%D0%BF%D1%80%D0%BE%D1%85%D0%BE%D0%B4%D0%B0%0A%0A%D0%A7%D1%82%D0%BE%20%D0%B1%D1%8B%D0%BB%D0%BE%20%D1%81%D0%B6%D0%B0%D1%82%D0%BE%20%D1%80%D0%B0%D0%BD%D1%8C%D1%88%D0%B5%3F%0A%0A%D0%9F%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D0%BB%D0%BE%D1%81%D1%8C%20%D0%BB%D0%B8%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%B8%D0%B3%D1%80%D1%83%20%D0%B8%D0%B7%20Steam%3F%0A%0A%D0%A3%D0%B1%D0%B5%D1%80%D0%B8%20%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%B0%2C%20%D0%B8%D0%BC%D0%B5%D0%BD%D0%B0%20%D0%B8%20%D0%BF%D1%83%D1%82%D0%B8%20%D0%BA%20%D1%84%D0%B0%D0%B9%D0%BB%D0%B0%D0%BC%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%BE%D0%B9.

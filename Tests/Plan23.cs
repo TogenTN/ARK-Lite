@@ -8,6 +8,15 @@ internal static partial class Program
     {
         var normal=Safety.Standard;
         Assert(PackPlan.For(normal,false,DriveClass.Solid,8)==new PackPlan(3,6),"mixed SSD");
+        var quick=PackPlan.For(normal,false,DriveClass.Solid,8,PackMode.Fast);
+        Assert(quick==new PackPlan(6,6),"parallel fast jobs on SSD");
+        Assert(PackPlan.For(normal,false,DriveClass.Solid,6,PackMode.Fast)==new PackPlan(4,6),"six CPUs");
+        Assert(PackPlan.For(normal,false,DriveClass.Solid,4,PackMode.Fast)==new PackPlan(3,4),"four CPUs");
+        Assert(PackPlan.For(normal,false,DriveClass.Rotating,8,PackMode.Fast)==new PackPlan(1,1),"no extra HDD work");
+        Assert(PackPlan.For(Safety.For(true),false,DriveClass.Solid,8,PackMode.Fast)==new PackPlan(1,1),"quiet fast");
+        var heads=Enumerable.Range(0,6).Select(i=>new Candidate("test",100L<<20,100L<<20,null,null)).ToArray();
+        Assert(quick.Within(heads,0,348L<<20).Large==3&&quick.Within(heads,0,(348L<<20)-1).Large==2,"concurrency obeys exact disk budget");
+        Assert(quick.Within(heads,0,0).Large==1&&quick.Required(heads,0)==648L<<20,"insufficient space falls back to one");
         Assert(PackPlan.For(normal,false,DriveClass.Rotating,8)==new PackPlan(1,1),"rotating drive");
         Assert(PackPlan.For(normal,false,DriveClass.Unknown,8)==new PackPlan(3,3),"unknown drive");
         Assert(PackPlan.For(normal,false,DriveClass.Solid,1)==new PackPlan(1,1),"single core");
@@ -66,9 +75,9 @@ internal static partial class Program
             Rejected(()=>all.LargeOnly(0),"no zero cutoff");
             Rejected(()=>all.LargeOnly(1),"no unlisted cutoff");
             var attempted=all.Files.First(x=>x.Length==m);
-            all.NoSavings[attempted.Relative]=PackMode.Fast;
-            Assert(all.LargeOnly().DeferredCount==3,"no-savings entries not deferred");
-            all.NoSavings.Clear();
+            var withNote=all with{NoSavings=new Dictionary<string,PackMode>{{attempted.Relative,PackMode.Fast}}};
+            Assert(withNote.LargeOnly().DeferredCount==3,"no-savings entries not deferred");
+            Assert(withNote.Remaining(PackMode.Fast)==bytes-m&&all.Remaining(PackMode.Fast)==bytes,"snapshot totals are independent");
             using(var stop=new Job(_=>{})){
                 stop.Pause(true);
                 var queued=Maintenance.ChangeAsync(all.LargeOnly(),PackMode.Fast,false,stop,normal);

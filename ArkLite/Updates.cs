@@ -34,6 +34,10 @@ internal sealed partial class Launcher
         finally{feedChecked=true;checkingFeed=false;}
         if(updateLife.IsCancellationRequested)return;
         UpdateBeacon();if(updateOpen)Updates();
+        if(UpgradeOffered&&settings.NotifyReleases&&releaseNotice!=newest!.Number.Tag){
+            releaseNotice=newest.Number.Tag;
+            Announce("ARK Lite",L.S("Доступно обновление")+"   ·   "+newest.Number.Label);
+        }
     }
 
     void Updates()

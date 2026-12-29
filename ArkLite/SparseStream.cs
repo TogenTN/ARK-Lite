@@ -44,6 +44,22 @@ internal static class SparseStream
         return leftEmpty;
     }
 
+    // A replacement needs to clear previously nonzero data too. Unlike a fresh
+    // download, simply omitting a write is not enough to create the requested bytes.
+    internal static void WriteReplacement(FileStream file,long offset,ReadOnlySpan<byte> data)
+    {
+        if(offset<0||checked(offset+data.Length)>file.Length||!file.CanWrite)throw new InvalidDataException();
+        int pos=0;
+        var runs=ZeroBlocks(data,offset);
+        if(runs!=null)foreach(var (start,end) in runs){
+            if(start>pos)RandomAccess.Write(file.SafeFileHandle,data[pos..start],offset+pos);
+            var span=new ZeroRange{Start=offset+start,End=offset+end};
+            if(!ClearRange(file.SafeFileHandle,0x980c8,ref span,16,IntPtr.Zero,0,out _,IntPtr.Zero))
+                throw new Win32Exception(Marshal.GetLastWin32Error());
+            pos=end;
+        }
+        if(pos<data.Length)RandomAccess.Write(file.SafeFileHandle,data[pos..],offset+pos);
+    }
     internal static long Reclaim(FileStream file,byte[] expected,bool restore,Job job,Action<long> progress,Action checkIdle)
     {
         if(expected.Length!=20||!file.CanWrite||!file.CanRead)throw new InvalidDataException();
@@ -63,7 +79,7 @@ internal static class SparseStream
         for(long pos=0;pos<length;pos+=block.Length){
             job.WaitAsync().GetAwaiter().GetResult();
             int n=(int)Math.Min(block.Length,length-pos);
-            Read(pos,n);
+            job.Pace(n);Read(pos,n);
             hash.AppendData(block,0,n);
             var intervals=ZeroBlocks(block.AsSpan(0,n),pos);
             if(intervals!=null)foreach(var span in intervals)holes.Add((pos+span.Start,span.End-span.Start));

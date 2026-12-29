@@ -21,7 +21,7 @@ internal static partial class Program
         var app=ArkLite.Program.CreateApp();
         var ui=new Launcher(true);
         for(int i=0;i<Launcher.ExampleCount;i++){
-            ui.Example(i);Snap(ui.Page,(int)Ui.W,(int)Ui.H,"view-"+i+".png");
+            ui.Example(i);Snap(ui.Page,(int)Ui.W,(int)ui.Page.Height,"view-"+i+".png");
         }
         var c=new Canvas{Background=Ui.B(Ui.Bg),Width=128,Height=128};
         c.Logo(12,10,104);Snap(c,128,128,"icon.png");

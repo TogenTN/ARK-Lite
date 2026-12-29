@@ -14,9 +14,9 @@ internal static class Program
                 var ui=new Launcher(true);
                 for(int i=0;i<Launcher.ExampleCount;i++){
                     ui.Example(i);
-                    var size=new Size(Ui.W,Ui.H);
+                    var size=new Size(Ui.W,ui.Page.Height);
                     ui.Page.Measure(size);ui.Page.Arrange(new Rect(size));ui.Page.UpdateLayout();
-                    var frame=new System.Windows.Media.Imaging.RenderTargetBitmap((int)Ui.W,(int)Ui.H,96,96,System.Windows.Media.PixelFormats.Pbgra32);
+                    var frame=new System.Windows.Media.Imaging.RenderTargetBitmap((int)Ui.W,(int)ui.Page.Height,96,96,System.Windows.Media.PixelFormats.Pbgra32);
                     frame.Render(ui.Page);
                 }
                 L.Strict=true;
@@ -24,7 +24,7 @@ internal static class Program
                 foreach(var language in L.All){
                     L.Select(language.Id);
                     foreach(int page in Enumerable.Range(0,Launcher.ExampleCount)){
-                        ui.Example(page);var size=new Size(Ui.W,Ui.H);
+                        ui.Example(page);var size=new Size(Ui.W,ui.Page.Height);
                         ui.Page.Measure(size);ui.Page.Arrange(new Rect(size));ui.Page.UpdateLayout();
                     }
                 }
@@ -36,7 +36,11 @@ internal static class Program
                 application.Shutdown();return;
             }
             using var guard=new Mutex(true,Instance,out var fresh);
-            if(!fresh){MessageBox.Show(L.S("ARK Lite уже открыт. Переключись в окно лаунчера."),"ARK Lite");return;}
+            if(!fresh){
+                if(args is [LoginStart.Argument])return;
+                if(Launcher.WakeExisting())return;
+                MessageBox.Show(L.S("ARK Lite уже открыт. Переключись в окно лаунчера."),"ARK Lite");return;
+            }
             var app=CreateApp();
             string? file=args.Length==1&&args[0].EndsWith(".arklite",StringComparison.OrdinalIgnoreCase)?Path.GetFullPath(args[0]):null;
             var window=new Launcher(false,file);

@@ -7,8 +7,45 @@ internal static partial class Program {
     [STAThread]
     static int Main(string[] args) {
         try {
+            if(Path.GetFileName(Environment.ProcessPath)=="ArkAscendedServer.exe"&&Environment.GetEnvironmentVariable(CheckMarker)!=null)
+                return HostStub27(args).GetAwaiter().GetResult();
             var root = Path.GetFullPath("trial");
             Directory.CreateDirectory(root);
+            if(args is ["perf27",var scenario27,var folder27,var runs27]){Performance27(scenario27,folder27,int.Parse(runs27));return 0;}
+            if(args.FirstOrDefault()=="pack-speed27"){PackSpeed27(root,args).GetAwaiter().GetResult();return 0;}
+            if(args is ["local28",var client28,var background28]&&background28 is "rex" or "dawn"){
+                Local28(client28,background28=="rex");return 0;
+            }
+            if(args is ["tray28"]){Tray28();return 0;}
+            if(args is ["save28"]){SaveOnStop28(root).GetAwaiter().GetResult();return 0;}
+            if(args is ["help28"]){HelpAndHost28();return 0;}
+            if(args is ["studio28"]){Studio28(root);return 0;}
+            if(args is ["fast27"]){FastChecks27(root);return 0;}
+            if(args is ["hash-speed27"]){HashSpeed27(root).GetAwaiter().GetResult();return 0;}
+            if(args.Length is 1 or 2&&args[0]=="compat27"){Compatibility27(root,args.ElementAtOrDefault(1));return 0;}
+            if(args is ["auto27"]){Auto27(root);return 0;}
+            if(args is ["auto-cycle27"]){AutoCycle27(root).GetAwaiter().GetResult();return 0;}
+            if(args is ["auto-flow27"]){AutoFlow27(root).GetAwaiter().GetResult();return 0;}
+            if(args is ["auto-public27",var client27]){AutoMirror27(root,client27,true);return 0;}
+            if(args is ["auto-mirror27",var steamFolder]){AutoMirror27(root,steamFolder);return 0;}
+            if(args.FirstOrDefault()=="host27"){Host27(root).GetAwaiter().GetResult();return 0;}
+            if(args.FirstOrDefault()=="partial27"){Partial27(root).GetAwaiter().GetResult();return 0;}
+            if(args.FirstOrDefault()=="asa27"){Asa27(root);return 0;}
+            if(args.FirstOrDefault()=="safety27"){Safety27(root);return 0;}
+            if(args.FirstOrDefault()=="sparse27"){Sparse27(root);return 0;}
+            if(args.Length==2&&args[0]=="metadata27"){Metadata27(root,args[1]);return 0;}
+            if(args.Length==2&&args[0]=="worlds27"){Worlds27(root,args[1]);return 0;}
+            if(args.Length==2&&args[0] is "compress27" or "survey27"){Compress27(root,args[1],args[0]=="survey27");return 0;}
+            if(args.Length==2&&args[0]=="packed27"){Copy27(root,args[1],false,true);return 0;}
+            if(args.Length==2&&args[0]=="auto-packed27"){Copy27(root,args[1],false,true,automatic:true);return 0;}
+            if(args.Length==2&&args[0]=="full27"){Copy27(root,args[1],false,full:true);return 0;}
+            if(args.Length==2&&args[0]=="refresh27"){Copy27(root,args[1],false,refresh:true);return 0;}
+            if(args.Length==2&&args[0] is "inventory27" or "verify27"){Inspect27(args[1],args[0]=="verify27");return 0;}
+            if(args.Length==2&&args[0] is "copy27" or "model27"){Copy27(root,args[1],args[0]=="model27");return 0;}
+            if(args.FirstOrDefault()=="crash27"){Crash27(root);return 0;}
+            if(args.Length==4&&args[0]=="worker27"){Worker27(root,args);return 1;}
+            if(args.FirstOrDefault()=="patch27"){Patch27(root);return 0;}
+            if(args.Length==2&&args[0]=="read27"){Read27(root,args[1]);return 0;}
             if(args.FirstOrDefault()=="package24"){CheckPackageFile(root,args[1],args[2],args[3]);return 0;}
             if(args.FirstOrDefault()=="feed24"){
                 var item=GitHubFiles.Latest(CancellationToken.None).GetAwaiter().GetResult()??throw new InvalidDataException("No matching GitHub package");
@@ -23,6 +60,8 @@ internal static partial class Program {
             if(args.Length==2&&args[0]=="asa-trial26"){Trial26(root,args[1]);return 0;}
             if(args.FirstOrDefault()=="suite26"){Check26(root);return 0;}
             if(args.FirstOrDefault()=="asa26"){SuiteAsa26(root).GetAwaiter().GetResult();return 0;}
+            if(args.FirstOrDefault()=="login26"){LoginChecks(root);return 0;}
+            if(args.FirstOrDefault()=="room26"){CheckSpace26(root).GetAwaiter().GetResult();return 0;}
             if(args.FirstOrDefault()=="suite25"){Check25(root);return 0;}
             if(args.FirstOrDefault()=="suite24"){Check24(root);return 0;}
             if(args.FirstOrDefault()=="suite23"){PlanChecks23(root).GetAwaiter().GetResult();return 0;}
@@ -56,6 +95,22 @@ internal static partial class Program {
             if(args.FirstOrDefault()=="lang"){LanguageTests(args.Skip(1).ToArray());return 0;}
             if(args.FirstOrDefault()=="ui"){ExerciseScreen();return 0;}
             if(args.FirstOrDefault()=="handshake"){CheckHandshake().GetAwaiter().GetResult();return 0;}
+            if(args is ["snap28",var lang28,..var screens]){
+                var app=ArkLite.Program.CreateApp();L.Select(lang28);
+                var ui=new Launcher(true);
+                foreach(string t in screens){
+                    ui.Example(int.Parse(t));Snap(ui.Page,(int)Ui.W,(int)ui.Page.Height,"snap-"+lang28+t+".png");
+                }
+                app.Shutdown();return 0;
+            }
+            if(args is ["news28"]){
+                foreach(uint id in new[]{Catalog.App,AsaInstall.Id}){
+                    var feed=NewsFeed.Fetch(id,default).GetAwaiter().GetResult();
+                    Assert(feed.Length>0&&feed.All(x=>x.Id!=0&&x.Title.Length>0),"Steam feed");
+                    Console.WriteLine($"Steam · {id} · {feed.Length} announcements · latest {feed[0].Stamp:yyyy-MM-dd}");
+                }
+                return 0;
+            }
             if(args.FirstOrDefault()=="preview"){Preview();return 0;}
             if(args.FirstOrDefault()=="scenario"){Scenario(root,args.ElementAtOrDefault(1)).GetAwaiter().GetResult();return 0;}
             if(args.FirstOrDefault()=="disk24"){

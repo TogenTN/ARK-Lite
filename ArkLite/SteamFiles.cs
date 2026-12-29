@@ -109,7 +109,7 @@ internal static class SteamFiles
         Process[] procs=Process.GetProcessesByName(name);
         try{return procs.Length>0;}finally{foreach(var p in procs)p.Dispose();}
     }
-    internal static bool GameActive()=>Running("ShooterGame")||Running("ShooterGame_BE")||Running("ShooterGameServer");
+    internal static bool GameActive()=>GameActivity.Read().Evolved;
     internal static void EnsureQuiet(Installed initial)
     {
         if(GameActive())throw new IOException(L.S("Закрой ARK и локальный сервер на время сжатия."));
@@ -117,17 +117,20 @@ internal static class SteamFiles
         if(now is null||now.Mark!=initial.Mark||!now.Complete||initial.Lib.IsTransferring)
             throw new IOException(L.S("Steam изменил состояние установки. Дождись завершения обновления и продолжи."));
     }
-    internal static void EnsureFresh(Library selected)
+    internal static void EnsureFresh(Library selected,bool readyToRegister=false)
     {
-        if((selected.IsAsa?AsaInstall.Active():GameActive())||Running("steam"))throw new IOException(L.S("Для установки по частям выйди из настольного Steam через меню Steam → Выход и закрой ARK. Повтори попытку."));
+        var active=GameActivity.Read();
+        if(active.Steam||(selected.IsAsa?active.Ascended:active.Evolved))throw new IOException(L.S("Для установки по частям выйди из настольного Steam через меню Steam → Выход и закрой ARK. Повтори попытку."));
         var libs=Libraries(Root()).Select(l=>l.For(selected.AppId)).ToList();
         if(!libs.Contains(selected))throw new IOException(L.S("Steam больше не видит эту библиотеку."));
         if(libs.Any(l=>File.Exists(l.Acf)||l.IsTransferring))throw new IOException(L.S("Steam уже устанавливает ARK или игра найдена. Продолжи через обычный Steam."));
-        selected.ReadyForNew();
+        selected.ReadyForNew(readyToRegister&&selected.IsAsa&&AsaDelivery.Pending(selected));
     }
     internal static void Open(string uri)
     {
         if(!uri.StartsWith("steam://",StringComparison.Ordinal))throw new ArgumentException();
+        if(Libraries(Root()).Any(Delta.PatchLedger.Pending))
+            throw new IOException(L.S("Сначала заверши обновление Ascended или верни прежнюю версию."));
         Process.Start(new ProcessStartInfo(uri){UseShellExecute=true})?.Dispose();
     }
 }

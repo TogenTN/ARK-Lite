@@ -9,7 +9,7 @@ internal sealed record AsaReceipt(uint Build,string ManifestIds,AsaPackage[] Pac
     internal static void Save(Library lib,TransferPlan plan)
     {
         if(!plan.Selection.Ascended||!lib.IsAsa)throw new InvalidDataException();
-        var list=plan.Files.Where(f=>AsaWrite.Asset(f.Name,f.Length)).Select(f=>new AsaPackage(Path.GetFileName(f.Name),f.Length,f.Digest)).ToArray();
+        var list=plan.Files.Where(f=>AsaWrite.Asset(f.Name,f.Length)).Select(f=>new AsaPackage(Path.GetFileName(f.Name),f.Length,f.Digest,f.Depot)).ToArray();
         if(list.Length>2048)return;
         var state=new AsaReceipt(plan.Build,Index(plan.Depots.Select(d=>(d.Pack.Depot,d.Gid))),list);
         string path=FileName(lib.Apps);

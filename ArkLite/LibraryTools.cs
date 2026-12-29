@@ -6,9 +6,11 @@ internal static class SmartPack
     internal static PackMode For(PackMode selected,string name,long bytes)
     {
         if(selected!=PackMode.Smart)return selected;
-        string ext=Path.GetExtension(name).ToLowerInvariant();
-        if(bytes<=128*1024||ext is ".locres" or ".sm4" or ".sm5" or ".splt")return PackMode.Fast;
-        if(bytes<2L*1024*1024||ext is ".umap" or ".uexp" or ".level")return PackMode.Balanced;
+        if(bytes<=128*1024)return PackMode.Fast;
+        var ext=Path.GetExtension(name.AsSpan());
+        const StringComparison ci=StringComparison.OrdinalIgnoreCase;
+        if(ext.Equals(".locres",ci)||ext.Equals(".sm4",ci)||ext.Equals(".sm5",ci)||ext.Equals(".splt",ci))return PackMode.Fast;
+        if(bytes<2L*1024*1024||ext.Equals(".umap",ci)||ext.Equals(".uexp",ci)||ext.Equals(".level",ci))return PackMode.Balanced;
         return PackMode.Max;
     }
     internal static double Estimate(uint depot,double fast,double balanced,double max)

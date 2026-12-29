@@ -14,6 +14,25 @@ internal sealed class DirectoryIndex
     internal readonly record struct Item(string Name,FileAttributes Attr,long Length,long Disk,long Modified,ulong Id,uint Tag);
     readonly byte[] buffer=new byte[65536];
     internal readonly List<Item> Items=new(128);
+    internal void Read(string path)
+    {
+        if(List(path))return;
+        // Discard incomplete native batches and ask the framework to enumerate
+        // from the beginning. Disk = -1 forces a per-file allocation query.
+        Items.Clear();
+        foreach(var data in new DirectoryInfo(path).EnumerateFileSystemInfos()){
+            long length=data is FileInfo fi?fi.Length:0;
+            Items.Add(new(data.Name,data.Attributes,length,-1,0,0,0));
+        }
+    }
+    internal static Delta.Stamp FolderIdentity(string path)
+    {
+        PathRules.CheckNoLinks(path);
+        using var h=CreateFileW(Storage.Long(path),1,7,IntPtr.Zero,3,0x02200000,IntPtr.Zero);
+        if(h.IsInvalid)throw new Win32Exception(Marshal.GetLastWin32Error());
+        var id=Storage.EnsureLocation(h,path);
+        return new(id.Volume,id.Id);
+    }
     internal bool List(string path)
     {
         Items.Clear();

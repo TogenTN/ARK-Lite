@@ -7,9 +7,31 @@ internal static class AsaCompare
 {
     sealed record Entry(long Size,byte[] Hash);
     sealed record Index(DateTime Created,Dictionary<string,Entry> Entries);
-    sealed record Cached(uint Id,ulong Gid,string Path,DateTime When);
+    // Only the read-only file catalog is shared. Patch and transfer plans
+    // continue to load all chunk coordinates and validate them independently.
+    // A filename and a timestamp alone cannot detect an in-place replacement.
+    readonly record struct CatalogKey(uint Id,ulong Gid,string Digest);
+    const int MaxIndexes=48, MaxCatalogCost=12<<20;
+    static readonly object gate=new();
+    static readonly Dictionary<CatalogKey,Index> indexes=[];
+    static readonly Queue<(CatalogKey Key,long Cost)> order=[];
+    static long cost;
+    static Index Remember(CatalogKey key,Index index,long size)
+    {
+        if(size>MaxCatalogCost)return index;
+        lock(gate){
+            if(indexes.TryGetValue(key,out var found))return found;
+            while((indexes.Count>=MaxIndexes||cost+size>MaxCatalogCost)&&order.TryDequeue(out var old)){
+                indexes.Remove(old.Key);cost-=old.Cost;
+            }
+            indexes.Add(key,index);
+            order.Enqueue((key,size));cost+=size;
+            return index;
+        }
+    }
+    internal sealed record Cached(uint Id,ulong Gid,string Path,DateTime When);
     const int MaxManifest=48*1024*1024;
-    static Cached[] Locate(string? client,AsaInstall game,CancellationToken ct)
+    internal static Cached[] Locate(string? client,AsaInstall game,CancellationToken ct)
     {
         if(string.IsNullOrWhiteSpace(client))return [];
         var root=Path.Combine(client,"depotcache");
@@ -36,9 +58,14 @@ internal static class AsaCompare
             ct.ThrowIfCancellationRequested();
             using var stream=SingleFile.OpenStable(file.Path);
             if(stream.Length is <32 or >MaxManifest)return null;
-            var meta=DepotManifest.Deserialize(stream);
-            if(meta.DepotID!=file.Id||meta.ManifestGID!=file.Gid||meta.FilenamesEncrypted||meta.Files is not {Count:>0 and <150000})return null;
+            var fingerprint=new CatalogKey(file.Id,file.Gid,Convert.ToHexString(Hashing.Hash(stream,HashAlgorithmName.SHA256,ct)));
+            ct.ThrowIfCancellationRequested();
+            lock(gate)if(indexes.TryGetValue(fingerprint,out var index))return index;
+            stream.Position=0;
+            var meta=AsaManifestView.Read(stream,ct);
+            if(meta==null||meta.Depot!=file.Id||meta.Manifest!=file.Gid)return null;
             var rows=new Dictionary<string,Entry>(StringComparer.OrdinalIgnoreCase);
+            long size=256;
             foreach(var item in meta.Files){
                 ct.ThrowIfCancellationRequested();
                 if(item.Flags.HasFlag(EDepotFileFlag.Directory))continue;
@@ -47,8 +74,9 @@ internal static class AsaCompare
                 string key=item.FileName.Replace('/','\\');
                 PathRules.CheckRelative(key);
                 if(!rows.TryAdd(key,new((long)item.TotalSize,item.FileHash)))return null;
+                size+=224+2*key.Length;
             }
-            return new(meta.CreationTime,rows);
+            return Remember(fingerprint,new(meta.Created,rows),size);
         }catch(Exception e)when(e is not OperationCanceledException and not OutOfMemoryException){return null;}
     }
     internal static AsaReport Scan(AsaInstall game,string? client,CancellationToken ct,Action<int,int>? progress=null)
@@ -74,7 +102,7 @@ internal static class AsaCompare
             if(current!=null){
                 foreach(var (path,entry) in current.Entries){
                     if(string.Equals(Path.GetDirectoryName(path),AsaInstall.Packages,StringComparison.OrdinalIgnoreCase))
-                        packages.Add(new(Path.GetFileName(path),entry.Size,entry.Hash));
+                        packages.Add(new(Path.GetFileName(path),entry.Size,entry.Hash.ToArray(),depot.Id));
                 }
                 if(previous!=null&&previous.Created<current.Created){
                     delta=0;

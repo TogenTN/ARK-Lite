@@ -58,12 +58,12 @@ internal sealed partial class Launcher
             }
         };
         if(load!=null)livePaint(load);
-        c.Tile(L.S("Графика и FPS"),L.S("Профиль по возможностям ПК и возврат настроек"),"monitor",36,402,516,108,Graphics);
-        c.Tile(L.S("Моды Steam"),L.S("Поиск, наборы и порядок загрузки модов"),"package",568,402,516,108,()=>ModsPage(),colors[1]);
-        c.Tile(L.S("Сохранения"),L.S("Копии миров, персонажей и племён"),"save",36,526,516,108,()=>Backups(),colors[1]);
-        c.Tile(L.S("Очистка диска"),L.S("Старые журналы, лишние карты и моды"),"broom",568,526,516,108,AnalyzeDust,Gold);
-        c.Tile(L.S("Анализ диска"),L.S("Игра, карты, моды и сохранения"),"disk",36,650,516,108,DiskTool,Gold);
-        c.Tile("Steam Lite",L.S("Проверить и сжать ресурсы других игр"),"grid",568,650,516,108,()=>GameList(),Mint);
+        c.ShortTile(L.S("Графика и FPS"),L.S("Профиль по возможностям ПК и возврат настроек"),"monitor",36,402,516,108,Graphics);
+        c.ShortTile(L.S("Моды Steam"),L.S("Поиск, наборы и порядок загрузки модов"),"package",568,402,516,108,()=>ModsPage(),colors[1]);
+        c.ShortTile(L.S("Сохранения"),L.S("Копии миров, персонажей и племён"),"save",36,526,516,108,()=>Backups(),colors[1]);
+        c.ShortTile(L.S("Очистка диска"),L.S("Старые журналы, лишние карты и моды"),"broom",568,526,516,108,AnalyzeDust,Gold);
+        c.ShortTile(L.S("Анализ диска"),L.S("Игра, карты, моды и сохранения"),"disk",36,650,516,108,DiskTool,Gold);
+        c.ShortTile("Steam Lite",L.S("Проверить и сжать ресурсы других игр"),"grid",568,650,516,108,()=>GameList(),Mint);
     }
     void MetricsWindow()
     {

@@ -30,7 +30,14 @@ internal sealed record TransferPlan(Selection Selection,uint Build,Published[] D
                 if(entry.Flags.HasFlag(EDepotFileFlag.Directory)){directories.Add(name);continue;}
                 var length=checked((long)entry.TotalSize);
                 if(entry.FileHash is not {Length:20})throw new InvalidDataException(L.S("Отсутствует контрольная сумма Steam."));
-                var parts=entry.Chunks.OrderBy(x=>x.Offset).ToArray();
+                // Steam usually sends chunks in offset order. Avoid allocating sort
+                // keys and a permutation for every large container in that case.
+                var parts=entry.Chunks.ToArray();
+                for(int i=1;i<parts.Length;i++){
+                    if(parts[i-1].Offset<=parts[i].Offset)continue;
+                    Array.Sort(parts,static (left,right)=>left.Offset.CompareTo(right.Offset));
+                    break;
+                }
                 long pos=0;
                 foreach(var part in parts){
                     if(part.Offset!=(ulong)pos||part.ChunkID is not {Length:20}||part.UncompressedLength is 0 or >16777216)
@@ -129,7 +136,7 @@ internal static class Handover
         }
         End();return sb.ToString();
     }
-    internal static void Publish(Library lib,TransferPlan plan,ulong owner,Dictionary<string,FileIdentity> receipts,Job job,Action ensureSteamClosed)
+    internal static void Publish(Library lib,TransferPlan plan,ulong owner,Dictionary<string,FileIdentity> receipts,Job job,Action ensureSteamClosed,Action? moved=null)
     {
         ensureSteamClosed();
         lib.ReadyForNew();
@@ -156,16 +163,28 @@ internal static class Handover
         }
         if(count!=expected.Count)throw new IOException(L.S("Есть недостающие файлы. Возобнови установку."));
         job.Token.ThrowIfCancellationRequested();
-        if(plan.Selection.Ascended)AsaReceipt.Save(lib,plan);
-        var temp=Path.Combine(lib.Work,Guid.NewGuid().ToString("N")+".acf.tmp");
-        using(var writer=new StreamWriter(new FileStream(temp,FileMode.CreateNew,FileAccess.Write,FileShare.None),new UTF8Encoding(false)))
-            writer.Write(Metadata(plan,owner));
+        if(plan.Selection.Ascended){
+            AsaReceipt.Save(lib,plan);
+            // A local index is optional. A new depot layout must not prevent a verified fresh install.
+            try{Delta.PatchIndex.SaveCurrent(lib,plan);}
+            catch(Exception e)when(e is IOException or InvalidDataException or UnauthorizedAccessException or Win32Exception){}
+        }
+        var transferId=Guid.NewGuid();
+        var temp=Path.Combine(lib.Work,transferId.ToString("N")+".acf.tmp");
+        var record=Encoding.UTF8.GetBytes(Metadata(plan,owner));
+        using(var stream=new FileStream(temp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){
+            stream.Write(record);stream.Flush(true);
+        }
         ensureSteamClosed();
         lib.ReadyForNew();
         var common=Path.Combine(lib.Apps,"common");
         Directory.CreateDirectory(common);
         PathRules.CheckNoLinks(common);PathRules.CheckNoLinks(lib.Stage);
         job.Token.ThrowIfCancellationRequested();
+        if(lib.IsAsa){
+            AsaDelivery.Commit(lib,transferId,plan,receipts,record,ensureSteamClosed,moved);
+            return;
+        }
         Directory.Move(lib.Stage,lib.Game);
         try{
             if(File.Exists(lib.Acf))throw new IOException(L.S("Steam начал установку ARK."));

@@ -1,37 +1,29 @@
-<p align="center">
-  <a href="README.md">English guide</a> · <a href="README.ru.md">Инструкция на русском</a>
-</p>
+<p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a></p>
 
-# ARK Lite 2.6 Beta 1
+# ARK Lite 2.8 Beta 3
 
 <p align="center">
-  <a href="https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip"><img src="docs/download.svg" width="384" alt="Download ARK Lite for Windows · Скачать ARK Lite для Windows — ZIP, 87 МБ"></a><br>
-  <sub>Windows 10 / 11 x64 &nbsp; · &nbsp; NTFS &nbsp; · &nbsp; <a href="https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip">ARK-Lite-2.6-Windows-x64.zip</a></sub><br>
-  <sub><a href="https://github.com/TogenTN/ARK-Lite/attestations/88040149">GitHub attestation · Подтверждение GitHub</a> &nbsp; · &nbsp; <a href="SIGNING.md">Code signing policy</a> &nbsp; · &nbsp; <a href="SIGNING.md#проверка-файлов">Как проверить файлы</a></sub>
+  <a href="https://github.com/TogenTN/ARK-Lite/releases/download/v2.8.0-beta.3/ARK-Lite-2.8-Windows-x64.zip"><img src="docs/download.svg" width="384" alt="Download ARK Lite for Windows · Скачать для Windows"></a><br>
+  <a href="https://github.com/TogenTN/ARK-Lite/releases/download/v2.8.0-beta.3/ARK-Lite-2.8-Windows-x64.zip">Download ZIP · Скачать ZIP</a>
+  &nbsp; · &nbsp; <a href="https://github.com/TogenTN/ARK-Lite/releases/tag/v2.8.0-beta.3">Release · Релиз</a>
 </p>
+
+Windows 10 / 11 x64 · NTFS · Steam · [SHA-256 and GitHub verification](SIGNING.md#verify-28-beta-3)
 
 ## Первый запуск
 
-1. Нажми **Скачать** выше. Вход в GitHub не нужен. Сама игра нужна в Steam.
-2. Открой загрузки браузера через <kbd>Ctrl</kbd> + <kbd>J</kbd>. Нажми значок папки рядом с архивом.
-3. Нажми правой кнопкой на ZIP → **Извлечь всё**. Выбери новую папку вне игры.
-4. Открой папку и дважды нажми **`ArkLite.exe`**. Оставь все семь файлов вместе.
+1. Нажми **Скачать ZIP**. В браузере нажми **Ctrl + J**, если не знаешь, где архив.
+2. Выбери **Извлечь всё**. Распакуй в новую папку вне игры, оставь все семь файлов вместе.
+3. Запусти **ArkLite.exe**. Нажми **Ctrl + L**, чтобы поменять язык.
+4. Для автосохранения открой **Ascended → Локальный сервер → Запустить сервер**. Включи **Сохранять при остановке**. После игры нажми **Остановить сервер → Сохранить и остановить**.
 
-**Видишь только папки с кодом?** Через зелёную кнопку **Code** скачиваются исходники. Используй кнопку **Скачать** вверху этой страницы. Если Windows скрывает расширения, ищи приложение **ArkLite**.
-
-Чтобы сменить язык, нажми **Ctrl + L**. У этой беты пока нет подписи издателя для Windows. Оставь защиту Windows включённой и сделай копию важных миров.
+[Инструкция по игре, серверу и обновлениям](docs/ru/Start.txt). Нужна своя лицензия ARK в Steam. Для сжатия и локального сервера вход через лаунчер не требуется. Бета без подписи издателя Windows.
 
 ## First launch
 
-1. Click **Download** above. No GitHub account is required. You need the game on Steam.
-2. Press <kbd>Ctrl</kbd> + <kbd>J</kbd> in your browser and click the folder icon beside the ZIP.
-3. Right-click the ZIP → **Extract All**. Choose a new folder outside the game.
-4. Open the folder and double-click **`ArkLite.exe`**. Keep all seven files together.
+1. Choose **Download ZIP**. Press **Ctrl + J** in the browser to find the download.
+2. Choose **Extract All**. Use a new folder outside the game and keep all seven files together.
+3. Open **ArkLite.exe**. Press **Ctrl + L** to change the language.
+4. In **Ascended → Local server → Start server**, enable **Save on stop**. When finished, choose **Stop server → Save and stop**.
 
-**Only seeing code folders?** GitHub’s green **Code** button downloads the source. Use **Download** at the top of this page. If Windows hides extensions, look for the **ArkLite** application.
-
-Press **Ctrl + L** to change language. Windows may show an unknown publisher for this beta. Leave Windows security on and back up your saves.
-
----
-
-[Release notes · О релизе](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.6.0-beta.1) &nbsp; · &nbsp; [SHA-256](https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/SHA256SUMS.txt) &nbsp; · &nbsp; [Feedback · Отзывы](https://github.com/TogenTN/ARK-Lite/issues/1)
+[Game, server and update guide](docs/en/Start.txt). You need your own copy of ARK on Steam. Local compression and hosting require no sign-in through ARK Lite. This beta has no Windows publisher signature.

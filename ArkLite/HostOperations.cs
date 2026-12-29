@@ -85,7 +85,7 @@ internal sealed partial class Launcher
                 if(stamp!=null&&stamp!=LocalProfile.Stamp(root,plan))throw new IOException(L.S("Состояние изменилось"));
                 if(restart)CheckLaunch(running);
                 job.Token.ThrowIfCancellationRequested();
-                if(running!=null)await HostActions.Stop(running,old,plan.ConsolePort,secret,job);
+                if(running!=null)await HostActions.Stop(running,old,plan.ConsolePort,secret,job,secret.Length>0?WorldWrite.Evolved(root,plan):null);
                 job.Token.ThrowIfCancellationRequested();
                 if(stopOnly)return ()=>{mine=null;activeWorld=null;Draw();Info(L.S("Сервер остановлен"),L.S("Процесс выделенного сервера завершился."));};
                 if(CheckLaunch(null).Count>0){

@@ -27,16 +27,44 @@ internal readonly record struct PackPlan(int Large,int Small)
             return output[8] switch{0=>DriveClass.Solid,1=>DriveClass.Rotating,_=>DriveClass.Unknown};
         }catch(Exception e)when(e is Win32Exception or IOException or UnauthorizedAccessException or NotSupportedException){return DriveClass.Unknown;}
     }
-    internal static PackPlan For(Safety policy,bool restore,DriveClass disk,int cores)
+    internal static PackPlan For(Safety policy,bool restore,DriveClass disk,int cores,PackMode mode=PackMode.Max)
     {
         if(!policy.Tune||policy.Parallelism<=1||restore||disk==DriveClass.Unknown)
             return new(policy.Parallelism,policy.Parallelism);
         if(disk==DriveClass.Rotating)return new(1,1);
         int workers=Math.Clamp(cores,1,8);
-        return new(Math.Min(workers,policy.Parallelism),Math.Min(workers,6));
+        // Fast WOF benefits from more in-flight files on an SSD. The denser
+        // codecs need substantially more CPU with little gain from extra lanes.
+        int large=Math.Min(workers,policy.Parallelism);
+        if(mode==PackMode.Fast&&workers>=6)large=Math.Max(large,workers-2);
+        return new(large,Math.Min(workers,6));
     }
-    internal static PackPlan Select(Safety policy,bool restore,string folder)=>
-        For(policy,restore,policy.Tune&&!restore&&policy.Parallelism>1?Detect(folder):DriveClass.Unknown,Environment.ProcessorCount);
+    internal static PackPlan Select(Safety policy,bool restore,string folder,PackMode mode=PackMode.Max)=>
+        For(policy,restore,policy.Tune&&!restore&&policy.Parallelism>1?Detect(folder):DriveClass.Unknown,Environment.ProcessorCount,mode);
+
+    internal long Required(Candidate[] largestFirst,long smallHead)
+    {
+        long head=0;
+        for(int i=0;i<Math.Min(Large,largestFirst.Length);i++)head+=largestFirst[i].Length;
+        long padding=Math.Max(32L<<20,SingleFile.Padding*Math.Max(Large,Small));
+        return checked(Math.Max(head,smallHead)+padding);
+    }
+    internal PackPlan Within(Candidate[] largestFirst,long smallHead,long available)
+    {
+        var chosen=this;
+        while(chosen.Large>1&&chosen.Required(largestFirst,smallHead)>available)
+            chosen=chosen with{Large=chosen.Large-1};
+        return chosen;
+    }
+
+    // A nearly full drive can often fit one transform but not a parallel batch.
+    // Free space with the largest files that fit, then try the rest in increasing size.
+    internal static Candidate[] OnTightDisk(Candidate[] files,long available)
+    {
+        long limit=available-SingleFile.Padding;
+        return files.Where(f=>f.Length<=limit).OrderByDescending(f=>f.Length)
+            .Concat(files.Where(f=>f.Length>limit).OrderBy(f=>f.Length)).ToArray();
+    }
 }
 
 internal static class ExpressScope

@@ -23,7 +23,7 @@ internal static partial class Program
     {
         using var cancel=new CancellationTokenSource(TimeSpan.FromSeconds(110));
         await using var s=new SteamSession();
-        await s.PublicInfoTestAsync(cancel.Token);
+        await s.PublicInfoAsync(cancel.Token,includeServers:true);
         Console.WriteLine($"Public metadata only. TLS Steam CDN choices: {s.ServerCount}");
         foreach(Branch b in Enum.GetValues<Branch>()){
             var sel=new Selection(b,PackMode.Max,Catalog.Packs.Where(x=>x.Supports(b)).Select(x=>x.Depot).ToArray());

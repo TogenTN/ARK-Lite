@@ -6,16 +6,16 @@ namespace ArkLite;
 
 internal sealed partial class Launcher
 {
-    void RateEditor(ServerPlan plan,int firstGroup=0)
+    void RateEditor(ServerPlan plan,int firstGroup=0,Action<ServerPlan>? accept=null,Action? back=null,string? area=null)
     {
         var draft=new RateDraft(plan);
-        bool running=preview?previewServer:ServerRoot is {} root&&LocalServer.Find(root)!=null;
+        bool running=accept==null&&(preview?previewServer:ServerRoot is {} root&&LocalServer.Find(root)!=null);
         void Render(int group)
         {
-            var c=Dialog(L.S("Рейты и разведение"),968,722);
+            var c=Dialog(L.S("Рейты и разведение"),968,722,back);
             var groups=WorldRates.Groups;
             string[] icons=["fast","leaf","people","game","maps","balance","balance"];
-            c.T(plan.Info.World.Label+"   ·   "+plan.Save,32,66,875,15,Sub,500);
+            c.T(area??plan.Info.World.Label+"   ·   "+plan.Save,32,66,875,15,Sub,500);
             var fields=new TextBox[6];
             var alert=c.T("",31,584,898,15,Danger,600,TextAlignment.Left,43,true);
             bool CommitPage()
@@ -49,7 +49,7 @@ internal sealed partial class Launcher
                     var button=profileBar.Hit(presets[n],i*134,0,126,43,()=>{draft.Preset(n);Render(0);},
                         n==active?Deep:Card,n==active?Mint:Line);
                     button.Face().T(presets[n],4,10,118,15,n==active?Mint:Sub,600,TextAlignment.Center);
-                    button.ToolTip=string.Join("\n",RateDraft.Presets[n].Select((v,k)=>Rates.Titles[k]+"  ×"+v.ToString("0.##",L.Culture)));
+                    button.Hint(string.Join("\n",RateDraft.Presets[n].Select((v,k)=>Rates.Titles[k]+"  ×"+v.ToString("0.##",L.Culture))));
                 }
             }
             if(group==0)Presets(draft.Selected);
@@ -58,13 +58,14 @@ internal sealed partial class Launcher
                 int id=group*6+i;
                 var item=WorldRates.Items[id];
                 double y=171+i*57;
-                c.T(item.Title,273,y+10,229,16,Text,550).ToolTip=item.Key;
+                var help=RateHelp.For(item);
+                c.T(item.Title,273,y+10,229,16,Text,550).Hint(help);
                 var value=draft.Get(id);
                 string Format(decimal n)=>n.ToString("0.######",L.Culture);
                 var box=c.Field("",Format(value),821,y,113,16);
                 fields[i]=box;
                 box.HorizontalContentAlignment=HorizontalAlignment.Center;
-                AutomationProperties.SetName(box,item.Title);box.ToolTip=item.Key;
+                AutomationProperties.SetName(box,item.Title);box.Hint(help);
                 var slider=c.At(new Slider{
                     Style=(Style)Application.Current.FindResource("RateSlider"),
                     Minimum=0,Maximum=(double)item.Range,Value=(double)Math.Min(item.Range,value),
@@ -72,7 +73,7 @@ internal sealed partial class Launcher
                     SmallChange=(double)item.Step,LargeChange=(double)item.Step*5,
                     Foreground=B(Mint)},510,y+2,287,38);
                 AutomationProperties.SetName(slider,item.Title);
-                slider.ToolTip=item.Key;
+                slider.Hint(help);
                 bool sync=false;
                 void SyncPreset(){
                     if(group==0){
@@ -104,21 +105,22 @@ internal sealed partial class Launcher
                 2 or 3=>L.S("Входящий урон ниже 1 уменьшает получаемый урон."),
                 4=>L.S("Скорость выше 1 сокращает фазу суток. Предел сложности 0 оставляет выбор игре."),
                 _=>L.S("Прибавка за одно очко уровня. Значения для приручённых дино могут отличаться от 1.")};
-            c.Para(hint,274,519,659,58,14,Sub);
+            c.Para(hint,274,519,659,61,16,Sub);
             bool single=draft.SinglePlayer==true;
             var option=c.Hit(L.S("Бонусы одиночной игры"),28,538,205,41,()=>{
                 if(CommitPage()){draft.SinglePlayer=!single;Render(group);}
-            }).Face();
+            }).Hint(L.S("Бонусы одиночной игры дополнительно меняют часть множителей.")).Face();
             option.Toggle(4,10,single);option.T(L.S("Бонусы соло"),58,8,143,15,single?Mint:Sub,600);
-            option.ToolTip="bUseSingleplayerSettings";
             if(plan.RatesUnconfirmed)alert.Text=L.S("Вместо неизвестных значений указано 1. Проверь все рейты перед сохранением.");
             else if(single){alert.Text=L.S("Бонусы одиночной игры дополнительно меняют часть множителей.");alert.Foreground=B(Gold);}
             else if(running){alert.Text=L.S("Сервер работает. Изменения вступят в силу после перезапуска.");alert.Foreground=B(Gold);}
             c.Rule(30,629,908);
-            c.Action(L.S("Отмена"),30,647,159,49,Dismiss);
-            c.T(L.S("Применится при следующем запуске"),209,661,411,14,Sub,500);
+            c.Action(L.S("Отмена"),30,647,159,49,back??Dismiss);
+            c.T(L.S("Применится при следующем запуске"),209,659,411,16,Sub,500);
             c.Action(L.S("Сохранить рейты"),643,647,294,49,()=>{
-                if(CommitPage()){KeepHost(draft.Build());Draw();}
+                if(!CommitPage())return;
+                if(accept!=null)accept(draft.Build());
+                else {KeepHost(draft.Build());Draw();}
             },"check",true);
         }
         Render(firstGroup);

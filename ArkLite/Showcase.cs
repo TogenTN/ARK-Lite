@@ -1,13 +1,19 @@
 namespace ArkLite;
 internal sealed partial class Launcher
 {
-    internal const int ExampleCount=117;
+    internal const int ExampleCount=226;
+    bool exampleAutoSave,exampleReset;
+    HostPhase? phaseExample;
+    bool exampleRcon;
+    string exampleAmount="";
+    long? exampleFree;
+    bool exampleResume;
     static AsaList DemoAsa()
     {
         long[] changes=[204769201955,8778992173,6781798664,5323180022,8431339982,12025454661,21243239800,19098752049,7378572999,25445263418];
         var parts=AsaCatalog.Packs.Where(p=>p.Depot!=2849450).Select((p,i)=>
             new AsaPart(new(p.Depot,1,p.Size(Branch.Public),p.Dlc),changes[i],3)).ToArray();
-        var game=new AsaInstall(new(@"F:\SteamLibrary"),27640054,4,372124472279,1440620784,319275795723,319275795723,
+        var game=new AsaInstall(new(@"F:\SteamLibrary",AsaInstall.Id),27640054,4,372124472279,1440620784,319275795723,319275795723,
             parts.Select(p=>p.Depot).ToArray(),27640054,true);
         var items=new[]{1498353894L,202843583712L,596588048L}.Select((bytes,i)=>
             new AsaItem("demo",new("demo",bytes,[]),new(1,1,1,bytes,100),i==2?530000000:bytes,
@@ -43,6 +49,10 @@ internal sealed partial class Launcher
     bool previewServer;
     void ResetExample2()
     {
+        phaseExample=null;exampleRcon=exampleAutoSave=exampleReset=false;follow=null;invalidFollow=false;auto=false;asaMeasured=null;style=new();timeline=new([]);timelineFault=false;deskGame=null;deskList=null;deskError=deskRecover=deskScanFailed=deskTransfer=false;
+        asaChoice=null;asaReport=AsaReportState.Off;asaInvalid=asaUnread=false;asaChecked=null;asaPassive=null;
+        auxiliary=false;allowPause=true;refreshAfterDialog=false;
+        exampleLoginStart=false;exampleFree=null;exampleResume=false;exampleAmount="";
         lastMap=null;lastFailure=null;lastInventory=null;historyUnavailable=false;
         lobbyShare=null;declaredReady=false;newest=null;feedError=feedChecked=checkingFeed=false;
         contacts.Dispose();contacts=new(ContactBook.Empty,_=>{});demoPeople=null;seeFavorites=false;
@@ -86,6 +96,17 @@ internal sealed partial class Launcher
             if(screen==50){page=Deck.Friends;demoNoVpn=true;friends.Clear();friend=null;}
             if(screen==51){page=Deck.Game;packTarget=Target(installed!);}
             if(screen==37){home=false;installed=null;mode=PackMode.Max;}
+            if(screen is 117 or 118 or 119 or 120){
+                home=false;installed=null;mode=PackMode.Balanced;
+                exampleFree=screen==119?16_000_000_000:96_000_000_000;
+                staged=screen is 118 or 119;exampleResume=screen==119;
+            }
+            if(screen==121)exampleFree=187_000_000_000;
+            if(screen is >=124 and <=130){
+                exampleFree=screen==125?92_800_000_000:36_000_000_000;
+                exampleAmount=screen switch{124=>"38.5",125=>"129",126=>"20",_=>""};
+                if(screen is 128 or 129)installed=installed! with{Flags=6,Expected=1_500_000_000,ToStage=40_000_000_000};
+            }
             if(screen==40)previewServer=true;
             if(screen is 34 or 70 or 71 or 91 or 92 or 93 or 98 or 99){
                 installed=installed! with {
@@ -97,6 +118,8 @@ internal sealed partial class Launcher
             if(screen==39){demoNoVpn=true;friends.Clear();friend=null;}
             if(screen==41)scriptHint="ARK_TheIsland.bat";
         }
+        if(screen>=195){StudioSample(screen);return;}
+        if(screen is >=145 and <=151){style=new(Ascended:true);deskList=DemoAsa();deskGame=deskList.Game;}
         if(screen is >=52 and <=64 or 72 or 73 or 74){
             page=Deck.Friends;
             if(screen!=56){
@@ -119,7 +142,7 @@ internal sealed partial class Launcher
                 if(screen==60)contacts.Request(FriendCode.Create(System.Net.IPAddress.Parse("192.0.2.43")).Encode());
             }
         }
-        if(screen is >=65 and <=69){
+        if(screen is >=65 and <=69 or 124){
             page=Deck.Game;mode=PackMode.Fast;
             var example=new List<Candidate>();
             void Group(int count,long bytes,PackMode? prior=null){
@@ -141,8 +164,8 @@ internal sealed partial class Launcher
             var v=build.Beta==0?build with{Patch=build.Patch+1}:build with{Beta=build.Beta+1};
             newest=new(v,new(LiteRelease.Address(v),86000000,new string('0',64)));
         }
-        if(screen is >=87 and <=90 or >=100)page=Deck.Tools;
-        if(screen>=100){
+        if(screen is >=87 and <=90 or >=100 and <=116)page=Deck.Tools;
+        if(screen is >=100 and <=116){
             modList=[new(731604991,"Structures Plus (S+)",true,136052736,60998180,1,true),
                 new(1404697612,"Awesome SpyGlass!",true,8970240,3418407,1,true),
                 new(761535755,"Ultra Stacks",true,3198923,1704546,1,true),
@@ -165,6 +188,77 @@ internal sealed partial class Launcher
         }
         Draw();
         switch(screen){
+            case 194:
+                operation=Operation.Staged;
+                latest=new Meter(L.S("Сверяю с данными Steam"),"pakchunk2-Windows.ucas",95_472_000_000,200_000_000_000,3_500_000_000,27,
+                    Network:12_000_000_000,FreeDisk:123_000_000_000,Elapsed:2198){FileVerification=.735};
+                ProgressView();break;
+            case 193:
+                operation=Operation.Analyze;auxiliary=false;allowPause=true;
+                latest=new(L.S("Проверяю файлы"),L.F($"Проверено ресурсов  ·  {32348:N0}"),
+                    187352000000,465405461158,Files:32348,Unit:ProgressUnit.Scan,Speed:1645,Elapsed:23.2);
+                ProgressView();break;
+            case >=169 and <=192:AsaSample(screen);break;
+            case 132:AsaMaps(DemoAsa());break;
+            case 153:AsaLastPatch(DemoAsa(),Dismiss);break;
+            case 154:AsaCheckFiles(DemoAsa(),Dismiss);break;
+            case 155:AsaCheckResult(new(331,372124472279,[]),Dismiss);break;
+            case 167:AsaCheckResult(new(331,372124472279,[],5314170880),Dismiss);break;
+            case 168:AsaCheckResult(new(331,372124472279,[],0),Dismiss);break;
+            case 156:AsaCheckResult(new(331,372124472279,["pakchunk0-Windows.ucas","ArkAscended.exe"]),Dismiss);break;
+            case 157:AsaUpdates(DemoAsa(),DemoAsa().Game.Build,true);break;
+            case 158:AsaRecovery(DemoAsa().Game.Lib,Delta.RecoveryStep.CheckUpdate);break;
+            case 159:AsaRecovery(DemoAsa().Game.Lib,Delta.RecoveryStep.FinishUndo);break;
+            case 160:AsaRecovery(DemoAsa().Game.Lib,Delta.RecoveryStep.OnlyUndo);break;
+            case 161:AsaResumeWorld(DemoAsa(),new(new(DemoAsa().Game.Lib,true,"SavedArks"),Guid.NewGuid(),Guid.NewGuid()));break;
+            case 162:AsaFinishInstall(DemoAsa().Game.Lib);break;
+            case 163:AsaModImport(new([100002,100003]),DemoAsaMods(),Dismiss,Dismiss);break;
+            case 164:AsaMods(DemoAsa(),AsaProfile.Initial with{Mods=[100002,100003,100050]},selected:true);break;
+            case 165:case 166:{
+                var list=DemoAsa();
+                var pending=list.Game with{State=6,Staged=0,Target=list.Game.Build+1,HasSteamWork=screen==166};
+                var next=list with{Report=list.Report with{Game=pending}};
+                if(screen==165)AsaHome(next);else AsaUpdates(next);
+                break;
+            }
+            case 133:AsaUpdates(DemoAsa());break;
+            case 134:AsaUpdates(DemoAsa(),27640054);break;
+            case 135:AsaUpdates(DemoAsa(),27640055,true);break;
+            case 136:AsaPatchIntro(DemoAsa(),27640055,Dismiss);break;
+            case 137:case 138:AsaPatchQuote(new(27640054,27640055,4618750768,313501578213,9190775215),screen==137?23_000_000_000:750_000_000,_=>{});break;
+            case 139:AsaRecovery(DemoAsa().Game.Lib);break;
+            case 140:AsaSaves(DemoAsa());break;
+            case 141:AsaSaves(DemoAsa(),false,true);break;
+            case 142:AsaSaves(DemoAsa(),true);break;
+            case 143:AsaMods(DemoAsa());break;
+            case 144:AsaMods(DemoAsa(),selected:true);break;
+            case 145:AsaHost(DemoAsa());break;
+            case 146:AsaHostView(DemoAsa(),null,AsaProfile.Initial);break;
+            case 147:AsaHostView(DemoAsa(),new(DemoAsa().Game.Lib,518,27513674,27616813,true,true),AsaProfile.Initial);break;
+            case 148:AsaConfirmHost(DemoAsa(),new(DemoAsa().Game.Lib,4,27640054,0,false,true),AsaProfile.Initial);break;
+            case 149:AsaConnect(DemoAsa(),AsaProfile.Initial,Dismiss);break;
+            case 150:AsaHostView(DemoAsa(),new(DemoAsa().Game.Lib,4,27640054,0,false,true),AsaProfile.Initial,true);break;
+            case 151:AsaStop(DemoAsa(),new(DemoAsa().Game.Lib,4,27640054,0,false,true),new(42,0,""));break;
+            case 152:
+                operation=Operation.AsaPatch;auxiliary=true;
+                latest=new(L.S("Обновляю файлы игры"),"pakchunk0-Windows.ucas",213000000000,319275795723,
+                    Files:12,Unit:ProgressUnit.Patch,FreeDisk:7500000000,FileTotal:45,Elapsed:1251,SecondsLeft:623);
+                ProgressView();break;
+            case 120:OfferStreaming(dummy,Choice);break;
+            case 124:case 129:case 130:UpdateForEvolved(installed!);break;
+            case 125:case 126:UpdateForAsa(DemoAsa());break;
+            case 127:AsaMapPlan(DemoAsa(),[3583650],45_000_000_000);break;
+            case 121:AsaSetup();break;
+            case 122:
+                operation=Operation.Staged;
+                latest=new(L.S("Получаю файлы")+" · Evolved",DiskRoom.Low("D:",1_630_000_000)+" "+L.F($"В расчёт включён резерв {Catalog.SimpleSize(Storage.Reserve)}."),
+                    80_000_000_000,137_612_167_052,35_780_000_000,61348,Network:28_000_000_000,FreeDisk:3_230_000_000,MissingDisk:1_630_000_000);
+                ProgressView();break;
+            case 123:
+                operation=Operation.Staged;
+                latest=new(L.S("Получаю файлы")+" · Evolved","PrimalEarth.uasset",80_000_000_000,137_612_167_052,35_780_000_000,
+                    61348,Network:28_000_000_000,FreeDisk:42_500_000_000,Speed:24_900_000,SecondsLeft:771);
+                ProgressView();break;
             case 72:Lobby();break;
             case 73:LobbyCompare(demoPeople![1],p);break;
             case 74:SyncMods([731604991,1404697612,1609138312,895711211],()=>Lobby());break;
@@ -177,6 +271,7 @@ internal sealed partial class Launcher
             case 81:DiskMapRows(ExampleSpace,0);break;
             case 82:ShowVideo(1);break;
             case 83:Updates();break;
+            case 131:exampleLoginStart=true;Options();break;
             case 84:Options();break;
             case 97:feedChecked=true;Updates();break;
             case 99:LocalMapDetails(lastMap!);break;

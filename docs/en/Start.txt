@@ -1,15 +1,54 @@
-ARK Lite 2.6 Beta 1  |  Evolved + Ascended
+ARK Lite 2.8 Beta 3  |  Evolved + Ascended  |  Windows x64
 Windows 10 or 11 x64  |  Steam  |  Local NTFS drive
 
 FIRST LAUNCH
-1. Right-click ARK-Lite-2.6-Windows-x64.zip and choose Extract All.
+1. Right-click ARK-Lite-2.8-Windows-x64.zip and choose Extract All.
 2. Pick a new folder outside the game. Keep all seven files together.
 3. Open that folder and double-click ArkLite.exe. Windows may show
    just ArkLite when file extensions are hidden. Ctrl + L changes language.
 
+HOME
+Select Evolved or Ascended at the top. ARK Lite remembers your choice.
+Click the arrows next to the language to switch between compact and full
+view. Play launches the selected game through Steam.
+
+• Measure folder checks actual disk usage, including mods and saves inside
+  the game folder. Until then, the label above the number tells you if it
+  comes from Steam, a previous scan or a forecast. Open History to review
+  previous measurements and detected game updates.
+• News loads the developer announcements for your game from Steam when
+  you open it. No login is required. The cache stays in memory for 15 minutes.
+• For Ascended launch issues open Diagnostics. If you see Recovery, finish
+  the patch or restore the previous files before starting Steam or the game.
+  For Evolved open Tools.
+
+SETTINGS  ·  Ctrl + ,
+• Appearance lets you choose a background per game, a color and animations.
+• Basic > Minimize to tray leaves an icon by the clock when you minimize.
+  Click the icon or the desktop shortcut to return. The X closes the app.
+• Performance sets usage targets for new jobs. Processing speed and CPU use
+  are averaged over files or blocks. A single file may cause a temporary spike.
+  These targets apply only to work done by ARK Lite.
+• Activity controls notifications and automatic compression. Online notices
+  need an accepted friend with visibility enabled on the same network.
+  Opt in separately for each game. Keep the launcher open or minimized.
+  After Steam finishes an update, close the game and server. For Ascended,
+  exit Steam too. ARK Lite waits at least 30 seconds and checks replaced
+  packages that it previously compressed in quick mode. Review large files
+  manually. After cancellation or interruption, check progress and resume
+  manually.
+• Auto-compress does not download patches. To choose how to install them,
+  open Basic > ASA auto-update. This is off by default.
+
+START WITH WINDOWS
+Click the gear and turn on Start with Windows. It is off by default.
+Only the launcher opens when you sign in. Use the same switch to turn
+it off before you remove ARK Lite. The shortcut is in your personal
+Windows Startup folder (shell:startup).
+
 Already installed ARK? Close the game and wait for Steam updates.
-For Evolved, choose My game > Check and compress. For Ascended, click
-ARK Ascended at the top right, then Compress and restore.
+For Evolved, choose Evolved > Check and compress. For Ascended, click
+Ascended at the top, then Compress and restore.
 You can do this without signing in to Steam in ARK Lite.
 
 By default the launcher checks GitHub for releases at startup.
@@ -19,13 +58,28 @@ https://github.com/TogenTN/ARK-Lite/blob/main/SIGNING.md#privacy-policy
 
 This is an unsigned beta. Keep Windows security enabled and back up
 important worlds first. You need the game separately on Steam.
-If you only see source folders, get the Windows ZIP directly here
-https://github.com/TogenTN/ARK-Lite/releases/download/v2.6.0-beta.1/ARK-Lite-2.6-Windows-x64.zip
+Public builds are available at https://github.com/TogenTN/ARK-Lite/releases
+
+Planning disk space
+• Recommended free space includes a planning margin. The compressed size
+  is an estimate for the finished game. Steam installs the full game first.
+  Compress as you go checks and compresses files as they arrive. Your map
+  choices affect the estimate. Savings in Ascended can be small.
+• If disk space runs low during a QR download, free the amount shown on
+  the selected drive, then click Resume. The amount covers the current step.
+  If Steam expires your session, sign in again with the same selections.
+• For Steam updates, open Evolved > Space for updates in Evolved
+  or Ascended > Updates > Enough space? and enter the value in GB.
+  Choose Total needed for the full requirement or Short by for the missing
+  amount. Use the refresh arrow after freeing space.
+• Neither download size nor processed bytes tell you the free space Steam
+  needs. You can set a compression goal in Evolved before an update or plan
+  optional maps in Ascended. Leave game files alone while Steam is updating.
 
 Download and compress as you go
 • For a new Evolved installation, select Compress as you go, then
-  Download and compress as you go. For Ascended, select ARK Ascended
-  on the home screen. The Island is included. Pick only the maps you need.
+  Download and compress as you go. For Ascended, select Ascended
+  > Go to install. The Island is included. Pick only the maps you need.
 • Check the Steam library and free space before you confirm. When several
   drives are available, the launcher prefers a drive other than C.
 • Exit the desktop Steam client from its menu. Approve your own QR code
@@ -44,7 +98,7 @@ Download and compress as you go
   With the standard Steam install, compression starts after installation.
 
 Evolved mods
-Open My game > Steam mods or Tools > Steam mods. Choose single player or
+Open Evolved > Steam mods or Tools > Steam mods. Choose single player or
 your server. Search the Workshop, paste mod and collection links, reorder
 mods with the arrows and save named sets. Confirm subscriptions in Steam.
 After the download, run ARK to install the mods, close the game and refresh
@@ -52,26 +106,140 @@ the list. Review your changes and apply them. Check the server directory
 separately if it uses a different copy of the game. Back up your world
 before removing any mods it depends on.
 
-Installed Ascended
-ARK Ascended > Space for updates shows how much room optional maps use.
-It compares two versions from the local Steam cache when available.
-Choose Suggest maps and enter how many more GB you need. You control any
-changes under Properties > DLC in Steam. Re-enabling a map requires a new
-download. Avoid loading a world without its required map or mods.
+ASCENDED • Play and update
+Select Ascended at the top. Play starts the game through Steam.
+Choose Updates > Check to see whether a patch is available. Scan files
+compares the installed game with local Steam records. Both checks work
+without a QR code or a password.
 
-Close the game and server and let Steam downloads finish before opening
-Compress and restore. Quick compression works on verified packages up to
-5 GiB. Use Large packages to scan bigger sparse .ucas files for empty
-regions. This can take hours. Buttons show how much data will be checked.
-Actual savings depend on the data. Steam may replace files when updating.
-After an update, reopen this screen and choose Refresh. Keep the folder
-steamapps\ArkLite-2399830 to restore files processed by the launcher.
-Steam decides the update space requirement. ARK Lite leaves existing
-Steam installation records, download queues and settings alone.
+If an initial download stops, use the same library, account and maps.
+If a patch arrives, ARK Lite checks compatible partial downloads, including
+blocks that moved inside a package. Steam supplies the missing data.
+If the game files reached their final folder before Steam registration
+was interrupted, choose Verify and finish. Keep desktop Steam closed
+until the checks finish.
 
-Free space on an existing installation
+ASCENDED • Choose who installs patches
+Auto-update starts off. Open Ascended > Updates > Auto-update or press
+Ctrl + comma and choose ASA auto-update. Close the game and server and
+use Steam > Exit. Just closing the Steam window may leave it running.
+
+• Notify me only checks without signing in. Choose when to install a patch,
+  then use a fresh Steam Guard QR code each time. ARK Lite does not save
+  that session. See the manual update steps below.
+• Update automatically requires separate permission and a Steam Guard QR
+  approval. Check the device name and region. ARK Lite can then download
+  and apply patches without asking again. It checks space, the installation
+  folder, owner and maps. Review the settings after an account change,
+  reinstall or a change to installed maps.
+• Both modes set Steam to update Ascended only when launched. This affects
+  Ascended alone. Launching the game may still start a Steam update.
+  Open ARK Lite first. Let Steam finish any download it has already started.
+  ARK Lite does not close Steam for you.
+
+ARK Lite checks on startup and every 30 minutes while open, even minimized.
+Starting with Windows is a separate option. A closed launcher cannot check
+for updates. If Steam is open, ARK Lite waits for it to exit. See Auto-update
+for status. Windows can suppress notifications. Keep Steam, the game and
+the server closed during installation.
+
+The download limit uses the estimated payload for one patch. Metadata and
+retries can increase traffic. Above the limit, you only receive a notice.
+Raise the limit or update manually. If space is tight, ARK Lite reports
+how much to free. The amount depends on the patch. After pressing Stop,
+finish any recovery and choose Resume in the automatic update settings.
+
+Windows protects the saved Steam session for your profile only after you
+explicitly allow automatic installation. Anyone with access to your Windows
+profile might use that session. Do not share
+%LOCALAPPDATA%\ArkLite\ascended-auto-v1.dat. If the login expires, ARK Lite
+switches to alerts. Select Turn off and forget sign-in in ASA auto-update
+to delete the local session before removing ARK Lite. You can separately
+restore the previous Steam setting. To revoke access on Steam’s servers,
+manage your authorized devices in Steam Guard.
+
+ASCENDED • Manual updates
+Low-space updates are experimental. Tests used isolated copies.
+An authenticated update of a live installation still needs validation.
+Keep an independent backup of important worlds.
+
+1. Go to Updates > Check. If Steam already started the update, finish it
+   in Steam. Run only one update method at a time.
+2. If a new patch is available, select Low-space update. Close the game
+   and server, then exit Steam on this PC. Approve your QR code with the
+   same account that installed the game. This mode requires the public
+   branch and access to all the same installed maps and DLC.
+3. Review the estimate. Space incl. reserve covers temporary data and
+   a safety allowance. Game files stay unchanged until you choose
+   Update game. The estimate depends on the patch and the installation.
+4. During the update, ARK Lite rewrites parts of large packs in place.
+   Keep Steam, the game and server closed. ARK Lite checks all files
+   before replacing Steam's installation record appmanifest_2399830.acf.
+   Once finished, open Steam. Its checks may need extra space.
+5. If interrupted, reopen ARK Lite. Continue with the same account or
+   choose Restore previous version offline. Keep steamapps\ArkLite-2399830
+   intact and leave the game files alone. Rollback is available until the
+   Steam record is replaced. If a journal is damaged, keep it and ask for
+   help. A completed patch cannot be rolled back.
+
+Estimate for last patch needs two compatible sets of cached Steam files.
+The estimate applies to that earlier patch. Future requirements can vary.
+
+ASCENDED • Compression, maps, saves, mods and hosting
+• Compress and restore. Close the game and server. Wait for Steam to finish.
+  Quick compression verifies eligible packages up to 5 GiB. The longer
+  scan looks for empty ranges in large sparse .ucas files. The button
+  shows how much data will be examined. Savings depend on the data.
+  Choose Scan files for an estimate before making changes. The scan
+  verifies game files and counts empty space in eligible large packages.
+  Unchanged compressed files and files with no benefit are skipped.
+  Check again after updates.
+• Maps. Manage installed maps under Properties > DLC in Steam. Choose
+  Space for updates > Suggest maps to see what could be removed. Re-enabling
+  a map requires downloading it again.
+• Saves. Copy your worlds, profiles and player data. Use the server tab
+  for dedicated worlds. Restore replaces the entire selected folder,
+  including all its maps. The previous data is kept as a separate copy.
+  If a restore stops between folder moves, choose Finish restoring or
+  select another save in All backups before launching the game.
+  Look under steamapps\ArkLite-2399830\Worlds for client backups and
+  steamapps\ArkLite-2430930\Worlds for server backups. Keep important
+  copies on another drive too. Mods and server settings are excluded.
+• Mods. Install or remove client mods in the game's Mods List. Find your
+  installed mods in the launcher, add CurseForge project IDs and change
+  server load order. Paste just the -mods= option from a batch file in
+  the ID list. Check missing mods before loading an existing world.
+• In Ascended, choose Local server. Let Steam finish installing or
+  updating ARK: Survival Ascended Dedicated Server first.
+  Choose a map, mods and player count. The usual game port is 7777.
+  In Rates and breeding, hover over a setting or slider to see how
+  changing it affects your world. You can type a value on the right.
+  Choose Start server. ARK Lite checks the backup of an existing world.
+  Use a unique join password. Other players may see the server.
+  The server stores the join password as plain text in its INI file.
+  Wait until Loading world… changes to Ready to join. Select How to join
+  and paste the open command into the game console. To use Radmin VPN,
+  join the same network as your friend.
+  Save on stop is optional. Turn it on in the Start server window, before
+  you start playing. The next launch remembers the choice. When finished,
+  choose Stop server > Save and stop. Wait for World saved. Server stopped.
+  The launcher checks that the active map file has been written. If the
+  check fails it does not send the exit command. Keep the server running,
+  check the free space and save the world in game before trying again.
+  RCON is the server's remote admin console. Save on stop enables it.
+  ARK Lite sends the commands on this PC and opens no firewall rules.
+  Keep the RCON port private. Do not forward it on your router.
+  ARK Lite uses the server admin password or creates a random one if none
+  exists. It asks before replacing an existing unsuitable password.
+  The INI and its backups can contain plaintext passwords. Keep them private.
+  To opt out, turn the switch off before the next launch. An existing,
+  manually configured RCON stays on and requires the password at shutdown.
+  With RCON off, save in game and let the write finish before confirming
+  I saved the world. Closing the launcher alone does not save a world.
+
+Evolved • Free space on an existing installation
 1. Close ARK and the local server. Let Steam finish any updates.
-2. Choose My game > Measure folder. Select Maps for the breakdown.
+2. Choose Evolved > Measure folder. Select Maps for the breakdown.
 3. Choose Check and compress > Express > More files. To free a specific
    amount, enter the extra GB you need. Leave it blank to process the
    full selection. Check the estimate, then choose Start Express.
@@ -85,17 +253,17 @@ Decompress. Restoring the files requires enough free space to expand them.
 Steam and friends
 You can measure, compress and host a local server without signing in to
 Steam in ARK Lite. Use the usual Steam client to play or install ARK.
-The optional staged game and DLC download and Steam server browser use
-a Steam Guard QR code. Never share it. ARK Lite never asks for a password
-to your Steam account.
+Staged game and DLC downloads, low-space Ascended updates and the optional
+Steam server browser use a Steam Guard QR code. Never share it.
+ARK Lite never asks for your Steam password.
 
-Under Server, check the world, rates and password before Host and play.
+For Evolved, under Server, check the world, rates and password before Host and play.
 ARK Lite backs up an existing world before launch. Switch worlds to find
 the saved profiles and their backups. World controls need local RCON.
 Keep external access to that port blocked.
 
 Join one Radmin VPN network (https://www.radmin-vpn.com/). Add friends
-privately by code under Together. In Friends > Lobby, compare the game,
+privately by code under Evolved > Join a friend. In Friends > Lobby, compare the game,
 map and mods. Sync mods opens missing Workshop pages. Subscribe in Steam,
 wait for downloads, open ARK to install and refresh. For more than 20 mods
 send a full ARK Lite invitation. Two-PC play still needs testing.
@@ -128,7 +296,7 @@ More Evolved features
   Close ARK and the server before restoring.
 
 Updates
-Press F1 > About and licenses to see v2.6.0-beta.1. The header shows 2.6 β1.
+Press F1 > About and licenses to see v2.8.0-beta.3. The header shows 2.8 β3.
 Open Settings > ARK Lite updates. You can turn off startup checks for new
 GitHub releases. When a newer build appears, choose Update and restart.
 The launcher verifies the files, tests the new version and keeps the old
@@ -137,7 +305,7 @@ together. If files changed or the folder is read-only, use Install side
 by side. You can keep your existing ARK installation and compression.
 
 ArkLite-Source.zip includes source and BUILD.md. SHA256SUMS.txt covers
-the files inside this archive. The release page also lists the ZIP checksum.
+the files inside this archive. The checksum for the ZIP is stored next to it.
 https://github.com/TogenTN/ARK-Lite
 
 ARK Lite · Copyright (C) 2026 TogenTN · GPL-3.0-only
@@ -146,6 +314,7 @@ Licenses for the terms. Source, LICENSE and LICENSING.md are in
 ArkLite-Source.zip. Third-party terms are in THIRD-PARTY-NOTICES.txt.
 
 Removal
+First finish or reverse any pending low-space Ascended update.
 Close ARK Lite and the server. Remove the extracted launcher folder
 and shortcut. Keep saves, backups and compression records. If you want
 to undo compression, use the launcher to restore files before removal.

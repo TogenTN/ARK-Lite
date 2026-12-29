@@ -5,7 +5,7 @@ namespace ArkLite;
 internal sealed partial class Launcher
 {
     int interruptedFloor;
-    void ShowPackOptions(Scan complete,int? initialFloor=null)
+    void ShowPackOptions(Scan complete,int? initialFloor=null,long? newGoal=null)
     {
         var fullMode=mode;
         var size=complete.Remaining(fullMode);
@@ -15,8 +15,8 @@ internal sealed partial class Launcher
         int last=initialFloor??(packTarget==Target(complete.Install)?interruptedFloor:0);
         int limit=ExpressScope.Valid(last)?last:ExpressScope.Default;
         bool express=ExpressScope.Valid(last);
-        SpaceGoal? prior=packTarget==Target(complete.Install)?savedGoal:null;
-        var desired=prior==null?"":(prior.Requested/1_000_000_000m).ToString("0.#########",L.Culture);
+        SpaceGoal? prior=newGoal==null&&packTarget==Target(complete.Install)?savedGoal:null;
+        var desired=newGoal is >0?DiskRoom.Goal(newGoal.Value):prior==null?"":(prior.Requested/1_000_000_000m).ToString("0.#########",L.Culture);
         var c=Dialog(L.S("Сжатие ARK"),724,682);
         c.T(complete.Install.Lib.Game,30,69,661,14,Sub);
         var panel=c.Panel(30,111,664,555);
@@ -27,7 +27,7 @@ internal sealed partial class Launcher
             PackMode chosen=express?PackMode.Fast:fullMode;
             bool resume=active.Processed(chosen)>0;
             long bytes=express?active.Remaining(chosen):size;
-            int count=active.Files.Count(x=>!active.Handled(x,chosen));
+            int count=active.Files.Count-active.HandledCount(chosen);
             if(express){
                 foreach(var item in selections){
                     int n=item.MinimumMiB;

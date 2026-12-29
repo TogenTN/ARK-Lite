@@ -80,7 +80,7 @@ internal sealed partial class Launcher
     void RefreshContacts()
     {
         paintedRevision=contacts.Revision;
-        PaintBeacon();paintFriends?.Invoke();paintFriendDialog?.Invoke();
+        WatchContacts();PaintBeacon();paintFriends?.Invoke();paintFriendDialog?.Invoke();
     }
     void PaintBeacon()
     {

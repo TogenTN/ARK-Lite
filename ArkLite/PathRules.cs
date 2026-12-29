@@ -1,6 +1,7 @@
 namespace ArkLite;
 internal static class PathRules
 {
+    static readonly System.Buffers.SearchValues<char> InvalidChars=System.Buffers.SearchValues.Create(Path.GetInvalidFileNameChars());
     static readonly string[] Extensions={".uasset",".umap",".sm4",".sm5",".splt",".archive",".uexp",".ubulk",".locres",".pak",".tfc",".upk"};
     static readonly string[] MapMods={"TheCenter","Ragnarok","Valguero","CrystalIsles","LostIsland","FjordurOfficial","Fjordur","Aquatica"};
     static readonly string[] Forbidden={"Config","Saved","SaveGames","Binaries","BattlEye","Plugins","Logs","Crashes","Cache","Workshop"};
@@ -32,13 +33,21 @@ internal static class PathRules
     {
         if(string.IsNullOrWhiteSpace(relative) || Path.IsPathRooted(relative) || relative.Length>1600)
             throw new InvalidDataException(L.S("Небезопасный путь в списке файлов."));
-        foreach(var part in relative.Split('\\','/'))
+        ReadOnlySpan<char> path=relative;
+        Span<char> upper=stackalloc char[7];
+        foreach(var segment in path.SplitAny("\\/"))
         {
-            if(part.Length is 0 or >255 || part.EndsWith(' ') || part.EndsWith('.') || part.IndexOfAny(Path.GetInvalidFileNameChars())>=0)
+            var part=path[segment];
+            if(part.Length is 0 or >255 || part[^1] is ' ' or '.' || part.ContainsAny(InvalidChars))
                 throw new InvalidDataException(L.S("Недопустимый компонент пути."));
-            var word=part.Split('.')[0].Trim().ToUpperInvariant();
+            int dot=part.IndexOf('.');
+            var stem=(dot<0?part:part[..dot]).Trim();
+            if(stem.Length is not (3 or 4 or 6 or 7))continue;
+            int length=stem.ToUpperInvariant(upper);
+            if(length<0)throw new InvalidDataException(L.S("Недопустимый компонент пути."));
+            ReadOnlySpan<char> word=upper[..length];
             if(word is "CON" or "PRN" or "AUX" or "NUL" or "CONIN$" or "CONOUT$" ||
-                word.Length==4 && (word.StartsWith("LPT")||word.StartsWith("COM")) && ("0123456789¹²³".Contains(word[3])))
+                word.Length==4 && (word.StartsWith("LPT")||word.StartsWith("COM")) && "0123456789¹²³".Contains(word[3]))
                 throw new InvalidDataException(L.S("Зарезервированное имя файла."));
         }
     }
@@ -55,10 +64,13 @@ internal static class PathRules
         string full=Path.GetFullPath(path);
         if(full.StartsWith(@"\\") || full.Length<3 || !char.IsAsciiLetter(full[0]) || full[1]!=':')
             throw new IOException(L.S("Выбери локальный диск NTFS с буквой."));
-        string current=full[..3];
-        foreach(string part in full[3..].Split('\\',StringSplitOptions.RemoveEmptyEntries))
+        // Check each prefix independently, including the final file. A prefix
+        // that was safe for the previous file may have become a junction.
+        var tail=full.AsSpan(3);
+        foreach(var segment in tail.Split('\\'))
         {
-            current=Path.Combine(current,part);
+            if(segment.Start.Value==segment.End.Value)continue;
+            string current=full[..(3+segment.End.Value)];
             try {
                 if((File.GetAttributes(current)&FileAttributes.ReparsePoint)!=0)
                     throw new IOException(L.S("В пути есть ссылка или точка подключения. Выбери обычную папку на локальном диске."));

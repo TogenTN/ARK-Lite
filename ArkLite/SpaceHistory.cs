@@ -16,6 +16,15 @@ internal sealed record DiskPoint(DateTime Utc,long Disk,long Plain,long[] Parts,
         return point;
     }
     internal bool SameGame(uint build,long journal)=>Build==build&&Journal==journal;
+    // Keep the v1 history format readable by older launchers. Previously the
+    // stamp contained only the journal mtime. Bind new samples to the selected
+    // branch and all Steam manifests, including DLC-only changes. Bit 62
+    // separates the new stamp from every possible DateTime tick count.
+    internal static long Stamp(Installed game,long journal)
+    {
+        var bytes=SHA256.HashData(Encoding.UTF8.GetBytes(game.Mark+"|"+journal.ToString(CultureInfo.InvariantCulture)));
+        return (System.Buffers.Binary.BinaryPrimitives.ReadInt64LittleEndian(bytes)&long.MaxValue)|(1L<<62);
+    }
     internal long Saved=>Math.Max(0,Plain-Disk);
     internal bool Valid=>Utc.Kind==DateTimeKind.Utc&&Utc.Year>=2000&&Utc<=DateTime.UtcNow.AddDays(1)&&Journal>=0&&Disk is >=0 and <(1L<<56)&&Plain is >=0 and <(1L<<56)&&
         Parts is {Length:4}&&Parts.All(b=>b>=0&&b<=Disk)&&Parts.Sum()==Disk&&Maps is {Count:<=32}&&
@@ -53,6 +62,12 @@ internal sealed record DiskLog(DiskPoint[] Samples)
 internal sealed partial class Launcher
 {
     DiskLog? lastInventory;
+    DiskPoint? MeasuredFolder(Installed game)
+    {
+        var point=lastInventory?.Samples.FirstOrDefault();
+        if(point==null||game.Flags!=4)return null;
+        return point.SameGame(game.Build,preview?0:DiskPoint.Stamp(game,LogStamp(game.Lib)))?point:null;
+    }
     bool historyUnavailable;
     static string DeltaSize(long change)=>change==0?"—":(change>0?"+":"−")+Catalog.SimpleSize(Math.Abs(change));
     static DiskLog ExampleLog(){

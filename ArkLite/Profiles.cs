@@ -59,7 +59,7 @@ internal static class Verified
         if(parts.Length>200)throw new InvalidDataException(L.S("Слишком много модов. Поддерживается до 200 ID."));
         var result=new List<ulong>();
         foreach(var part in parts){
-            if(!ulong.TryParse(part,NumberStyles.None,CultureInfo.InvariantCulture,out var id)||id is 0 or >9999999999999999999UL)
+            if(part.Any(c=>!char.IsAsciiDigit(c))||!ulong.TryParse(part,NumberStyles.None,CultureInfo.InvariantCulture,out var id)||id is 0 or >9999999999999999999UL)
                 throw new InvalidDataException(L.S("Укажи числовые ID модов через запятую."));
             if(!result.Contains(id))result.Add(id);
         }

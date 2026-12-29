@@ -70,10 +70,10 @@ internal sealed partial class Launcher
     {
         if(preview){after();return;}
         var libs=libraries.ToArray();
-        WorkTask(job=>{
+        ReadPanel(job=>{
             var data=Workshop.Scan(libs,root,job);
             return Task.FromResult<Action>(()=>{modList=data;modsRead=true;modScanRoot=root;lastModRead=Environment.TickCount64;after();});
-        });
+        },true);
     }
     void SyncCurrentMods()=>SyncMods(Wanted,ReadMods,0,Draft.Side==ModSide.Server?ServerRoot:null);
     void ReadMods()=>RefreshMods(Draft.Side==ModSide.Server?ServerRoot:GameRoot,()=>ModRows(lastModPage));

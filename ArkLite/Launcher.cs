@@ -12,15 +12,7 @@ internal sealed partial class Launcher : Window
     internal readonly Canvas Page=new(){Width=W,Height=H,Background=B(Bg),ClipToBounds=true};
     readonly Canvas view=new(){Width=W,Height=H,Background=B(Bg)};
     readonly Canvas modal=new(){Width=W,Height=H,Visibility=Visibility.Collapsed};
-    BitmapImage? hero;
-    bool previousClassic;
-    BitmapImage HeroPicture
-    {
-        get{
-            if(hero==null||previousClassic!=classic) {hero=Banner(classic);previousClassic=classic;}
-            return hero;
-        }
-    }
+    BitmapImage HeroPicture=>Panorama(Jungle);
     readonly DispatcherTimer watch=new(DispatcherPriority.Background){Interval=TimeSpan.FromSeconds(12)};
     readonly HashSet<uint> selection=[Catalog.Base];
     readonly List<Library> libraries=[];
@@ -37,7 +29,7 @@ internal sealed partial class Launcher : Window
     internal Launcher(bool example=false,string? initialInvite=null)
     {
         preview=example;
-        Title="ARK Lite  ·  Survival Evolved";
+        Title="ARK Lite  ·  Survival Evolved & Ascended";
         WindowStyle=WindowStyle.None;ResizeMode=ResizeMode.CanMinimize;
         WindowStartupLocation=WindowStartupLocation.CenterScreen;Background=B(Bg);
         var display=SystemParameters.WorkArea;
@@ -47,7 +39,7 @@ internal sealed partial class Launcher : Window
         TextOptions.SetTextFormattingMode(this,TextFormattingMode.Ideal);
         RenderOptions.SetBitmapScalingMode(this,BitmapScalingMode.HighQuality);
         Page.Children.Add(view);Page.Children.Add(modal);
-        Page.Box(0,0,W,H,"Transparent",0,"#34434D").IsHitTestVisible=false;
+        outerRim=Page.Box(0,0,W,H,"Transparent",0,"#34434D");outerRim.IsHitTestVisible=false;
         Content=new Viewbox{Stretch=Stretch.Uniform,Child=Page};
         KeyDown+=(_,e)=>{
             if(e.Key==Key.Escape&&escape!=null){e.Handled=true;escape();}
@@ -59,7 +51,12 @@ internal sealed partial class Launcher : Window
         Closing+=OnClosing;
         watch.Tick+=Tick;
         if(!preview){
-            try{Refresh();ReadPreferences();Init2(initialInvite);Draw();watch.Start();}catch(Exception ex){Draw();Fault(ex);}
+            try{
+                Refresh();ReadPreferences();Init2(initialInvite);Draw();watch.Start();
+                var unfinished=libraries.Select(l=>l.For(AsaInstall.Id)).FirstOrDefault(Delta.PatchLedger.Pending);
+                if(unfinished!=null)AsaRecovery(unfinished);
+                else if(AsaDelivery.FindPending(libraries) is {} ready)AsaFinishInstall(ready);
+            }catch(Exception ex){Draw();Fault(ex);}
         }
     }
     void Refresh()
@@ -69,7 +66,7 @@ internal sealed partial class Launcher : Window
         var all=libs.Select(Installed.Read).Where(i=>i!=null).ToList();
         var active=all.FirstOrDefault(i=>i!.Complete)??all.FirstOrDefault();
         var prev=installed;
-        libraries.Clear();libraries.AddRange(libs);
+        libraries.Clear();libraries.AddRange(libs);RefreshDesk();
         if(prev?.Mark!=active?.Mark||prev?.Lib!=active?.Lib)scan=null;
         if(prev?.Lib!=active?.Lib){lastFailure=null;lastMap=null;probedGame=null;lastInventory=null;}
         installed=active;
@@ -78,8 +75,8 @@ internal sealed partial class Launcher : Window
             library=active?.Lib??resume??SteamFiles.InstallOrder(libs,l=>l.Free).FirstOrDefault();
         if(initial){
             initial=false;
+            home=active!=null;
             if(active?.Complete==true){
-                home=true;
                 branch=active.Branch??Branch.PreAquatica;
                 selection.UnionWith(active.Depots.Keys.Intersect(Catalog.Packs.Where(p=>p.Supports(branch)).Select(p=>p.Depot)));
             }else if(active==null&&resume!=null)ResumeSelection(resume);
@@ -99,7 +96,8 @@ internal sealed partial class Launcher : Window
         if(current==null){EndShortcut();watch.Stop();return;}
         e.Cancel=true;
         if(exitAfter)return;
-        if(MessageBox.Show(this,L.S("Завершить текущий файл и закрыть лаунчер? Уже готовые файлы сохранятся."),"ARK Lite",
+        if(MessageBox.Show(this,operation==Operation.AsaPatch?L.S("При остановке прогресс сохранится. До завершения или отката не запускай Steam."):
+            L.S("Завершить текущий файл и закрыть лаунчер? Уже готовые файлы сохранятся."),"ARK Lite",
             MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)==MessageBoxResult.Yes){
             exitAfter=true;StopCurrent();
         }
@@ -127,7 +125,7 @@ internal sealed partial class Launcher : Window
         if(screen==3)SteamWizard();
         if(screen==4)ConfirmStaged();
         if(screen==5)Help();
-        if(screen==6){operation=Operation.Staged;ProgressView();ShowMeter(new(L.S("Загрузка и сжатие · LZX"),"PrimalEarth.uasset",78000000000,Catalog.Packs[0].LegacySize,39000000000,61348,Network:23900000000,Speed:24641536,SecondsLeft:764));}
+        if(screen==6){operation=Operation.Staged;ProgressView();ShowMeter(new(L.S("Получаю файлы")+" · Evolved","PrimalEarth.uasset",78000000000,Catalog.Packs[0].LegacySize,39000000000,61348,Network:23900000000,Speed:24641536,SecondsLeft:764));}
         if(screen==7)Options();
         if(screen==11){branch=Branch.Public;selection.UnionWith(Catalog.Packs.Select(p=>p.Depot));Draw();Maps();}
         if(screen==12){operation=Operation.Watch;waitingSteam=true;ProgressView();ShowMeter(new(L.S("Steam загружает ARK"),L.S("По данным клиента Steam. Пауза и скорость загрузки настраиваются в Steam."),14557000000,44472702960,Network:14557000000,Speed:18874368,SecondsLeft:1584));}
@@ -142,16 +140,13 @@ internal sealed partial class Launcher : Window
             DragMove();
         };
     }
-    void ChangePicture()
-    {
-        classic=!classic;SavePreferences();Draw();
-    }
+    void ChangePicture()=>SetPanorama();
     void Hero()
     {
         const double h=278;
-        bool playable=home&&installed!=null&&(preview||installed.Complete);
+        bool playable=home&&installed!=null&&(preview?installed.Flags==4:installed.Complete);
         var photo=view.Panel(0,58,W,h,Bg);photo.ClipToBounds=true;DragSurface(photo);
-        photo.At(new Image{Source=HeroPicture,Stretch=Stretch.Fill},0,classic?-27:-19,W,W/3);
+        photo.At(new Image{Source=HeroPicture,Stretch=Stretch.Fill},0,Jungle?-27:-19,W,W/3);
         photo.At(new Border{Background=new LinearGradientBrush{StartPoint=new Point(0,0),EndPoint=new Point(1,0),
             GradientStops={new GradientStop(B("#DA061018").Color,0),new GradientStop(B("#85081219").Color,.213),new GradientStop(B("#0D091219").Color,.49),new GradientStop(B("#00091219").Color,1)}}},0,0,W,h);
         photo.At(new Border{Background=new LinearGradientBrush{StartPoint=new Point(0,0),EndPoint=new Point(0,1),GradientStops={
@@ -167,13 +162,15 @@ internal sealed partial class Launcher : Window
             link.T(L.S("Как это работает"),46,10,140,15,Text,600);
             link.Icon("next",183,12,18,Sub);
         }
+        if(!Landing){
         var asc=photo.Hit("ARK Ascended",894,23,191,43,OpenAsa,"#E00C1A23","#855F8F9F").Face();
         asc.Icon("game",13,11,21,Mint);asc.T("ARK Ascended",43,10,120,15,Text,650);asc.Icon("next",161,12,18,Sub);
+        }
         var change=photo.Hit(L.S("Сменить фон"),1003,205,82,37,ChangePicture,"#C40D161E","#62516A76");
         var face=change.Face();
         face.Icon("art",11,9,19,Text);
-        face.Box(classic?51:39,16,18,5,Mint,2);
-        face.Dot(classic?39:64,16,5,"#91A6AF");
-        change.ToolTip=classic?L.S("Сменить фон на «Рассвет»"):L.S("Сменить фон на «Тираннозавр»");
+        face.Box(Jungle?51:39,16,18,5,Mint,2);
+        face.Dot(Jungle?39:64,16,5,"#91A6AF");
+        change.ToolTip=Jungle?L.S("Сменить фон на «Рассвет»"):L.S("Сменить фон на «Тираннозавр»");
     }
 }

@@ -15,31 +15,32 @@ internal sealed class DiskBreakdown
     // are counted exactly once. Workshop caches outside the ARK folder aren't included.
     internal static (Area,string) Locate(string relative)
     {
-        var p = relative.Split('\\','/');
-        if(p.Length<3 || !p[0].Equals("ShooterGame",StringComparison.OrdinalIgnoreCase))
-            return (Area.Base,"");
-        if(p[1].Equals("Saved",StringComparison.OrdinalIgnoreCase))
-            return p[2].ToLowerInvariant() switch {
-                "logs" or "crashes" or "config" or "screenshots" => (Area.Base,""),
-                _ => (Area.Saves,"")
-            };
-        if(p[1].ToLowerInvariant() is not ("content" or "seekfreecontent"))return (Area.Base,"");
-        bool mods=p[2].Equals("Mods",StringComparison.OrdinalIgnoreCase);
-        bool maps=p[2].Equals("Maps",StringComparison.OrdinalIgnoreCase);
-        var key=(mods||maps)&&p.Length>3?p[3]:p[2];
-        key=Path.GetFileNameWithoutExtension(key);
-        if(key.StartsWith("TheIsland",StringComparison.OrdinalIgnoreCase))key="TheIsland";
-        if(key.Equals("FjordurOfficial",StringComparison.OrdinalIgnoreCase))key="Fjordur";
-        if(key.Equals("Genesis2",StringComparison.OrdinalIgnoreCase))key="Gen2";
-        if(key.EndsWith("_P",StringComparison.OrdinalIgnoreCase))key=key[..^2];
-        if(names.TryGetValue(key,out var name))return (Area.Maps,name);
+        const StringComparison ci=StringComparison.OrdinalIgnoreCase;
+        ReadOnlySpan<char> path=relative;
+        Span<Range> p=stackalloc Range[5];
+        int count=path.SplitAny(p,"\\/");
+        if(count<3||!path[p[0]].Equals("ShooterGame",ci))return (Area.Base,"");
+        var second=path[p[1]];
+        var third=path[p[2]];
+        if(second.Equals("Saved",ci))
+            return third.Equals("Logs",ci)||third.Equals("Crashes",ci)||third.Equals("Config",ci)||third.Equals("Screenshots",ci)
+                ?(Area.Base,""):(Area.Saves,"");
+        if(!second.Equals("Content",ci)&&!second.Equals("SeekFreeContent",ci))return (Area.Base,"");
+        bool mods=third.Equals("Mods",ci);
+        bool maps=third.Equals("Maps",ci);
+        var key=Path.GetFileNameWithoutExtension((mods||maps)&&count>3?path[p[3]]:third);
+        if(key.StartsWith("TheIsland",ci))key="TheIsland";
+        if(key.Equals("FjordurOfficial",ci))key="Fjordur";
+        if(key.Equals("Genesis2",ci))key="Gen2";
+        if(key.EndsWith("_P",ci))key=key[..^2];
+        if(names.GetAlternateLookup<ReadOnlySpan<char>>().TryGetValue(key,out var name))return (Area.Maps,name);
         if(mods)return (Area.Mods,"");
         if(maps)return (Area.Maps,"");
         return (Area.Base,"");
     }
-    internal void Add(string relative, long bytes)
+    internal void Add(string relative,long bytes)=>Add(Locate(relative),bytes);
+    internal void Add((Area,string) key,long bytes)
     {
-        var key=Locate(relative);
         var current=parts.GetValueOrDefault(key);
         parts[key]=(current.Bytes+bytes,current.Files+1);
     }

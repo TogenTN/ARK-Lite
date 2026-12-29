@@ -6,7 +6,8 @@ internal static partial class Program
     {
         using var stop=new CancellationTokenSource(TimeSpan.FromSeconds(85));
         await using var session=new SteamSession(true);
-        await session.PublicInfoTestAsync(stop.Token);
+        await session.PublicInfoAsync(stop.Token);
+        Assert(session.ServerCount==0&&session.Owner==0,"anonymous check skipped download setup");
         var desired=AsaCatalog.Pick(AsaCatalog.Packs.Select(p=>p.Depot));
         var release=await session.ReleaseAsync(desired,stop.Token);
         Console.WriteLine($"public metadata: {release.App}/{release.Build}");

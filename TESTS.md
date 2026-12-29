@@ -1,6 +1,10 @@
-# ARK Lite 2.6 Beta 1 · Test results
+# ARK Lite 2.8 Beta 3 · Test results
 
-[Home](README.md) · [Русский](TESTS.ru.md) · [Windows build](https://github.com/TogenTN/ARK-Lite/actions/runs/52366868418) · [Release](https://github.com/TogenTN/ARK-Lite/releases/tag/v2.6.0-beta.1)
+[Home](README.md) · [Русский](TESTS.ru.md) · [Windows builds](https://github.com/TogenTN/ARK-Lite/actions/workflows/build.yml)
+
+The [Ascended server test](docs/Ascended.md#dedicated-server-check) used an isolated server copy. A fresh map write was observed before the process exited. The original server data was unchanged. The automated tests also exercise partial writes, wrong maps, cancellation, admin credentials and failed saves. They cannot establish that a friend can connect from another PC.
+
+The [Ascended update trials](docs/Ascended.md) used copies and local test data. The figures below come from the earlier **2.6 Beta 1** tests.
 
 ## What we checked
 
@@ -78,5 +82,5 @@ The launcher compares the selected map, game branch and build, recorded graphics
 
 [Share your measurements][results] · [Report a problem][bug] · [Full development test log](https://github.com/TogenTN/ARK-Lite/blob/v2.6.0-beta.1/TESTS.md)
 
-[bug]: https://github.com/TogenTN/ARK-Lite/issues/new?title=%5B2.6%5D%20Bug%20%E2%80%94%20&body=%23%23%23%20What%20happened%3F%0A%0A%23%23%23%20What%20did%20you%20expect%3F%0A%0A%23%23%23%20Steps%20to%20reproduce%0A1.%20%0A%0A%23%23%23%20Setup%0AWindows%20version%2C%20drive%20type%2C%20ARK%20branch%2C%20launcher%20version%20and%20compression%20mode%0A%0A%23%23%23%20Error%20message%0ARemove%20names%2C%20paths%2C%20IP%20addresses%2C%20QR%20codes%2C%20passwords%2C%20tokens%20and%20invite%20codes.%20Do%20not%20attach%20complete%20logs%20or%20config%20files.
-[results]: https://github.com/TogenTN/ARK-Lite/issues/new?title=%5B2.6%5D%20Compression%20results%20%E2%80%94%20&body=%23%23%23%20Setup%0A-%20Windows%20and%20drive%20type%20%28HDD%2C%20SATA%20SSD%20or%20NVMe%29%0A-%20ARK%20branch%2C%20maps%20and%20mods%0A-%20Compression%20mode%20and%20threshold%0A-%20Was%20any%20content%20already%20compressed%3F%0A%0A%23%23%23%20Result%0A-%20Size%20on%20disk%20before%20and%20after%2C%20with%20units%0A-%20Elapsed%20time%2C%20excluding%20pauses%0A-%20Did%20ARK%20start%20from%20Steam%20with%20ARK%20Lite%20closed%3F%0A-%20Did%20the%20same%20save%20load%3F%20Did%20a%20Steam%20update%20change%20anything%3F%0A%0APlease%20omit%20names%2C%20paths%2C%20network%20details%2C%20QR%20codes%2C%20passwords%20and%20raw%20logs.
+[bug]: https://github.com/TogenTN/ARK-Lite/issues/new?title=%5B2.8%5D%20Bug%20%E2%80%94%20&body=%23%23%23%20What%20happened%3F%0A%0A%23%23%23%20What%20did%20you%20expect%3F%0A%0A%23%23%23%20Steps%20to%20reproduce%0A1.%20%0A%0A%23%23%23%20Setup%0AWindows%20version%2C%20drive%20type%2C%20ARK%20branch%2C%20launcher%20version%20and%20compression%20mode%0A%0A%23%23%23%20Error%20message%0ARemove%20names%2C%20paths%2C%20IP%20addresses%2C%20QR%20codes%2C%20passwords%2C%20tokens%20and%20invite%20codes.%20Do%20not%20attach%20complete%20logs%20or%20config%20files.
+[results]: https://github.com/TogenTN/ARK-Lite/issues/new?title=%5B2.8%5D%20Compression%20results%20%E2%80%94%20&body=%23%23%23%20Setup%0A-%20Windows%20and%20drive%20type%20%28HDD%2C%20SATA%20SSD%20or%20NVMe%29%0A-%20ARK%20branch%2C%20maps%20and%20mods%0A-%20Compression%20mode%20and%20threshold%0A-%20Was%20any%20content%20already%20compressed%3F%0A%0A%23%23%23%20Result%0A-%20Size%20on%20disk%20before%20and%20after%2C%20with%20units%0A-%20Elapsed%20time%2C%20excluding%20pauses%0A-%20Did%20ARK%20start%20from%20Steam%20with%20ARK%20Lite%20closed%3F%0A-%20Did%20the%20same%20save%20load%3F%20Did%20a%20Steam%20update%20change%20anything%3F%0A%0APlease%20omit%20names%2C%20paths%2C%20network%20details%2C%20QR%20codes%2C%20passwords%20and%20raw%20logs.

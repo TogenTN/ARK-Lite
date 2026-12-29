@@ -66,11 +66,15 @@ internal sealed partial class Launcher
         }catch(Exception e)when(e is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException or JsonException){
             settings=new();Ui.Accent=0;worlds.Clear();friends.Clear();hostPlan=null;
         }
-        InitContacts();InitUpdates();
+        LoadUiState();LoadPacking();StartObserving();InitContacts();InitUpdates();InitAsaWatch();
         monitor.Tick+=async(_,_)=>await ReadMeters();
         snapshots.Tick+=(_,_)=>ScheduledBackup();
         if(settings.Snapshots)snapshots.Start();
-        Closed+=(_,_)=>{monitor.Stop();snapshots.Stop();live?.Dispose();click?.Dispose();};
+        Activated+=(_,_)=>UpdateMotion();
+        Deactivated+=(_,_)=>UpdateMotion();
+        StateChanged+=(_,_)=>UpdateMotion();
+        IsVisibleChanged+=(_,_)=>UpdateMotion();
+        Closed+=(_,_)=>{ambient?.Dispose();StopPulse();monitor.Stop();snapshots.Stop();live?.Dispose();click?.Dispose();};
         AddHandler(System.Windows.Controls.Primitives.ButtonBase.ClickEvent,new RoutedEventHandler((_,_)=>{
             if(settings.Audio)PlayClick();
         }),true);
@@ -122,24 +126,29 @@ internal sealed partial class Launcher
             bool active=page==deck;
             var tab=strip.Hit(text,x,6,width,46,()=>Go(deck,mine));
             var f=tab.Face();f.Icon(icon,7,13,20,active?Mint:Muted);
-            f.T(text,33,11,width-33,14.5,active?Text:Sub,600);
+            f.T(text,33,10,width-33,16,active?Text:Sub,600);
             if(active)strip.Box(x+5,55,width-10,3,Mint,1.4);
         }
+        friendBeacon=null;
+        if(Landing&&!folded)StudioTabs(strip);
+        else{
         bool mine=installed!=null;
         Tab(mine?L.S("Моя игра"):L.S("Установка"),240,130,Deck.Game,mine?"game":"download",mine);
         Tab(L.S("Вместе"),386,111,Deck.Friends,"people");
         friendBeacon=strip.Dot(498,25,8,Mint);PaintBeacon();
         Tab(L.S("Сервер"),522,119,Deck.Host,"rack");
         Tab(L.S("Инструменты"),656,145,Deck.Tools,"grid");
-        var lang=strip.Hit("Language",816,11,70,36,Languages,Card,Line);
+        }
+        if(Landing&&!folded)strip.Tool(SmallHome?L.S("Полный вид"):L.S("Компактный вид"),SmallHome?"enlarge":"shrink",784,8,34,42,ToggleSmall);
+        var lang=strip.Hit("Language",819,11,67,36,Languages,Card,Line);
         lang.Face().Icon("globe",9,8,20,Mint);
-        lang.Face().T(L.Code.ToUpperInvariant(),34,7,31,14,Text,650);
-        lang.ToolTip="Language  ·  "+L.Current.Native+"  ·  Ctrl + L";
+        lang.Face().T(L.Code.ToUpperInvariant(),34,6,31,16,Text,650);
+        lang.Hint("Language  ·  "+L.Current.Native+"  ·  Ctrl + L");
         var steam=strip.Hit(L.S("Состояние Steam"),888,9,24,40,()=>{if(!preview)Reload();});
-        steam.Face().Dot(8,16,8,client==null?Gold:Mint);steam.ToolTip=client==null?L.S("Steam не найден"):L.S("Steam найден");
-        strip.Tool(L.S("Настройки"),"settings",915,8,38,42,Options).ToolTip=L.S("Настройки  ·  Ctrl + ,");
+        steam.Face().Dot(8,16,8,client==null?Gold:Mint);steam.Hint((client==null?L.S("Steam не найден"):L.S("Steam найден"))+"\n"+L.S("Обновить сведения об игре  ·  F5"));
+        strip.Tool(L.S("Настройки"),"settings",915,8,38,42,Options).Hint(L.S("Настройки  ·  Ctrl + ,"));
         updateMark=strip.Dot(946,13,7,Gold);updateMark.IsHitTestVisible=false;UpdateBeacon();
-        strip.Tool(L.S("Справка"),"help",954,8,38,42,Help).ToolTip=L.S("Справка  ·  F1");
+        strip.Tool(L.S("Справка"),"help",954,8,38,42,Help).Hint(L.S("Справка  ·  F1"));
         strip.Box(995,18,1,22,Line,0);
         strip.Tool(L.S("Свернуть"),"minus",1004,8,48,42,()=>WindowState=WindowState.Minimized);
         strip.Tool(L.S("Закрыть"),"close",1058,8,48,42,Close);
@@ -147,43 +156,49 @@ internal sealed partial class Launcher
     void Animate(Canvas c)
     {
         if(!Fx)return;
-        var fade=new DoubleAnimation(.68,1,TimeSpan.FromMilliseconds(170)){FillBehavior=FillBehavior.Stop};
+        var fade=new DoubleAnimation(.58,1,TimeSpan.FromMilliseconds(165)){FillBehavior=FillBehavior.Stop};
+        if(c!=view){
+            var lift=new TranslateTransform();c.RenderTransform=lift;
+            lift.BeginAnimation(TranslateTransform.YProperty,new DoubleAnimation(8,0,TimeSpan.FromMilliseconds(180)){
+                EasingFunction=new CubicEase{EasingMode=EasingMode.EaseOut},FillBehavior=FillBehavior.Stop});
+        }
         c.BeginAnimation(OpacityProperty,fade);
+    }
+    AmbientMotion? ambient;
+    bool MotionVisible=>Fx&&IsVisible&&IsActive&&WindowState!=WindowState.Minimized;
+    void UpdateMotion()
+    {
+        ambient?.Enable(MotionVisible&&modal.Visibility!=Visibility.Visible);
+        SyncPulse();
     }
     void Specks(Canvas photo)
     {
-        if(!Fx||WindowState==WindowState.Minimized)return;
-        var particles=photo.Panel(0,0,photo.Width,photo.Height);particles.IsHitTestVisible=false;
-        var random=new Random(273);
-        for(int i=0;i<21;i++){
-            double x=340+random.NextDouble()*680,y=photo.Height*(.15+.84*random.NextDouble());
-            var p=particles.Dot(x,y,random.NextDouble()*2.35+1,"#FFE7AB");
-            int ms=random.Next(4300,9600);
-            var shift=new TranslateTransform();p.RenderTransform=shift;
-            var dur=TimeSpan.FromMilliseconds(ms);
-            shift.BeginAnimation(TranslateTransform.XProperty,new DoubleAnimation(0,random.Next(15,70),dur){RepeatBehavior=RepeatBehavior.Forever});
-            shift.BeginAnimation(TranslateTransform.YProperty,new DoubleAnimation(0,-random.Next(26,76),dur){RepeatBehavior=RepeatBehavior.Forever});
-            p.BeginAnimation(OpacityProperty,new DoubleAnimation(0,.38+random.NextDouble()*.39,TimeSpan.FromMilliseconds(ms/2d)){AutoReverse=true,RepeatBehavior=RepeatBehavior.Forever});
-        }
+        if(!Fx)return;
+        ambient?.Dispose();
+        ambient=new AmbientMotion(photo);
+        UpdateMotion();
     }
     void WorkspaceHero(string eyebrow,string title,string subtitle,bool night=false)
     {
         var photo=view.Panel(0,58,W,170,Bg);photo.ClipToBounds=true;DragSurface(photo);
-        photo.At(new Image{Source=HeroPicture,Stretch=Stretch.Fill},0,classic?-34:-20,W,W/3);
+        photo.At(new Image{Source=HeroPicture,Stretch=Stretch.Fill},0,Jungle?-34:-20,W,W/3);
         photo.At(new Border{Background=new LinearGradientBrush{StartPoint=new(0,0),EndPoint=new(1,0),
             GradientStops={new(B("#F50B131C").Color,.06),new(B("#C20B131C").Color,.40),new(B("#180B131C").Color,.76)}}},0,0,W,170);
         photo.At(new Border{Background=new LinearGradientBrush(B("#000D131B").Color,B(Bg).Color,90)},0,72,W,98);
         Specks(photo);
-        photo.Box(37,28,20,3,Mint,1);photo.T(eyebrow,67,19,536,13,Mint,700);
+        photo.Box(37,28,20,3,Mint,1);photo.T(eyebrow,67,17,536,16,Mint,700);
         photo.T(title,34,44,689,37,Text,750);
-        photo.T(subtitle,37,107,690,15,"#D5E2EB",500);
+        photo.T(subtitle,37,107,690,17,"#D5E2EB",500);
         var art=photo.Hit(L.S("Сменить фон"),1037,98,46,38,ChangePicture,"#C40D161E","#62516A76");
-        art.Face().Icon("art",13,9,20,Text);art.ToolTip=L.S("Сменить фон");
+        art.Face().Icon("art",13,9,20,Text);art.Hint(L.S("Сменить фон"));
     }
     void Draw()
     {
         if(current!=null&&!folded)return;
-        monitor.Stop();livePaint=null;paintFriends=null;Dismiss();view.Children.Clear();Header();
+        ambient?.Dispose();ambient=null;refreshAfterDialog=false;
+        monitor.Stop();livePaint=null;paintFriends=null;Dismiss();FitStudio();
+        Page.Background=view.Background=Background=B(Bg);
+        view.Children.Clear();Header();
         try{
             if(!details&&page!=Deck.Tools)SimplePage();
             else if(page==Deck.Friends)FriendsView();
@@ -197,30 +212,5 @@ internal sealed partial class Launcher
         if(livePaint!=null&&!preview){monitor.Start();_=ReadMeters();}
         Animate(view);
     }
-    void Options()
-    {
-        var c=Dialog(L.S("Настройки лаунчера"),670,659);
-        void Apply(){Save2();Draw();Options();}
-        void ToggleAt(int y,string name,string hint,bool enabled,Action flip,string icon){
-            var row=c.Hit(name,24,y,622,78,flip).Face();
-            row.Icon(icon,6,11,23,Mint);row.T(name,42,8,452,17,Text,650);
-            row.T(hint,42,39,558,14,Sub);row.Toggle(573,13,enabled);
-        }
-        ToggleAt(76,L.S("Щадящая обработка"),L.S("Один файл за раз. При установке по частям до двух запросов."),quiet,()=>{quiet=!quiet;SavePreferences();Apply();},"leaf");
-        ToggleAt(157,L.S("Плавные переходы"),L.S("Светлячки на панораме и плавное появление окон."),settings.Motion,()=>{settings=settings with{Motion=!settings.Motion};Apply();},"art");
-        ToggleAt(238,L.S("Звуки интерфейса"),L.S("Короткий щелчок при нажатии на кнопку."),settings.Audio,()=>{settings=settings with{Audio=!settings.Audio};Apply();},"sound");
-        c.Rule(30,323,610);
-        c.T(L.S("Фон"),31,343,128,16,Text,600);
-        Switch(c,169,336,471,L.S("Рассвет"),L.S("Тираннозавр"),classic,b=>{classic=b;SavePreferences();Apply();});
-        c.T(L.S("Цвет"),31,409,125,16,Text,600);
-        for(int i=0;i<3;i++){
-            int id=i;bool on=settings.Accent==i;
-            var cell=c.Hit(AccentNames[i],169+i*160,400,151,45,()=>{Ui.Accent=id;settings=settings with{Accent=id};Apply();},on?Deep:Card,on?Mint:Line).Face();
-            cell.Dot(18,16,13,Ui.Accents[i]);cell.T(AccentNames[i],40,10,100,15,Text,600);
-        }
-        c.T(quiet?L.S("Щадящий режим включён · Вкл."):L.S("Щадящий режим выключен · Выкл."),31,469,606,14,Sub);
-        c.Action(UpgradeOffered?L.S("Доступно обновление"):L.S("Обновления ARK Lite"),25,503,617,49,Updates,"refresh",false,false,UpgradeOffered?Gold:Text);
-        c.Action(L.S("Язык")+"   ·   "+L.Current.Native,25,577,355,50,Languages,"globe",false,true,Mint);
-        c.Action(L.S("Готово"),434,577,206,50,Dismiss,"check",true);
-    }
+    bool exampleLoginStart;
 }

@@ -9,13 +9,13 @@ internal static partial class Program
     {
         string dir=Fixture(root);
         try{
-            var startup=Path.Combine(dir,"Тест автозапуска");
+            var startup=Path.Combine(dir,"Тест автозапуска 登录");
             string Fake(string folder){
                 string exe=Path.Combine(dir,folder,"ArkLite.exe");
                 Directory.CreateDirectory(Path.GetDirectoryName(exe)!);
                 File.WriteAllText(exe,"placeholder, never executed");return exe;
             }
-            string path=Fake("ARK Lite версия 1");
+            string path=Fake("ARK Lite версия 1 测试");
             var a=new LoginStart(startup,path);
             var before=a.Read();
             Assert(before.State==LoginState.Off&&!Directory.Exists(startup),"no write on settings read");
@@ -24,20 +24,26 @@ internal static partial class Program
             Assert(on.State==LoginState.On&&on.Identity.HasValue,"real shortcut created");
             Assert(Directory.GetFiles(startup).SequenceEqual([a.Shortcut]),"only a normal shell shortcut");
             Assert(new LoginStart(startup,path).Read()==on,"read after restart");
-            // Shell links are binary. Their Unicode strings may start at an
-            // odd byte offset, depending on the length of the target path.
-            // Read the saved fields through a separate Windows COM interface.
-            object shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell",true)!)!;
+            // WScript.Shell.CreateShortcut can silently open an empty shortcut if
+            // the path contains characters outside the system ANSI code page.
+            // Read the existing link through the Unicode Shell automation API.
+            object shell=Activator.CreateInstance(Type.GetTypeFromProgID("Shell.Application",true)!)!;
+            object? folder=null,item=null,link=null;
             try{
-                object link=((dynamic)shell).CreateShortcut(a.Shortcut);
-                try{
-                    dynamic record=link;
-                    Assert((string)record.Arguments==LoginStart.Argument,"only launcher startup argument");
-                    Assert(string.Equals((string)record.TargetPath,path,StringComparison.OrdinalIgnoreCase)&&
-                        string.Equals((string)record.WorkingDirectory,Path.GetDirectoryName(path),StringComparison.OrdinalIgnoreCase),
-                        "startup links to the exact chosen launcher and working directory");
-                }finally{Marshal.FinalReleaseComObject(link);}
-            }finally{Marshal.FinalReleaseComObject(shell);}
+                folder=((dynamic)shell).NameSpace(startup);
+                item=((dynamic)folder).ParseName(Path.GetFileName(a.Shortcut));
+                link=((dynamic)item).GetLink;
+                dynamic record=link;
+                Assert((string)record.Arguments==LoginStart.Argument,"only launcher startup argument");
+                Assert(string.Equals((string)record.Path,path,StringComparison.OrdinalIgnoreCase)&&
+                    string.Equals((string)record.WorkingDirectory,Path.GetDirectoryName(path),StringComparison.OrdinalIgnoreCase),
+                    "startup links to the exact chosen launcher and working directory");
+            }finally{
+                if(link!=null)Marshal.FinalReleaseComObject(link);
+                if(item!=null)Marshal.FinalReleaseComObject(item);
+                if(folder!=null)Marshal.FinalReleaseComObject(folder);
+                Marshal.FinalReleaseComObject(shell);
+            }
             Rejected(()=>a.Change(before),"reject a stale click");
             var b=new LoginStart(startup,Fake("ARK Lite 2"));
             Assert(b.Read().State==LoginState.OtherVersion&&a.Read()==on,"old version preserved on read");

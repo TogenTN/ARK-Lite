@@ -14,6 +14,7 @@ internal static partial class Program
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         string other=Path.Combine(Path.GetDirectoryName(file)!,"TheCenter_WP.ark");
         int saves=0,exits=0;
+        Action? beforeExit=null;
         var data=new byte[16384];
         void Write(string path){
             File.WriteAllBytes(path,data);
@@ -24,8 +25,8 @@ internal static partial class Program
             bool rejected=false;
             try{
                 await WorldWrite.SaveThenExit(file,async ct=>{saves++;return await response(ct);},
-                    ct=>{ct.ThrowIfCancellationRequested();exits++;return Task.CompletedTask;},()=>{},token,480,65);
-            }catch(Exception e)when(e is IOException or InvalidDataException or OperationCanceledException or UnauthorizedAccessException){rejected=true;}
+                    ct=>{ct.ThrowIfCancellationRequested();beforeExit?.Invoke();exits++;return Task.CompletedTask;},()=>{},token,expected?8000:480,65);
+            }catch(Exception e)when(e is IOException or InvalidDataException or OperationCanceledException or UnauthorizedAccessException){if(expected)throw;rejected=true;}
             Assert(exits-called==(expected?1:0)&&expected!=rejected,why);
         }
         Task<string> Ok()=>Task.FromResult("World Saved");
@@ -49,11 +50,25 @@ internal static partial class Program
             Assert(saves==count,"cancelled before sending any command");
         }
         Write(file);
+        // A fresh timestamp alone must not pass while a writer is still open.
+        FileStream? held=null;
+        try{
+            await TrySave(_=>{
+                File.WriteAllBytes(file,data);
+                held=new FileStream(file,FileMode.Open,FileAccess.Write,FileShare.Read);
+                return Ok();
+            },false,"active writer blocks exit even with a fresh timestamp");
+        }finally{held?.Dispose();}
+        Write(file);
+        beforeExit=()=>{
+            using var final=new FileStream(file,FileMode.Open,FileAccess.Read,FileShare.None);
+            Assert(final.Length==2*data.Length,"all writes complete and file closed at DoExit");
+        };
         Task delayed=Task.CompletedTask;
         await TrySave(_=>{
             delayed=Task.Run(async()=>{
                 await Task.Delay(60);
-                using var output=new FileStream(file,FileMode.Create,FileAccess.Write,FileShare.Read);
+                using var output=new FileStream(file,FileMode.Create,FileAccess.Write,FileShare.None);
                 await output.WriteAsync(data);
                 await Task.Delay(135);
                 await output.WriteAsync(data);
@@ -61,7 +76,8 @@ internal static partial class Program
             });
             return Ok();
         },true,"slow writer finishes after the RCON acknowledgment");
-        Assert(delayed.IsCompletedSuccessfully&&new FileInfo(file).Length==2*data.Length,"writer closed before DoExit");
+        await delayed;
+        beforeExit=null;
         Write(file);
         await TrySave(_=>{File.WriteAllBytes(file,data);return Ok();},true,"same size with new timestamp");
         Assert(exits==2,"only two successful exits");

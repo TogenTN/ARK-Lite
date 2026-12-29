@@ -17,6 +17,22 @@ internal static class WorldWrite
         var checkedPlan=plan.Checked();
         return Path.Combine(GameSettings.Saved(root),checkedPlan.Save,checkedPlan.Info.World.Code+".ark");
     }
+    // During polling, do not take a read lock on the existing save. The
+    // server may be about to truncate or atomically replace it at any moment.
+    [DllImport("kernel32.dll",ExactSpelling=true,CharSet=CharSet.Unicode,SetLastError=true)]
+    static extern SafeFileHandle CreateFileW(string name,uint access,FileShare share,IntPtr security,
+        FileMode mode,uint flags,IntPtr template);
+    static FileIdentity? Sample(string path)
+    {
+        PathRules.CheckNoLinks(path);
+        const uint openReparsePoint=0x00200000;
+        using var handle=CreateFileW(Storage.Long(path),0,FileShare.ReadWrite|FileShare.Delete,
+            IntPtr.Zero,FileMode.Open,openReparsePoint,IntPtr.Zero);
+        if(!handle.IsInvalid)return Storage.EnsureLocation(handle,path);
+        int error=Marshal.GetLastWin32Error();
+        if(error is 2 or 3 or 32 or 33)return null;
+        throw new IOException(L.S("Проверь путь к сохранению мира."),new Win32Exception(error));
+    }
     static FileIdentity? Observe(string path)
     {
         PathRules.CheckNoLinks(path);
@@ -51,15 +67,21 @@ internal static class WorldWrite
         FileIdentity? candidate=null;long stable=0;
         while(clock.ElapsedMilliseconds<timeoutMs){
             ct.ThrowIfCancellationRequested();
-            FileIdentity? current;
-            try{current=Observe(path);}
-            catch(IOException e)when((e.HResult&65535) is 32 or 33){current=null;}
+            var current=Sample(path);
             if(current is {} id&&Ready(before,id,since)){
                 if(candidate!=id){candidate=id;stable=clock.ElapsedMilliseconds;}
                 else if(clock.ElapsedMilliseconds-stable>=quietMs){
-                    ct.ThrowIfCancellationRequested();
-                    await exit(ct);
-                    return;
+                    // Only a quiet candidate is opened without write sharing.
+                    // A still-open writer or a last-second replacement resets the wait.
+                    FileIdentity? closed;
+                    try{closed=Observe(path);}
+                    catch(IOException e)when((e.HResult&65535) is 32 or 33){closed=null;}
+                    if(closed==id){
+                        ct.ThrowIfCancellationRequested();
+                        await exit(ct);
+                        return;
+                    }
+                    candidate=null;
                 }
             }else candidate=null;
             await Task.Delay(Math.Clamp(quietMs/4,25,250),ct);

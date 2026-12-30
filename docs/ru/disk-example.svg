@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="126" viewBox="0 0 720 126" role="img" aria-labelledby="title desc">
+  <title id="title">Одна установка Evolved • на 48,3% меньше места</title>
+  <desc id="desc">Оценка без сжатия 468 ГБ. На диске 242 ГБ.</desc>
+  <defs>
+    <linearGradient id="panel" x2="1" y2=".25">
+      <stop stop-color="#101d2b"/><stop offset=".6" stop-color="#112735"/><stop offset="1" stop-color="#103738"/>
+    </linearGradient>
+    <linearGradient id="used">
+      <stop stop-color="#23b8b3"/><stop offset="1" stop-color="#7af6d5"/>
+    </linearGradient>
+    <pattern id="free" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#21414b"/>
+      <path d="M-2 2l4-4M0 8l8-8M6 10l4-4" fill="none" stroke="#39707b" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect x=".75" y=".75" width="718.5" height="124.5" rx="18" fill="url(#panel)" stroke="#305061" stroke-width="1.5"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#f6fbff">
+    <g font-size="18" fill="#c3d7e3">
+      <text x="27" y="33">Оценка без сжатия</text>
+      <text x="282" y="33">На диске</text>
+    </g>
+    <g font-size="38" font-weight="700">
+      <text x="25" y="78">468 ГБ</text>
+      <text x="280" y="78">242 ГБ</text>
+    </g>
+    <path d="M190 64h50m-11-11 11 11-11 11" fill="none" stroke="#8aaebf" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+    <rect x="28" y="96" width="412" height="9" rx="4.5" fill="url(#free)"/>
+    <rect x="28" y="96" width="213" height="9" rx="4.5" fill="url(#used)"/>
+    <path d="M473 23v80" stroke="#335465" stroke-width="1.5"/>
+    <g text-anchor="middle" fill="#75f6d5">
+      <text x="596" y="65" font-size="46" font-weight="700">48,3%</text>
+      <text x="596" y="94" font-size="18" font-weight="600">экономии места</text>
+    </g>
+  </g>
+</svg>

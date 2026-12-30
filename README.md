@@ -1,63 +1,55 @@
 <p align="center">
-  <strong>English</strong> · <a href="README.ru.md">Русский</a> &nbsp; / &nbsp; <a href="DOWNLOAD.md">Install guide</a> · <a href="https://github.com/TogenTN/ARK-Lite/releases/tag/v2.8.0-beta.3">2.8 Beta 3</a> · <a href="https://github.com/TogenTN/ARK-Lite/issues/1">Feedback</a>
+  <strong>English</strong> &nbsp; · &nbsp; <a href="README.ru.md"><strong>Русский</strong></a> &nbsp; · &nbsp; <a href="https://github.com/TogenTN/ARK-Lite/releases/tag/v2.8.0-beta.3">Release notes</a> &nbsp; · &nbsp; <a href="https://github.com/TogenTN/ARK-Lite/issues/1">Feedback</a>
 </p>
 
-# ![ARK Lite](docs/ark-lite.svg)
+![ARK Lite](docs/ark-lite.svg)
 
 <p align="center">
-  Free up disk space for <strong>ARK: Survival Evolved</strong> and <strong>ARK: Survival Ascended</strong> on Steam.<br>
-  Compress game files, manage mods and run a local server for friends.
+  <strong>ARK Lite</strong> is a free Windows launcher for <strong>ARK: Survival Evolved</strong> and <strong>ARK: Survival Ascended</strong> on Steam.<br>
+  Save disk space, manage mods and host a local server for friends.
 </p>
 
 <p align="center">
   <a href="https://github.com/TogenTN/ARK-Lite/releases/download/v2.8.0-beta.3/ARK-Lite-2.8-Windows-x64.zip"><img alt="Download ARK Lite 2.8 Beta 3 for Windows x64 — ZIP" src="docs/en/download.svg" width="384"></a><br>
-  <sub>Windows 10 / 11 x64 &nbsp; · &nbsp; NTFS &nbsp; · &nbsp; <a href="https://github.com/TogenTN/ARK-Lite/releases/download/v2.8.0-beta.3/ARK-Lite-2.8-Windows-x64.zip">Direct ZIP link</a> &nbsp; · &nbsp; No GitHub account required</sub><br>
-  <sub><a href="SIGNING.md#verify-28-beta-3">Verify the ZIP and EXE</a> &nbsp; · &nbsp; <a href="TESTS.md">Test results</a></sub>
+  <a href="https://github.com/TogenTN/ARK-Lite/releases/download/v2.8.0-beta.3/ARK-Lite-2.8-Windows-x64.zip">Download ZIP</a> &nbsp; · &nbsp; Windows 10 / 11 x64 &nbsp; · &nbsp; NTFS &nbsp; · &nbsp; <a href="SIGNING.md#verify-28-beta-3">Verify files</a>
 </p>
 
-## Save your Ascended world when you stop the server
-
-1. Open **Ascended → Local server → Start server**. Turn on **Save on stop** and launch.
-2. Wait for **Ready to join**. Use **How to join** for the command to paste into ARK.
-3. When everyone is done, choose **Stop server → Save and stop**. ARK Lite waits for a fresh write to the selected world before sending the exit command. If it cannot confirm the save, the server stays up.
-
-This optional setting enables RCON, the server’s admin console. ARK Lite talks to it on this PC. Keep its port private and use a separate admin password. Do not share the server INI or its backups. [How it works and what we tested](docs/Ascended.md#save-on-stop).
-
-<details>
-<summary>Show the Save on stop switch</summary>
-
-![Start server with Save on stop enabled](docs/en/save-on-stop.png)
-
-</details>
+<p align="center">
+  <img src="docs/en/disk-example.svg" width="720" alt="Evolved on one PC, estimated 468 GB uncompressed and 242 GB on disk, 48.3% less"><br>
+  One Evolved installation. Your maps and mods affect the result. <a href="TESTS.md">How we measured it</a>
+</p>
 
 ## First launch
 
-1. **Download** the Windows ZIP above. You need your own copy of the game on Steam.
-2. **Right-click the ZIP → Extract All** and choose a new folder outside ARK.
-3. **Open `ArkLite.exe`** in the extracted folder. Keep all seven files together. Press <kbd>Ctrl</kbd> + <kbd>L</kbd> to change languages.
+1. **Download the Windows ZIP** above. No GitHub account needed. You’ll need your own copy of ARK on Steam.
+2. **Right-click the ZIP → Extract All**. Choose a new folder outside the game. Keep all seven files together.
+3. **Double-click `ArkLite.exe`** and pick **Evolved** or **Ascended** at the top. Press <kbd>Ctrl</kbd> + <kbd>L</kbd> to change language.
 
 <details>
-<summary><strong>Can't find ArkLite.exe?</strong></summary>
+<summary><strong>Can’t find ArkLite.exe?</strong></summary>
 
-If you see folders named `ArkLite`, `Tests` and `scripts`, you have the source code. [Get the Windows launcher][download]. Press **Ctrl + J** in your browser to find the downloaded ZIP. Windows may shorten the app name to **ArkLite**.
-
-Already installed? Open **Settings → ARK Lite updates → Check now → Update and restart**. If the launcher offers a side-by-side install, choose a new folder. Your game stays in place.
+The green **Code → Download ZIP** button and **Source code** links give you the project files. [Download the Windows launcher instead][download]. Press **Ctrl + J** in your browser to find the ZIP. Windows may show the app as **ArkLite**.
 
 </details>
 
-![ARK Lite 2.8 with Ascended selected and sample disk usage](docs/en/home.png)
+<details>
+<summary><strong>Already using ARK Lite?</strong></summary>
 
-## Choose your game
+Open **Settings → ARK Lite updates → Check now → Update and restart**. If the launcher offers a side-by-side install, choose a new folder. Your game stays in place.
+
+</details>
+
+**No Steam sign-in inside ARK Lite** is needed to compress installed files or host a local server. Downloading game files via Steam Guard QR is experimental.
+
+This beta has no Windows publisher signature. Keep Windows protection on and back up your saves before making changes.
+
+## What to click first
 
 **Survival Evolved** · Close the game and server, then let Steam finish its updates. Choose **Check and compress → Express → More files**. Use **Steam mods** to set up a modded world.
 
 **Survival Ascended** · Select **Ascended** at the top. Use **Measure folder** to see the current disk usage or **Updates** to check your build. Automatic updates are off by default.
 
-> **How much space can I save?** One Evolved folder used **242.0 GB** on disk. Its estimated uncompressed size was **468.4 GB**, a difference of **48.3%**. Results depend on your maps and mods. [See the measurements for both games](TESTS.md).
-
-### Before you start
-
-Windows may show an unknown publisher for this beta. Keep Windows security enabled and back up your saves. Compressing installed files and hosting a local server work without signing in to Steam inside ARK Lite. The optional download with a Steam Guard QR code is experimental.
+![ARK Lite 2.8 with Ascended selected and sample disk usage](docs/en/home.png)
 
 ## Guides
 
@@ -96,6 +88,19 @@ Choose **Updates** to check the build and estimate space for a patch. The experi
 **Notify me only** checks the current build without a saved login. Automatic installation needs separate permission to keep a Steam session. Read the [limits and recovery steps](docs/Ascended.md) before turning it on.
 
 ![Ascended local server and map settings](docs/en/ascended.png)
+
+</details>
+
+<details>
+<summary><strong>Ascended · Save the world when you stop the server</strong></summary>
+
+1. Open **Ascended → Local server → Start server**. Turn on **Save on stop** and launch.
+2. Wait for **Ready to join**. Use **How to join** for the command to paste into ARK.
+3. When everyone is done, choose **Stop server → Save and stop**. ARK Lite waits for a fresh write to the selected world before sending the exit command. If it cannot confirm the save, the server stays up.
+
+This optional setting enables RCON, the server’s admin console. ARK Lite talks to it on this PC. Keep its port private and use a separate admin password. Do not share the server INI or its backups. [How it works and what we tested](docs/Ascended.md#save-on-stop).
+
+![Start server with Save on stop enabled](docs/en/save-on-stop.png)
 
 </details>
 
